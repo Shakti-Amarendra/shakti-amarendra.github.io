@@ -1,0 +1,3676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>The Next Ball — Executive Governance Charter &amp; BFOS Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --primary-hover: #0e172b;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --secondary-container: #e3ede9;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --error-container: #f7e6e6;
+      --on-error: #f7f4ec;
+
+      /* Derived Charter mixes */
+      --lede-on-primary: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+      --brass-on-primary: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --nav-border-on-primary: color-mix(in srgb, var(--on-primary) 18%, var(--primary));
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-1-fill: rgba(20, 33, 61, 0.14);
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Semantic */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Type scale (Narrative guardrails) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-heavy: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .title-band :focus-visible {
+      outline: 2px solid var(--brass-on-primary);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+    }
+    h1 { font-size: var(--display-size); line-height: 1.08; }
+    h2 { font-size: var(--headline-size); line-height: 1.15; }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    p { margin: 0 0 var(--space-md) 0; max-width: 68ch; }
+    p:last-child { margin-bottom: 0; }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Title Band (Charter #1 & #2) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-rule-heavy);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass-on-primary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+    .title-band h1 {
+      color: var(--on-primary);
+      margin-bottom: var(--space-md);
+      max-width: 24ch;
+    }
+    .title-band .title-accent {
+      color: var(--brass-on-primary);
+      font-style: italic;
+    }
+    .title-band .lede {
+      color: var(--lede-on-primary);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      max-width: 64ch;
+      margin-bottom: var(--space-lg);
+    }
+    .title-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--nav-border-on-primary);
+    }
+    .charter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+    }
+    .charter-nav a {
+      color: var(--on-primary);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .charter-nav a:hover {
+      color: var(--brass-on-primary);
+      border-bottom-color: var(--outline);
+    }
+    .author-stamp {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--lede-on-primary);
+      letter-spacing: 0.03em;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Statement Cards (Charter #3 & #4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .figure-delta.positive {
+      color: var(--secondary);
+    }
+
+    /* Organization Context Bar */
+    .org-bar {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .field-hint {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Form Controls */
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: 2rem;
+    }
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 32px;
+      cursor: pointer;
+    }
+
+    /* Buttons (Charter) */
+    .btn {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.55rem 1rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-subtle {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-subtle:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-danger {
+      background: transparent;
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .btn-danger:hover {
+      background: var(--error-container);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    .org-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Inline status toast */
+    .status-banner {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border-left: 3px solid var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .status-banner.visible {
+      display: flex;
+    }
+    .status-banner.warn {
+      background: var(--error-container);
+      color: var(--error);
+      border-left-color: var(--error);
+    }
+
+    /* Section Headings (Charter #5) */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-head .section-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin-top: var(--space-xs);
+      margin-bottom: 0;
+    }
+
+    /* Tags (Charter squared stamps) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.18rem 0.5rem;
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .tag.positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .tag.navy {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.4rem 0.75rem;
+      min-height: 36px;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section 1: Manuscript Reader Layout */
+    .reader-split {
+      display: grid;
+      grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .chapter-list-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      max-height: 760px;
+      overflow-y: auto;
+    }
+    .chapter-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-item:last-child { border-bottom: none; }
+    .chapter-item:hover { background: var(--surface-container); }
+    .chapter-item.active {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+    }
+    .chapter-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chapter-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+    .chapter-read-mark {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .chapter-title-line {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .chapter-artefact-line {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .reader-pane {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .reader-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .board-question-box {
+      background: var(--background);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    .lens-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .lens-tab {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.45rem 0.85rem;
+      min-height: 40px;
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .lens-tab:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .lens-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+      background: var(--primary-container);
+    }
+    .reader-prose {
+      max-width: 68ch;
+      line-height: 1.65;
+    }
+    .reader-prose blockquote {
+      margin: var(--space-md) 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border-left: 2px solid var(--primary);
+      font-family: var(--font-headline);
+      font-style: italic;
+      color: var(--on-surface);
+    }
+    .reader-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Tables (Charter) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    table.charter-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: 0.75rem 0.9rem;
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+    table.charter-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.charter-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.charter-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    table.charter-table tbody tr.selected-row {
+      background: var(--primary-container);
+    }
+    table.charter-table .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+
+    /* Section 2: Frameworks Workbench */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .panel-leaf {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: 2px;
+    }
+    .verdict-box {
+      background: var(--background);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .verdict-score {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+    }
+    .chart-box {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+    }
+    .quadrant-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quadrant-cell {
+      background: var(--background);
+      border: var(--hairline);
+      border-top: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .quadrant-cell h4 {
+      margin-bottom: var(--space-xs);
+      color: var(--primary);
+    }
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 460px;
+      overflow-y: auto;
+    }
+    .ledger-item {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Section 3: BFOS Architecture & Tools */
+    .bfos-architecture-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .svg-schematic-wrap {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .engine-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .engine-node:hover { opacity: 0.88; }
+    .labs-agenda-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .agenda-step {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      cursor: pointer;
+      align-items: start;
+    }
+    .agenda-step:hover { background: var(--surface-container); }
+    .agenda-step.active {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+    }
+    .agenda-time {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+    .timer-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--background);
+      padding: var(--space-md);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+    }
+    .timer-display {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+    }
+
+    /* Prompt Library */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .prompt-code {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      color: var(--on-surface);
+    }
+
+    /* Checklist */
+    .checklist-row {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1.3fr) 170px minmax(180px, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .checklist-row:last-child { border-bottom: none; }
+    .tri-toggle {
+      display: inline-flex;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .tri-btn {
+      border: none;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.35rem 0.5rem;
+      min-height: 36px;
+      cursor: pointer;
+      border-right: 1px solid var(--outline-variant);
+    }
+    .tri-btn:last-child { border-right: none; }
+    .tri-btn.sel-yes { background: var(--secondary); color: var(--on-primary); }
+    .tri-btn.sel-no { background: var(--error); color: var(--on-error); }
+    .tri-btn.sel-na { background: var(--surface-container-high); color: var(--on-surface); }
+
+    /* Two-column callouts */
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .numbered-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .numbered-list li {
+      padding-left: var(--space-xs);
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 920px) {
+      .reader-split,
+      .workbench-grid,
+      .bfos-architecture-grid,
+      .prompt-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-list-panel {
+        max-height: 320px;
+      }
+    }
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .reader-pane { padding: var(--space-md); }
+      .checklist-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .quadrant-grid {
+        grid-template-columns: 1fr;
+      }
+      .slider-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Navy Title Band (Charter Cover) -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <span class="title-kicker">Autonomous Enterprise Governance · Executive Portal</span>
+      <h1>The Next Ball: <span class="title-accent">Governing the Autonomous Enterprise</span></h1>
+      <p class="lede">
+        An executive charter and working foresight portal built from Shakti Amarendra's <em>The Next Ball: Cricket, AI and the Art of Governing the Autonomous Enterprise</em>. Browse the twelve-chapter journey, customize all twelve Signature Frameworks to your organization, and run the Board Foresight Operating System (BFOS).
+      </p>
+      <div class="title-meta-row">
+        <nav class="charter-nav" aria-label="Portal sections">
+          <a href="#section-book">01 · Book Reader</a>
+          <a href="#section-frameworks">02 · Signature Frameworks</a>
+          <a href="#section-bfos">03 · BFOS Operating System</a>
+          <a href="#section-prompts">04 · Prompts &amp; Board Audit</a>
+        </nav>
+        <div class="author-stamp">
+          Based on <em>The Next Ball</em> (First Edition, 2027) · Five Lenses: Cricket, Business, GenAI, Algorithms, Foresight
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Top Statement KPI Cards -->
+    <section aria-label="Executive Portal Overview">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="label-voice">Book Architecture</span>
+          <span class="figure-value" id="kpi-reading-progress">0 / 15</span>
+          <span class="figure-delta" id="kpi-reading-sub">Sections reviewed in manuscript reader</span>
+        </div>
+        <div class="figure-card">
+          <span class="label-voice">Signature Frameworks</span>
+          <span class="figure-value" id="kpi-frameworks-count">12 / 12</span>
+          <span class="figure-delta" id="kpi-frameworks-saved">0 customized org artefacts saved</span>
+        </div>
+        <div class="figure-card">
+          <span class="label-voice">BFOS Implementation</span>
+          <span class="figure-value" id="kpi-labs-progress">0 / 10</span>
+          <span class="figure-delta">Board Foresight Labs completed</span>
+        </div>
+        <div class="figure-card">
+          <span class="label-voice">Board Readiness Audit</span>
+          <span class="figure-value" id="kpi-audit-score">0%</span>
+          <span class="figure-delta positive" id="kpi-audit-sub">0 of 18 checklist items verified</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organization Personalization Bar -->
+    <section aria-label="Organization Context Configuration">
+      <div class="org-bar">
+        <div class="field-group">
+          <label class="field-label" for="org-name-input">Organization Name</label>
+          <input type="text" id="org-name-input" value="Meridian Holdings (Sample)" oninput="updateOrgContext()">
+          <span class="field-hint">Sample profile — edit to personalize frameworks &amp; prompts</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="org-sector-input">Industry / Domain</label>
+          <input type="text" id="org-sector-input" value="Consumer Finance &amp; Enterprise Cloud" oninput="updateOrgContext()">
+          <span class="field-hint">Injected into AI prompt scaffolds &amp; briefs</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="org-horizon-select">Strategic Horizon</label>
+          <select id="org-horizon-select" onchange="updateOrgContext()">
+            <option value="2027–2030 (Near-Term Transition)">2027–2030 (Near-Term Transition)</option>
+            <option value="2030–2035 (Structural Reconfiguration)">2030–2035 (Structural Reconfiguration)</option>
+            <option value="2052 (Long-Horizon Vantage)">2052 (Long-Horizon Vantage)</option>
+          </select>
+          <span class="field-hint">2052 is a vantage point, not a prediction</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="org-posture-select">Board Risk Posture</label>
+          <select id="org-posture-select" onchange="updateOrgContext()">
+            <option value="Conservative Stewardship">Conservative Stewardship</option>
+            <option value="Balanced Dual-Speed" selected>Balanced Dual-Speed</option>
+            <option value="Frontier Exploration">Frontier Exploration</option>
+          </select>
+          <span class="field-hint">Calibrates commitment &amp; autonomy defaults</span>
+        </div>
+        <div class="org-actions">
+          <button type="button" class="btn btn-primary" onclick="exportExecutiveCharter()">
+            <i data-lucide="download" aria-hidden="true"></i> Export Charter
+          </button>
+          <button type="button" class="btn btn-danger" id="btn-reset-all" onclick="handleResetWorkspace(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset
+          </button>
+        </div>
+      </div>
+      <div class="status-banner" id="global-status-banner" role="status" aria-live="polite">
+        <span id="global-status-text"></span>
+        <button type="button" class="btn btn-sm btn-subtle" onclick="hideStatusBanner()">Dismiss</button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 1: BROWSE & READ KEY SECTIONS OF THE NEXT BALL
+    ================================================================= -->
+    <section id="section-book" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="label-voice">Section 01 · Interactive Manuscript Reader</span>
+          <h2>Browse &amp; Read Key Sections of <em>The Next Ball</em></h2>
+          <p class="section-lede">
+            Follow the six-stage strategic arc from Cricket to the Boardroom of 2052. Select any section to read narrative reconstructions, corporate evidence, Generative AI concepts, algorithmic models, and foresight rules.
+          </p>
+        </div>
+        <span class="tag">AEG Philosophy · 12 Chapters + Companion</span>
+      </div>
+
+      <!-- Stage Filter Row -->
+      <div class="filter-row" id="stage-filter-row" role="group" aria-label="Filter chapters by strategic stage">
+        <button type="button" class="filter-btn active" onclick="filterChapters('All', this)">All Sections (15)</button>
+        <button type="button" class="filter-btn" onclick="filterChapters('Foundation', this)">Front Matter &amp; 2052 Epilogue</button>
+        <button type="button" class="filter-btn" onclick="filterChapters('See', this)">I · See (Ch. 1–2)</button>
+        <button type="button" class="filter-btn" onclick="filterChapters('Understand', this)">II · Understand (Ch. 3–4)</button>
+        <button type="button" class="filter-btn" onclick="filterChapters('Challenge', this)">III · Challenge (Ch. 5–6)</button>
+        <button type="button" class="filter-btn" onclick="filterChapters('Detect', this)">IV · Detect (Ch. 7–8)</button>
+        <button type="button" class="filter-btn" onclick="filterChapters('Act', this)">V · Act (Ch. 9–11)</button>
+        <button type="button" class="filter-btn" onclick="filterChapters('Simulate', this)">VI · Simulate (Ch. 12)</button>
+      </div>
+
+      <div class="reader-split">
+        <!-- Chapter Index -->
+        <aside class="chapter-list-panel" id="chapter-list-panel" aria-label="Book sections index"></aside>
+
+        <!-- Reading Pane -->
+        <article class="reader-pane" id="reader-pane" aria-live="polite">
+          <div class="reader-header">
+            <div>
+              <span class="label-voice" id="reader-kicker">PROLOGUE · STAGE 0</span>
+              <h3 id="reader-title" style="font-size: var(--headline-size); font-weight: 400; margin-top: 4px;">Loading…</h3>
+              <p class="field-hint" id="reader-subtitle" style="margin-top: 4px;"></p>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-mark-read" onclick="toggleCurrentSectionRead()">
+                Mark as Reviewed
+              </button>
+            </div>
+          </div>
+
+          <div class="board-question-box" id="reader-board-question"></div>
+
+          <div class="lens-switcher" role="tablist" aria-label="Five leadership lenses">
+            <button type="button" class="lens-tab active" data-lens="narrative" onclick="selectReaderLens('narrative', this)">Narrative &amp; Excerpt</button>
+            <button type="button" class="lens-tab" data-lens="cricket" onclick="selectReaderLens('cricket', this)">1 · Cricket</button>
+            <button type="button" class="lens-tab" data-lens="business" onclick="selectReaderLens('business', this)">2 · Business</button>
+            <button type="button" class="lens-tab" data-lens="genai" onclick="selectReaderLens('genai', this)">3 · GenAI &amp; Algorithms</button>
+            <button type="button" class="lens-tab" data-lens="foresight" onclick="selectReaderLens('foresight', this)">4 · Foresight Rule</button>
+          </div>
+
+          <div class="reader-prose" id="reader-prose-body"></div>
+
+          <div class="reader-footer">
+            <div>
+              <span class="label-voice">Signature Artefact: </span>
+              <strong id="reader-artefact-name"></strong>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn btn-sm btn-subtle" onclick="stepChapter(-1)">Previous Section</button>
+              <button type="button" class="btn btn-sm btn-subtle" onclick="stepChapter(1)">Next Section</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-jump-framework" onclick="jumpToActiveFramework()">
+                Customize Framework
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: INTERACTIVE SIGNATURE FRAMEWORKS STUDIO
+    ================================================================= -->
+    <section id="section-frameworks" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="label-voice">Section 02 · Autonomous Enterprise Governance (AEG)</span>
+          <h2>Customize the 12 Signature Frameworks for Your Organization</h2>
+          <p class="section-lede">
+            Select any framework row below to configure its inputs, run live scoring or boundary diagnostics for <strong class="org-name-mirror">your organization</strong>, and save tailored decisions into your Governance Ledger. Note: these frameworks are boardroom decision aids, not validated scientific scales.
+          </p>
+        </div>
+        <span class="tag navy">Interactive Decision Aids · All 12 Chapters</span>
+      </div>
+
+      <!-- 12-Artefact Reference & Selector Table -->
+      <div class="table-wrap">
+        <table class="charter-table" aria-label="The Twelve Chapters and Twelve Signature Frameworks">
+          <thead>
+            <tr>
+              <th>Ch.</th>
+              <th>Framework (Acronym)</th>
+              <th>GenAI &amp; Algorithmic Concept</th>
+              <th>The Board's Question</th>
+              <th class="num-col">Saved</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="frameworks-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Workbench -->
+      <div class="workbench-grid">
+        <!-- Left: Active Framework Controls & Live Calculation -->
+        <div class="panel-leaf" id="framework-workbench-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-sm); border-bottom: var(--hairline); padding-bottom: var(--space-md);">
+            <div>
+              <span class="label-voice" id="fw-kicker">CH. 1 · SIGNATURE FRAMEWORK</span>
+              <h3 id="fw-title" style="font-size: var(--headline-size); font-weight: 400; margin-top: 2px;">Purpose–Adaptation Compass (PAC)</h3>
+              <p class="field-hint" id="fw-end-goal" style="margin-top: 4px;"></p>
+            </div>
+            <span class="tag" id="fw-acronym-tag">PAC</span>
+          </div>
+
+          <!-- Dynamic Framework Interactive Controls Rendered Here -->
+          <div id="fw-interactive-area" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+
+          <!-- Optional Radar Chart Container for PACELCT / RFA / AFB -->
+          <div id="fw-chart-wrapper" style="display: none;">
+            <span class="label-voice" style="display: block; margin-bottom: var(--space-xs);">Visual Diagnostic Profile</span>
+            <div class="chart-box">
+              <canvas id="fw-radar-canvas" aria-label="Framework diagnostic chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Customization Notes & Save -->
+          <div style="border-top: var(--hairline); padding-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm);">
+            <div class="two-col-equal" style="gap: var(--space-md);">
+              <div class="field-group">
+                <label class="field-label" for="fw-initiative-input">Target Enterprise Initiative / AI System</label>
+                <input type="text" id="fw-initiative-input" value="Autonomous Claims &amp; Refund Triage Agent">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="fw-owner-input">Accountable Executive / Board Owner</label>
+                <input type="text" id="fw-owner-input" value="Chief Risk Officer &amp; VP Engineering">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fw-rationale-input">Boardroom Rationale &amp; Guardrail Conditions</label>
+              <textarea id="fw-rationale-input" placeholder="Record the conditions, stop triggers, or evidence requirements for this customization…"></textarea>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; align-items: center;">
+              <span class="field-hint">Saved entries persist in your workspace and export with your Charter.</span>
+              <button type="button" class="btn btn-primary" onclick="saveFrameworkEntry()">
+                <i data-lucide="bookmark-plus" aria-hidden="true"></i> Save to Organization Ledger
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Verdict + Organization Governance Ledger -->
+        <aside class="panel-leaf" aria-label="Live framework verdict and saved ledger">
+          <div>
+            <span class="label-voice">Live Governance Assessment</span>
+            <h3 style="margin-top: 2px;">Output for <span class="org-name-mirror">Meridian Holdings</span></h3>
+          </div>
+
+          <div class="verdict-box" id="fw-verdict-box">
+            <span class="label-voice" id="fw-verdict-label">CURRENT VERDICT</span>
+            <div class="verdict-score" id="fw-verdict-value">—</div>
+            <p id="fw-verdict-summary" style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: 4px;"></p>
+          </div>
+
+          <div style="border-top: var(--hairline); padding-top: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <div>
+                <span class="label-voice">Organization Governance Ledger</span>
+                <p class="field-hint" id="ledger-count-label">0 saved customizations</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="exportLedgerCSV()">
+                <i data-lucide="file-spreadsheet" aria-hidden="true"></i> CSV
+              </button>
+            </div>
+            <div class="ledger-list" id="org-ledger-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: BOARD FORESIGHT OPERATING SYSTEM (BFOS)
+    ================================================================= -->
+    <section id="section-bfos" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="label-voice">Section 03 · Board Foresight Operating System (BFOS)</span>
+          <h2>Explore &amp; Implement the Board Foresight Operating System</h2>
+          <p class="section-lede">
+            AEG establishes the governance philosophy; BFOS is the continuous operating mechanism. Explore the six connected engines, run the ten Board Foresight Labs, conduct a 45-minute board session, and maintain a live Foresight Signal Register.
+          </p>
+        </div>
+        <span class="tag positive">Continuous Foresight Discipline</span>
+      </div>
+
+      <!-- 3.1 Interactive 6 Engines & 8-Stage Cycle -->
+      <div class="bfos-architecture-grid">
+        <div class="svg-schematic-wrap">
+          <span class="label-voice" style="display: block; margin-bottom: var(--space-xs);">Interactive Schematic · Click any BFOS Engine to inspect</span>
+          <svg viewBox="0 0 680 390" width="100%" role="img" aria-label="Board Foresight Operating System 6 Engines and 8-Stage Cycle" style="display: block; height: auto;">
+            <!-- Outer 8-Stage Ring -->
+            <rect x="14" y="14" width="652" height="362" rx="2" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="340" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="var(--tertiary)">8-STAGE BOARD FORESIGHT CYCLE</text>
+            <text x="340" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">1. Frame → 2. Imagine → 3. Stress-test → 4. Challenge → 5. Detect → 6. Prepare → 7. Decide → 8. Learn</text>
+            <line x1="36" y1="72" x2="644" y2="72" stroke="var(--outline)" stroke-width="1.5"/>
+
+            <!-- Engine Nodes (2 rows of 3) -->
+            <g class="engine-node" onclick="selectBfosEngine(0)">
+              <rect id="svg-eng-0" x="36" y="92" width="190" height="110" rx="2" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+              <rect x="36" y="92" width="190" height="4" fill="var(--outline)"/>
+              <text x="50" y="116" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--tertiary)">ENGINE 01</text>
+              <text x="50" y="138" font-family="Libre Caslon Text, serif" font-size="15" font-weight="700" fill="var(--on-surface)">Scenario Engine</text>
+              <text x="50" y="158" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Generates 4–6 plausible</text>
+              <text x="50" y="174" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">futures + PESTLE packs</text>
+              <text x="50" y="192" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--primary)">Labs 1–3 · Ch. 1, 4, 12</text>
+            </g>
+
+            <g class="engine-node" onclick="selectBfosEngine(1)">
+              <rect id="svg-eng-1" x="245" y="92" width="190" height="110" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <rect x="245" y="92" width="190" height="4" fill="var(--outline)"/>
+              <text x="259" y="116" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--tertiary)">ENGINE 02</text>
+              <text x="259" y="138" font-family="Libre Caslon Text, serif" font-size="15" font-weight="700" fill="var(--on-surface)">Threat Engine</text>
+              <text x="259" y="158" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Multi-variable dependencies</text>
+              <text x="259" y="174" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">&amp; risk cascade maps</text>
+              <text x="259" y="192" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--primary)">Lab 4 · Ch. 7, 9, 11</text>
+            </g>
+
+            <g class="engine-node" onclick="selectBfosEngine(2)">
+              <rect id="svg-eng-2" x="454" y="92" width="190" height="110" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <rect x="454" y="92" width="190" height="4" fill="var(--outline)"/>
+              <text x="468" y="116" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--tertiary)">ENGINE 03</text>
+              <text x="468" y="138" font-family="Libre Caslon Text, serif" font-size="15" font-weight="700" fill="var(--on-surface)">Counterfactual Engine</text>
+              <text x="468" y="158" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Tests strategy inversion &amp;</text>
+              <text x="468" y="174" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">fragile assumptions</text>
+              <text x="468" y="192" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--primary)">Labs 5–6 · Ch. 5</text>
+            </g>
+
+            <!-- Connectors row 1 to row 2 -->
+            <line x1="226" y1="147" x2="245" y2="147" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="435" y1="147" x2="454" y2="147" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="549" y1="202" x2="549" y2="232" stroke="var(--outline)" stroke-width="1.5"/>
+
+            <g class="engine-node" onclick="selectBfosEngine(3)">
+              <rect id="svg-eng-3" x="36" y="232" width="190" height="110" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <rect x="36" y="232" width="190" height="4" fill="var(--secondary)"/>
+              <text x="50" y="256" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--secondary)">ENGINE 04</text>
+              <text x="50" y="278" font-family="Libre Caslon Text, serif" font-size="15" font-weight="700" fill="var(--on-surface)">Early-Warning Engine</text>
+              <text x="50" y="298" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Strategic Sentinel weak</text>
+              <text x="50" y="314" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">signals &amp; triggers</text>
+              <text x="50" y="332" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--primary)">Lab 7 · Ch. 2, 4, 7</text>
+            </g>
+
+            <g class="engine-node" onclick="selectBfosEngine(4)">
+              <rect id="svg-eng-4" x="245" y="232" width="190" height="110" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <rect x="245" y="232" width="190" height="4" fill="var(--secondary)"/>
+              <text x="259" y="256" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--secondary)">ENGINE 05</text>
+              <text x="259" y="278" font-family="Libre Caslon Text, serif" font-size="15" font-weight="700" fill="var(--on-surface)">Strategic Playbook</text>
+              <text x="259" y="298" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Pre-decided responses,</text>
+              <text x="259" y="314" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">fallbacks &amp; leader scripts</text>
+              <text x="259" y="332" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--primary)">Lab 8 · Ch. 3, 9, 10</text>
+            </g>
+
+            <g class="engine-node" onclick="selectBfosEngine(5)">
+              <rect id="svg-eng-5" x="454" y="232" width="190" height="110" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <rect x="454" y="232" width="190" height="4" fill="var(--primary)"/>
+              <text x="468" y="256" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--primary)">ENGINE 06</text>
+              <text x="468" y="278" font-family="Libre Caslon Text, serif" font-size="15" font-weight="700" fill="var(--on-surface)">Future Simulation OS</text>
+              <text x="468" y="298" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Living decision system &amp;</text>
+              <text x="468" y="314" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">multi-actor rehearsal</text>
+              <text x="468" y="332" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--primary)">Labs 9–10 · Ch. 12</text>
+            </g>
+
+            <!-- Connectors row 2 -->
+            <line x1="226" y1="287" x2="245" y2="287" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="435" y1="287" x2="454" y2="287" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="340" y="365" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">Human accountability remains sovereign across every engine: AI widens exploration; leaders own judgment.</text>
+          </svg>
+        </div>
+
+        <!-- Engine Inspector Panel -->
+        <aside class="panel-leaf" id="bfos-engine-detail" aria-live="polite"></aside>
+      </div>
+
+      <!-- 3.2 Ten Board Foresight Labs & 45-Minute Board Agenda -->
+      <div class="labs-agenda-grid">
+        <!-- 10 Board Foresight Labs -->
+        <div class="panel-leaf">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-sm); border-bottom: var(--hairline); padding-bottom: var(--space-sm);">
+            <div>
+              <span class="label-voice">Implementation Sequence · Part 4 of Companion</span>
+              <h3 style="margin-top: 2px;">The Ten Board Foresight Labs</h3>
+              <p class="field-hint">Run in order on one strategic question; each lab's output feeds the next.</p>
+            </div>
+            <span class="tag positive" id="labs-badge">0 / 10 Done</span>
+          </div>
+          <div class="table-wrap" style="border-top: none;">
+            <table class="charter-table" aria-label="Ten Board Foresight Labs">
+              <thead>
+                <tr>
+                  <th>Lab</th>
+                  <th>Time</th>
+                  <th>Stage</th>
+                  <th>Deliverable</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="bfos-labs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 45-Minute Board Foresight Agenda Runner -->
+        <div class="panel-leaf">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-sm); border-bottom: var(--hairline); padding-bottom: var(--space-sm);">
+            <div>
+              <span class="label-voice">Boardroom Execution · Section 4.3</span>
+              <h3 style="margin-top: 2px;">45-Minute Board Foresight Agenda</h3>
+              <p class="field-hint">Live timed facilitation sequence for quarterly or special board sessions.</p>
+            </div>
+            <span class="tag">7 Segments</span>
+          </div>
+
+          <div class="timer-strip">
+            <div>
+              <span class="label-voice" id="agenda-active-label">Segment 1 of 7 · 0 to 5 min</span>
+              <div class="timer-display" id="agenda-timer-display">05:00</div>
+            </div>
+            <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+              <button type="button" class="btn btn-sm btn-primary" id="btn-timer-toggle" onclick="toggleAgendaTimer()">Start Segment</button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="stepAgendaSegment(1)">Next</button>
+              <button type="button" class="btn btn-sm btn-subtle" onclick="resetAgendaTimer()">Reset</button>
+            </div>
+          </div>
+
+          <div id="agenda-steps-list" style="border: var(--hairline); background: var(--surface-container-low);"></div>
+        </div>
+      </div>
+
+      <!-- 3.3 Live Board Foresight Dashboard & Signal Register -->
+      <div class="panel-leaf">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md); border-bottom: var(--hairline); padding-bottom: var(--space-md);">
+          <div>
+            <span class="label-voice">Live BFOS Signal &amp; Assumption Register · Section 4.4</span>
+            <h3 style="margin-top: 2px;">Board Foresight Dashboard for <span class="org-name-mirror">Meridian Holdings</span></h3>
+            <p class="field-hint">Pre-seeded with the book's Strategic Assumption Radar baselines. Add, update, or escalate live enterprise signals.</p>
+          </div>
+          <span class="tag">An alert without an owner is not an early-warning system</span>
+        </div>
+
+        <!-- Add New Signal Form -->
+        <div class="org-bar" style="border-top: none; background: var(--background); padding: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="sig-panel-select">BFOS Panel</label>
+            <select id="sig-panel-select">
+              <option value="Early Warning">Early Warning</option>
+              <option value="Scenario Library">Scenario Library</option>
+              <option value="Threat Simulation">Threat Simulation</option>
+              <option value="Counterfactuals">Counterfactuals</option>
+              <option value="Interventions">Interventions</option>
+              <option value="Learning Log">Learning Log</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sig-desc-input">Critical Assumption or Weak Signal</label>
+            <input type="text" id="sig-desc-input" placeholder="e.g., Shadow AI usage spikes in underwriting">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sig-threshold-input">Observable Trigger / Threshold</label>
+            <input type="text" id="sig-threshold-input" placeholder="e.g., >15% unapproved tool traffic in 30d">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sig-owner-input">Named Owner</label>
+            <input type="text" id="sig-owner-input" placeholder="e.g., CISO / Chief Risk Officer">
+          </div>
+          <div class="org-actions">
+            <button type="button" class="btn btn-primary" onclick="addBfosSignal()">Add Signal</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="border-top: none;">
+          <table class="charter-table" aria-label="Live BFOS Signal and Assumption Register">
+            <thead>
+              <tr>
+                <th>Panel</th>
+                <th>Assumption / Weak Signal</th>
+                <th>Observable Trigger &amp; Threshold</th>
+                <th>Named Owner</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bfos-signals-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: PROMPT LIBRARY, 18-POINT CHECKLIST & WALK-AWAY TEST
+    ================================================================= -->
+    <section id="section-prompts" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="label-voice">Section 04 · Companion Toolkit &amp; Governance Audit</span>
+          <h2>Executive AI Prompt Library, 18-Point Checklist &amp; Walk-Away Test</h2>
+          <p class="section-lede">
+            Deploy the book's prompt scaffolds (automatically parameterized for your organization), verify governance readiness across the 18-point Board Foresight Checklist, and stress-test institutional autonomy against the 2052 Walk-Away Test.
+          </p>
+        </div>
+        <span class="tag navy">Board Foresight Companion · Parts 5 &amp; 7</span>
+      </div>
+
+      <!-- 4.1 Prompt Library -->
+      <div class="prompt-grid">
+        <div class="chapter-list-panel" id="prompt-list-panel" aria-label="Prompt Library Cards"></div>
+        <div class="panel-leaf" id="prompt-detail-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-sm);">
+            <div>
+              <span class="label-voice" id="prompt-kicker">CARD 1</span>
+              <h3 id="prompt-title" style="margin-top: 2px;">Four-Archetype Scenario Generator</h3>
+              <p class="field-hint" id="prompt-purpose"></p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-copy-prompt" onclick="copyActivePrompt()">
+              <i data-lucide="copy" aria-hidden="true"></i> Copy Personalized Prompt
+            </button>
+          </div>
+          <div class="prompt-code" id="prompt-rendered-text"></div>
+          <p class="field-hint" id="prompt-copy-feedback" style="color: var(--secondary); font-weight: 600;"></p>
+        </div>
+      </div>
+
+      <!-- 4.2 One-Page 18-Point Board Foresight Checklist -->
+      <div class="panel-leaf">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); border-bottom: var(--hairline); padding-bottom: var(--space-md);">
+          <div>
+            <span class="label-voice">Section 7.3 · Readiness Audit</span>
+            <h3 style="margin-top: 2px;">One-Page 18-Point Board Foresight Checklist</h3>
+            <p class="field-hint">Mark Yes / No / N.A. and record the supporting evidence or required remediation action.</p>
+          </div>
+          <div style="text-align: right;">
+            <span class="label-voice">Verified Readiness</span>
+            <div class="figure-value" id="checklist-readiness-pct" style="font-size: 1.75rem;">0%</div>
+          </div>
+        </div>
+        <div id="checklist-rows-container"></div>
+      </div>
+
+      <!-- 4.3 Walk-Away Test & 8 Governance Guardrails -->
+      <div class="two-col-equal">
+        <div class="panel-leaf">
+          <span class="label-voice">Epilogue · The 2052 Institutional Test</span>
+          <h3>The Five-Question Walk-Away Test</h3>
+          <p style="font-style: italic; color: var(--on-surface-variant);">
+            "If your board walked away tomorrow, what would your institution do on the next ball?"
+          </p>
+          <ol class="numbered-list">
+            <li>Which decisions can the team now make without us and who approved that scope?</li>
+            <li>Which risks have we agreed in advance to accept and which must never be taken?</li>
+            <li>Where are we deliberately unpredictable to rivals and where must we stay legible to those who govern us?</li>
+            <li>If the first plan fails, does anyone besides us know the second?</li>
+            <li>Who is accountable for the choice made on the next ball?</li>
+          </ol>
+        </div>
+
+        <div class="panel-leaf">
+          <span class="label-voice">Section 7.4 · Non-Negotiable Boundaries</span>
+          <h3>The Eight Governance Guardrails</h3>
+          <ul class="numbered-list">
+            <li>Use only authorized information for sensitive analysis.</li>
+            <li>Preserve source provenance for material claims.</li>
+            <li>Separate observed evidence, inference, assumptions, and speculation.</li>
+            <li>Do not present generated scenarios as forecasts without qualification.</li>
+            <li>Do not let AI silently modify governance thresholds or decision rights.</li>
+            <li>Require human review for material strategic, financial, regulatory, customer, or people decisions.</li>
+            <li>Record important prompts, inputs, outputs, and decisions where governance requires it.</li>
+            <li>Periodically test whether the foresight system produces useful signals or merely more information.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer & Attribution -->
+    <footer class="charter-footer">
+      <div>
+        <strong>Source Attribution:</strong> Grounded in <em>The Next Ball: Cricket, AI and the Art of Governing the Autonomous Enterprise</em> by Shakti Amarendra (First Edition, 2027), including the Autonomous Enterprise Governance (AEG) philosophy, the twelve Signature Frameworks, and the Board Foresight Operating System (BFOS).
+      </div>
+      <div>
+        All frameworks are decision aids intended to support structured board deliberation and do not replace independent professional, legal, or regulatory judgment.
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       DATA CATALOGS (Strictly Grounded in The Next Ball Manuscript)
+       All strings use backtick template literals for safe apostrophe/quote handling.
+    ========================================================================= */
+
+    const BOOK_SECTIONS = [
+      {
+        id: `preface`,
+        stage: `Foundation`,
+        num: `Preface & Prologue`,
+        title: `From Cricket to the Boardroom of 2052`,
+        subtitle: `The Second of April 2011 · Five Lenses · From AEG to BFOS`,
+        artefact: `AEG Philosophy & BFOS Overview`,
+        boardQuestion: `How do we make the next decision well before the evidence is complete — without losing sight of the larger game?`,
+        narrative: `<p>Every ball changes the game. On the evening of 2 April 2011 at Wankhede Stadium, India were chasing 275 in the World Cup final. Sehwag, Tendulkar, and Kohli had fallen. Every convention pointed to sending in Yuvraj Singh, the tournament's most destructive batter. Instead, an out-of-form MS Dhoni walked out ahead of him.</p>
+          <blockquote>"The future belongs not to those who predict the next ball, but to those who know what they must preserve and what they must be willing to change."</blockquote>
+          <p>The six that finished the match was not the most important moment. The most important moment came earlier, when the captain had to decide without knowing how the story would end. Boardrooms face the same problem: they must decide before the evidence is complete.</p>
+          <p>This book establishes <strong>Autonomous Enterprise Governance (AEG)</strong> as its overarching philosophy and the <strong>Board Foresight Operating System (BFOS)</strong> as its practical six-engine operating mechanism.</p>`,
+        cricket: `<p><strong>2 April 2011 (Wankhede) &amp; September 2007 (Johannesburg):</strong> Cricket is a decision-making laboratory disguised as a sport. Whether Dhoni promoting himself at No. 5 in 2011 or handing the final over to Joginder Sharma in 2007 with 13 runs to defend, the captain cannot hide behind a presentation when the next ball is already on its way.</p>
+          <p>Rajani Rao notes in the Foreword: <em>"Technology may recommend, negotiate and execute. People remain accountable."</em></p>`,
+        business: `<p>Revenue growth, productivity, and market share tell only part of the story. Like a scoreboard, quarterly KPIs hide fragile dependencies and eroding capabilities. Leaders must distinguish good decisions from fortunate outcomes and move from "Once a Year" strategy to an "Always On" strategic mindset.</p>`,
+        genai: `<p>Generative and agentic AI expand an organization's capacity to sense, imagine, simulate, and challenge its own assumptions. Algorithms such as explore–exploit, optimal stopping, and Bayesian updating translate into disciplined mental models for human judgment—never replacements for human accountability.</p>`,
+        foresight: `<p><strong>Prediction Is Not Foresight:</strong> Prediction tries to narrow the future to one likely outcome and bets on it. Foresight widens the field of possibilities so leaders can prepare for several futures while retaining the freedom to act as weak signals arrive. The year <strong>2052</strong> is a vantage point, not a prediction.</p>`
+      },
+      {
+        id: `ch01`,
+        stage: `See`,
+        num: `Chapter 1`,
+        title: `Purpose Before Performance`,
+        subtitle: `Why Enduring Institutions Reinvent Without Losing Their Identity`,
+        artefact: `Purpose–Adaptation Compass (PAC)`,
+        boardQuestion: `When everything around an institution changes, what must remain unchanged?`,
+        narrative: `<p>On 16 November 2013 at Wankhede Stadium, Sachin Tendulkar walked out for his final Test innings. The boy who had entered international cricket in 1989 was leaving a game transformed by T20, the IPL, and analytics. Yet across 24 years, his commitment to the craft endured.</p>
+          <blockquote>"A strength becomes a weakness when an organization forgets that it was developed for a particular set of conditions."</blockquote>
+          <p>In a corporate review where every metric on the dashboard was green, a VP of Engineering asked the author softly: <em>"Tell me what is not green."</em> A board that sees only green may be looking at a well-managed presentation rather than a well-understood enterprise.</p>`,
+        cricket: `<p><strong>Tendulkar at Sydney (241*, 2004) &amp; Gwalior (200*, 2010):</strong> At Sydney, Tendulkar put away his signature cover drive for an entire innings because Australian bowlers were setting traps outside off stump. He did not abandon the shot—he protected his game until conditions allowed its return.</p>
+          <p><strong>Virender Sehwag in 2008:</strong> 151 off 236 balls to save the Test in Adelaide versus 83 off 68 balls to set up a record chase in Chennai. Same opener, opposite jobs dictated by match context.</p>
+          <p><strong>Rabindra Mehta on Swing:</strong> The seam shows where the ball points, not where it will go—visible cues are not guarantees of behavior.</p>`,
+        business: `<p><strong>Philips, Kodak, and Fujifilm:</strong> Philips (founded 1891, NatLab 1914) divested semiconductors (NXP, 2006), lighting (Signify, 2016), and domestic appliances (2021) to preserve its scientific capability in health technology. Kodak invented a digital camera prototype in 1975 (Steven Sasson) yet filed for Chapter 11 in 2012 because it could not replace its film-and-processing economic model. Fujifilm redeployed fine-chemical and materials expertise into healthcare, cosmetics, and Instax.</p>`,
+        genai: `<p><strong>Transformer Attention (Q/K/V) &amp; RoPE:</strong> Purpose acts as the board's attention filter—Query (what strategic question are we answering?), Key (which signals match?), Value (which capabilities can we deploy?). Multi-head attention evaluates commercial, operational, risk, technology, and stakeholder lenses in parallel. RoPE reminds leaders that chronology changes signal meaning. Overfitting warns against optimizing for yesterday's conditions.</p>`,
+        foresight: `<p><strong>PAC Rule:</strong> Name what belongs in <strong>KEEP</strong> before debating what to <strong>EVOLVE</strong>, <strong>REPLACE</strong>, or <strong>EXPLORE</strong>. Pair this with the <strong>Strategic Assumption Radar</strong> to monitor PESTLE shifts before sunk-cost nostalgia locks in obsolescence.</p>`
+      },
+      {
+        id: `ch02`,
+        stage: `See`,
+        num: `Chapter 2`,
+        title: `Trust Before Triumph`,
+        subtitle: `How Evidence, Calibration, and Accountability Earn Permission to Act`,
+        artefact: `PACELCT Trust Index`,
+        boardQuestion: `What evidence justifies trust when an AI system operates in changing conditions?`,
+        narrative: `<p>Before runs are celebrated, trust walks to the crease. Rahul Dravid—known as "The Wall"—demonstrated across decades that teammates and captains build bold strategies on top of dependable, verified judgment.</p>
+          <blockquote>"Trust begins where certainty ends—and updates one piece of evidence at a time."</blockquote>
+          <p>Consider a bank's AI customer assistant that performs well on thousands of routine questions. Encouraging aggregate satisfaction scores do not automatically earn it the right to authorize disputed refunds or handle vulnerable customers.</p>`,
+        cricket: `<p><strong>Rahul Dravid ("The Wall"):</strong> Reliability under hostile conditions creates the foundation upon which attacking partners can take calculated risks. Trust is earned through consistency across shifting pitches, not one highlight reel.</p>`,
+        business: `<p>Financial institutions and regulated enterprises cannot treat AI confidence as binary. Earning deployment scope requires matching evidence quality, oversight controls, and auditability to the stakes of each customer interaction.</p>`,
+        genai: `<p><strong>Constitutional AI &amp; Bayesian Updating:</strong> Constitutional principles bound how models reason, while Bayesian updating reminds boards that confidence is never static—every anomaly, override, or shift in data distribution must revise the institution's posterior trust in the system.</p>`,
+        foresight: `<p><strong>PACELCT Rule:</strong> Evaluate autonomous systems systematically across Predictability, Accountability, Calibration, Explainability, Legitimacy, Continuity, and Transparency before expanding operational scope.</p>`
+      },
+      {
+        id: `ch03`,
+        stage: `Understand`,
+        num: `Chapter 3`,
+        title: `Leadership Before Authority`,
+        subtitle: `Designing Decision Conditions, Boundaries, and Safe Interruption`,
+        artefact: `Delegation–Interruption Protocol (DIP)`,
+        boardQuestion: `Who may act, who may yield, who may stop the work, and who owns the escalation?`,
+        narrative: `<p>Johannesburg, September 2007. Pakistan need 13 runs from the last over with one wicket left. MS Dhoni hands the ball to Joginder Sharma—nobody's obvious choice. Dhoni delegates the delivery within a carefully set field and stays close enough to adjust between balls.</p>
+          <blockquote>"The principle is not 'stop quickly.' It is 'know in advance what would make you stop.' That is the difference between governance by instinct and governance by design."</blockquote>
+          <p>Delegation is not the absence of leadership. It is the deliberate design of authority, boundaries, and safe pause states when many humans and AI agents act concurrently.</p>`,
+        cricket: `<p><strong>Dhoni's Final Over (2007 World T20 Final):</strong> A defined task (the over), a clear boundary (the field placement), continuous ball-by-ball adjustment, and total captaincy accountability for the result regardless of outcome.</p>`,
+        business: `<p>When automated workflows or trading systems (such as Knight Capital's historic failure) lack a pre-designed safe pause state, stopping mid-flight can be as damaging as running unchecked. When employees become agents and agents become teams, authority boundaries must be explicit.</p>`,
+        genai: `<p><strong>Agentic Orchestration &amp; OS Pre-emption:</strong> Operating systems teach leaders the discipline of context switching: save the process state cleanly before yielding or interrupting so work can resume, redirect, or terminate without corrupting enterprise records.</p>`,
+        foresight: `<p><strong>DIP Rule (Four Plain Words):</strong> <em>Go, give way, stop, hand up</em> — operationalized via <strong>Act</strong>, <strong>Yield</strong>, <strong>Interrupt</strong>, and <strong>Escalate</strong> with a live DIP Score triggering boundary transitions automatically.</p>`
+      },
+      {
+        id: `ch04`,
+        stage: `Understand`,
+        num: `Chapter 4`,
+        title: `Culture Before Talent`,
+        subtitle: `Routing Expertise to the Problem Across Organizational Networks`,
+        artefact: `Talent-to-Value Network (TVN)`,
+        boardQuestion: `Does expertise actually reach the problem—and what happens when signals meet silos?`,
+        narrative: `<p>A network can contain world-class specialists and still be slow, fragile, or blind. Its strength lies not only in individual brilliance, but in the culture contract and routing paths through which expertise becomes coordinated action.</p>
+          <blockquote>"Culture eats strategy for breakfast—because culture determines whether weak signals surface in minutes or stay buried in silos."</blockquote>`,
+        cricket: `<p><strong>The Balcony at Lord's &amp; Team Selection:</strong> Leadership that backs unconventional talent and builds psychological trust transforms isolated individuals into a fungible, resilient eleven capable of responding under pressure.</p>`,
+        business: `<p><strong>Netflix &amp; Uber Mirrors:</strong> High-context, high-autonomy cultures versus fragmented accountability traps. Boards must watch four culture early-warning signals: near-miss escalation time, critical-role concentration, cross-silo project velocity, and shadow AI usage.</p>`,
+        genai: `<p><strong>Mixture of Experts (MoE) &amp; Network Routing:</strong> Just as MoE architectures route tokens dynamically to specialized sub-networks rather than activating every parameter blindly, high-performing enterprises route live problems to the right domain experts.</p>`,
+        foresight: `<p><strong>TVN Five Futures:</strong> Diagnose whether your enterprise is trending toward a <em>Connected Enterprise</em>, <em>Fragmented Enterprise</em>, <em>Ecosystem Enterprise</em>, <em>Talent Concentration Trap</em>, or <em>Learning Organization</em>.</p>`
+      },
+      {
+        id: `ch05`,
+        stage: `Challenge`,
+        num: `Chapter 5`,
+        title: `Strategy Before Execution`,
+        subtitle: `Treating Commitments as Hypotheses and Pricing Reversibility`,
+        artefact: `Strategic Commitment Gate (SCG)`,
+        boardQuestion: `When do we keep searching, run a bounded test, commit capital, pivot, or stop?`,
+        narrative: `<p>Before the coin goes up at the toss, the captain has already weighed the pitch, overhead conditions, and match-ups—yet knows that commitment must remain proportional to evidence.</p>
+          <blockquote>"Explore deliberately. Commit proportionately. Keep watching."</blockquote>
+          <p>The Evidence–Reversibility Rule is direct: the harder a strategic decision is to undo, the stronger the evidence required before crossing the gate.</p>`,
+        cricket: `<p><strong>Before the Coin Goes Up:</strong> Reading pitch moisture and weather patterns before committing to bat or bowl first—treating pre-match strategy as a live hypothesis rather than an unchangeable dogma.</p>`,
+        business: `<p>Corporate commitments fail when irreversible capital is deployed on fragile assumptions without pre-agreed milestones or exit options. Boards need a formal gate on a Tuesday morning to decide: Experiment, Continue, Commit, Pivot, or Stop.</p>`,
+        genai: `<p><strong>RAG, Optimal Stopping &amp; Counterfactuals:</strong> Retrieval-Augmented Generation grounds decisions in verified institutional evidence rather than fluent guesses. Optimal stopping theory (the 37% / 61% look-then-leap rules) forces boards to decide in advance how much search is enough.</p>`,
+        foresight: `<p><strong>SCG Rule:</strong> Every major commitment passes through five inputs—<em>Evidence</em>, <em>Alternatives</em>, <em>Information Value</em>, <em>Reversibility</em>, and <em>Commitment Threshold</em>—before authorizing capital.</p>`
+      },
+      {
+        id: `ch06`,
+        stage: `Challenge`,
+        num: `Chapter 6`,
+        title: `Innovation Before Comfort`,
+        subtitle: `Right-Sizing Intelligence and Bounded Experimentation`,
+        artefact: `Experiment-to-Scale Flywheel (ESF)`,
+        boardQuestion: `What is the smallest credible experiment that makes uncertainty cheaper to resolve?`,
+        narrative: `<p>Innovation need not mean betting the enterprise on an unproven thesis. A captain who refuses the standard attack tests new angles in bounded spells—buying information while the cost of being wrong remains affordable.</p>
+          <blockquote>"Each completed cycle, including one that ends in Stop, leaves the organization better informed and the next cycle cheaper."</blockquote>`,
+        cricket: `<p><strong>Refusing the Standard Attack &amp; The Runway Story:</strong> Stepping outside institutional comfort zones—whether altering bowling plans mid-spell or walking a fashion-show runway alongside engineering peers—builds the courage to test unconventional capabilities.</p>`,
+        business: `<p>Establishing enterprises must reinvent around capabilities they uniquely possess without abandoning their foundational core. Avoid both timid incrementalism and reckless all-in bets.</p>`,
+        genai: `<p><strong>Right-Sizing Intelligence, LoRA &amp; The Knapsack Problem:</strong> Not every problem requires a frontier model; LoRA fine-tuning adapts base capabilities efficiently. The Knapsack Problem forces boards to pack the highest-value experiments within fixed capital and attention budgets.</p>`,
+        foresight: `<p><strong>ESF Five-Stage Flywheel:</strong> <em>Frame → Experiment → Measure → Learn → Decide</em>, with four explicit exits: <strong>Scale, Refine, Repeat, or Stop</strong>.</p>`
+      },
+      {
+        id: `ch07`,
+        stage: `Detect`,
+        num: `Chapter 7`,
+        title: `Risk, Resilience and Early Warning`,
+        subtitle: `Reading Weak Signals Before History Breaks`,
+        artefact: `Weak-Signal Escalation Matrix (WSEM)`,
+        boardQuestion: `What is beginning to change that historical metrics and green dashboards cannot show?`,
+        narrative: `<p>In business, crises rarely begin when quarterly revenue collapses or the regulator arrives. Those are the wickets. Before them come quieter signals: subtle shifts in customer behavior, model drift, employees inventing workarounds, or a regulator changing its language.</p>
+          <blockquote>"The most dangerous organization is not the one with weak controls. It is the one with excellent controls for a world that no longer exists."</blockquote>`,
+        cricket: `<p><strong>Anil Kumble ("One More Over?"):</strong> In the space of half a minute, Kumble spotted a faint signal on the pitch, weighed it, ran a low-cost test, and kept the option to stop. The Kumble Principle: <em>do not let an important uncertainty pass without deciding what one more look is worth.</em></p>`,
+        business: `<p><strong>Hydro One &amp; Four Stress Tests:</strong> Connecting strategic objectives directly to dynamic indicators, named owners, and pre-agreed escalation triggers so boards act while exposure is still small.</p>`,
+        genai: `<p><strong>Adversarial Board Member &amp; Drift Monitoring:</strong> Use Generative AI to stress-test assumptions and monitor out-of-distribution drift, distinguishing overfitting to historical controls from genuine generalization.</p>`,
+        foresight: `<p><strong>Strategic Sentinel + WSEM:</strong> The Sentinel senses via six stages (<em>SCAN → DETECT → CORRELATE → INTERPRET → TRIGGER → LEARN</em>); WSEM converts signals into accountable board responses.</p>`
+      },
+      {
+        id: `ch08`,
+        stage: `Detect`,
+        num: `Chapter 8`,
+        title: `Succession Before Success`,
+        subtitle: `Distilling Institutional Wisdom Beyond Any Single Leader`,
+        artefact: `Knowledge Continuity Ledger (KCL)`,
+        boardQuestion: `If a key executive or critical system custodian walks out tomorrow, what knowledge survives?`,
+        narrative: `<p>Suppose the early-warning system works and the disruption is absorbed. Now ask a question no dashboard answers: who made it work? Too often, institutional survival rests on one leader's judgment or one engineer's tribal memory.</p>
+          <blockquote>"Data retention is not knowledge preservation. The context that matters most lives in undocumented decisions, exceptions, and the reasoning behind a system's design."</blockquote>`,
+        cricket: `<p><strong>The Fitness Standard You Leave Behind:</strong> Raising institutional standards—as seen in modern Indian cricket fitness and high-pressure chases like Kohli and Pandya at the crease—so excellence transfers to the next generation rather than retiring with one star.</p>`,
+        business: `<p><strong>Tata's 158-Year Succession Experiment &amp; COCOMO:</strong> Long-lived institutions codify values, governance structures, and recorded project histories so foresight rests on institutional memory rather than whoever happens to be in the room.</p>`,
+        genai: `<p><strong>Knowledge Graphs, Distillation &amp; The Human Cache:</strong> "Don't clone the leader, distil the leader." Represent critical relationships in living knowledge graphs while managing caching and intentional forgetting.</p>`,
+        foresight: `<p><strong>KCL Rule:</strong> Map every critical knowledge asset, its custodian, verification evidence, and continuity risk to one of four actions: <strong>Preserve, Transfer, Refresh, or Retire</strong>.</p>`
+      },
+      {
+        id: `ch09`,
+        stage: `Act`,
+        num: `Chapter 9`,
+        title: `Resilience Before Results`,
+        subtitle: `Earning Autonomy Through Reversibility and Calibration`,
+        artefact: `Reversibility-First Autonomy (RFA)`,
+        boardQuestion: `How hard is this AI decision to undo, and is our validation evidence strong enough for that rung of autonomy?`,
+        narrative: `<p>The Gabba, Brisbane, 19 January 2021. Three hundred and twenty-eight runs stood between India and history at a fortress where visiting teams did not win. Cheteshwar Pujara absorbed blows without retreating; Rishabh Pant played the next delivery on its merits until 329 for 7 sealed the series 2–1.</p>
+          <blockquote>"Every captain knows that a batting order is a statement of trust. Reversibility-First Autonomy is a batting order for machines."</blockquote>`,
+        cricket: `<p><strong>Brisbane 2021 (The Gabba):</strong> Pujara's refusal to move backwards and Pant's situational clarity turned survival into victory—preserving the capability rather than freezing in a rigid container.</p>`,
+        business: `<p>Boards must match autonomy to consequence: verify whether confidence scores match real correctness on current data, mandate human routing for non-negotiable case types, and define triggers that step autonomy back down.</p>`,
+        genai: `<p><strong>Confidence Calibration &amp; Selective Prediction:</strong> Calibrated models know what they do not know—recording abstentions, overrides, and escalations when the world stops matching training distributions.</p>`,
+        foresight: `<p><strong>RFA Four Dimensions &amp; Ladder:</strong> Assess <em>Impact</em>, <em>Evidence</em>, <em>Reversibility</em>, and <em>Intervention</em> to place any system on Rungs 1 through 4 of earned autonomy.</p>`
+      },
+      {
+        id: `ch10`,
+        stage: `Act`,
+        num: `Chapter 10`,
+        title: `The Spirit of the Game`,
+        subtitle: `Translating Boardroom Principles into Enforceable Runtime Policies`,
+        artefact: `Principle-to-Policy Control Loop (PPCL)`,
+        boardQuestion: `Can every declared ethical principle be traced directly to enforceable workflow rules, tests, and corrections?`,
+        narrative: `<p>Eden Gardens, 2001. Australia arrived with sixteen consecutive Test wins. India were bowled out for 171 following on against 445. VVS Laxman and Rahul Dravid did not try to recover 274 runs in one stroke; they faced the next ball with accumulated judgment until history turned.</p>
+          <blockquote>"A constraint on a slide is not a constraint in the system. Values become meaningful when they change what an organization permits, measures, and corrects."</blockquote>`,
+        cricket: `<p><strong>Eden Gardens 2001 (Laxman &amp; Dravid):</strong> When the destination seems impossibly distant, progress begins by getting the next decision right—resisting spectacle in favor of disciplined execution within sound principles.</p>`,
+        business: `<p><strong>Apple and Dell — Principles in Practice:</strong> Distinguishing performative ethics statements from binding operational policies across privacy, supply chains, and automated customer decisions.</p>`,
+        genai: `<p><strong>Runtime Guardrails &amp; Constrained Optimization:</strong> "Win, but not at any price." Embed hard constraints directly into agentic runtimes rather than relying on post-hoc apologies.</p>`,
+        foresight: `<p><strong>PPCL Rule:</strong> Maintain an unbroken audit chain from <em>Board Principle → Policy Rule → Runtime Guardrail → Verification Test → Corrective Action</em>.</p>`
+      },
+      {
+        id: `ch11`,
+        stage: `Act`,
+        num: `Chapter 11`,
+        title: `The Crisis Man`,
+        subtitle: `Containing Cascade Failure While Preserving Core Capabilities`,
+        artefact: `Crisis Containment Envelope (CCE)`,
+        boardQuestion: `When core assumptions fail, can we isolate the blast radius and protect minimum vital capabilities?`,
+        narrative: `<p>In a college final against seniors, captain Abhishek Ghosh pulled Shakti out of the spectator stands to open the bowling. His first ball went for six, his second for four, and his third rattled the stumps—a reminder that latent capability and resilience often reside outside conventional scripts.</p>
+          <blockquote>"Excessive optimization strips out the very buffers that make an organization survivable."</blockquote>`,
+        cricket: `<p><strong>The Last Wicket &amp; The Spectator-Stand Bowler:</strong> Staying in the game under acute pressure requires composure, role clarity, and the willingness to deploy unexpected reserves before the final wicket falls.</p>`,
+        business: `<p><strong>NVIDIA, Kodak, and Equifax:</strong> NVIDIA's years-long exploration budget in GPU acceleration and CUDA looked costly until AI demand exploded. Conversely, Equifax and Kodak illustrate how uncontained vulnerabilities or rigid models turn shocks into existential crises.</p>`,
+        genai: `<p><strong>PEFT, Generative Red-Teaming &amp; Graceful Degradation:</strong> Adapt rapidly without rebuilding the entire stack (PEFT), probe weaknesses adversarially before adversaries do, and engineer graceful degradation paths.</p>`,
+        foresight: `<p><strong>CCE Logic (Protect. Contain. Restore. Decide.):</strong> Pre-define <em>Critical Capabilities</em>, <em>Failure Limits</em>, <em>Containment Boundaries</em>, <em>Recovery Priorities</em>, and <em>Named Stop Authority</em>.</p>`
+      },
+      {
+        id: `ch12`,
+        stage: `Simulate`,
+        num: `Chapter 12`,
+        title: `The Boardroom of 2052`,
+        subtitle: `Coaching an Adaptive Ecosystem of Humans and Agents`,
+        artefact: `Adaptive Futures Boardroom (AFB)`,
+        boardQuestion: `How do we govern a multi-actor ecosystem that reacts to our own strategic moves?`,
+        narrative: `<p>Gary Kirsten's hardest moment in the Wankhede dressing room was not the final over—it was the moment before the first ball, when the coach had to let go. What remained was not the coach's brilliance, but whether the team could think and adapt without him.</p>
+          <blockquote>"A strategy is not simply a plan against the environment. It is a plan in an environment populated by other decision-makers."</blockquote>`,
+        cricket: `<p><strong>Gary Kirsten's Dressing Room:</strong> A coach cannot attend to every signal or play every delivery; the coach builds the decision conditions, match-up awareness, and composure so players solve novel challenges on the field.</p>`,
+        business: `<p><strong>Amazon, Google &amp; Bill Campbell:</strong> Coaching the institution so leadership standards scale beyond individual founders. Boards must screen signals across 8 dimensions: Impact, Time to Impact, Confidence, Reversibility, Dependency, Strategic Interaction, Purpose Exposure, and Trust/Ethics.</p>`,
+        genai: `<p><strong>Digital Twins, Multi-Agent Simulation &amp; Game Theory:</strong> Competitors, regulators, customers, and rival AI agents react to every move you make. Simulate second-order interaction loops before committing.</p>`,
+        foresight: `<p><strong>AFB Five Stages:</strong> <em>Construct Futures → Model Participants → Simulate Reactions → Identify Robust Choices → Set Triggers</em>, yielding Robust Choices, Contingent Bets, and Adaptation Triggers.</p>`
+      },
+      {
+        id: `epilogue`,
+        stage: `Foundation`,
+        num: `Epilogue`,
+        title: `The 2052 Match Continues`,
+        subtitle: `Changing the Problem · The Walk-Away Test · Beginning Again`,
+        artefact: `The 5-Question Walk-Away Test`,
+        boardQuestion: `If your board walked away tomorrow, what would your institution do on the next ball?`,
+        narrative: `<p>In 2052, India need 78 runs with five wickets in hand. The AI coaching system has simulated millions of sequences and offered three coherent plans—none optimal against every reply. Australia's AI has modeled every known Indian batter.</p>
+          <blockquote>"India's most valuable move may therefore be to change the assumptions rather than to outplay them."</blockquote>
+          <p>Three tactical shifts illustrate strategic unpredictability: sending in an unknown humanoid batter without match history, switching stance mid-over to force costly recalculation, or deploying a night watchman to protect core scorers for a softer ball.</p>`,
+        cricket: `<p><strong>Changing the Problem in 2052:</strong> When an opponent's predictive model knows your historical patterns, winning requires changing the problem—balancing deliberate unpredictability toward rivals with clear legibility to those who govern you.</p>`,
+        business: `<p>Enduring institutions pass the Walk-Away Test: frontline leaders know which risks are acceptable, which are forbidden, what Plan B entails when Plan A breaks, and exactly who owns the next decision.</p>`,
+        genai: `<p>Even in a 2052 world of physiological telemetry and real-time multi-agent simulation, technology remains an instrument of rehearsal—never the holder of moral or fiduciary accountability.</p>`,
+        foresight: `<p><strong>Final Synthesis:</strong> Every match reaches its final ball, yet curiosity invites us to begin again. <em>The next ball is always waiting.</em></p>`
+      },
+      {
+        id: `companion`,
+        stage: `Foundation`,
+        num: `Appendix`,
+        title: `The Board Foresight Companion`,
+        subtitle: `Ten Labs · 45-Minute Agenda · Prompt Library · PACELCT Technical Lab`,
+        artefact: `BFOS Operational Toolkit`,
+        boardQuestion: `How do we turn twelve chapters of strategic governance into an 8-to-10 week organizational capability?`,
+        narrative: `<p>The book teaches a way of thinking; the Board Foresight Companion turns it into repeatable practice. It organizes every toolkit, worksheet, prompt scaffold, and study checklist in the exact sequence a leadership team uses them.</p>
+          <p><strong>Five Routes into Practice:</strong> Rapid overview (45 min), Board/leadership workshop (45 min–3 hrs), Chapter-by-chapter study (1 hr/chapter), Full 10-Lab capability build (8–10 weeks), or Half-day AI Agent Autonomy Audit (PACELCT Technical Lab).</p>`,
+        cricket: `<p>Like structured net sessions tailored to upcoming pitch conditions, the 10 Board Foresight Labs provide safe, repeatable rehearsal before match pressure removes the luxury of deliberation.</p>`,
+        business: `<p>Integrates an 8-panel live Board Foresight Dashboard—Scenario Library, Threat Simulation, Counterfactuals, Early Warning, Signal Tracker, Interventions, Playbook, and Learning Log—into recurring board governance.</p>`,
+        genai: `<p>Provides 14+ operational prompt cards grounded in strict provenance guardrails: separate observed evidence from inference, never fabricate metrics, and never permit AI to silently alter risk thresholds.</p>`,
+        foresight: `<p><strong>Closing Mandate:</strong> Measure your foresight system periodically using the 18-Point Checklist to confirm it produces actionable decisions rather than merely more information.</p>`
+      }
+    ];
+
+    const SIGNATURE_FRAMEWORKS = [
+      {
+        ch: 1, id: `pac`, acronym: `PAC`,
+        name: `Purpose–Adaptation Compass`,
+        genai: `Transformer attention (Q/K/V, multi-head, RoPE)`,
+        algo: `Attention; explore vs exploit; overfitting`,
+        question: `What must endure and what can change?`,
+        endGoal: `Separate enduring institutional purpose and core capabilities from replaceable business models.`
+      },
+      {
+        ch: 2, id: `pacelct`, acronym: `PACELCT`,
+        name: `PACELCT Trust Index`,
+        genai: `Constitutional AI`,
+        algo: `Bayesian updating`,
+        question: `What evidence justifies trust?`,
+        endGoal: `Score seven trust pillars to determine whether an AI system has earned bounded operational scope.`
+      },
+      {
+        ch: 3, id: `dip`, acronym: `DIP`,
+        name: `Delegation–Interruption Protocol`,
+        genai: `Agentic AI, multi-agent orchestration`,
+        algo: `Pre-emption and safe interruption`,
+        question: `Who may act, who may stop the work?`,
+        endGoal: `Define live boundary scores governing Act, Yield, Interrupt, and Escalate ("go, give way, stop, hand up").`
+      },
+      {
+        ch: 4, id: `tvn`, acronym: `TVN`,
+        name: `Talent-to-Value Network`,
+        genai: `Mixture of Experts (MoE)`,
+        algo: `Network routing`,
+        question: `Does expertise reach the problem?`,
+        endGoal: `Diagnose culture early-warning signals and remove decision bottlenecks across enterprise silos.`
+      },
+      {
+        ch: 5, id: `scg`, acronym: `SCG`,
+        name: `Strategic Commitment Gate`,
+        genai: `Retrieval-Augmented Generation (RAG)`,
+        algo: `Optimal stopping, counterfactuals, backcasting`,
+        question: `When do we search, test, commit or stop?`,
+        endGoal: `Evaluate 5 gate inputs to decide Experiment, Continue, Commit, Pivot, or Stop proportionately to reversibility.`
+      },
+      {
+        ch: 6, id: `esf`, acronym: `ESF`,
+        name: `Experiment-to-Scale Flywheel`,
+        genai: `LoRA fine-tuning; right-sized intelligence`,
+        algo: `Experimentation as information; Knapsack`,
+        question: `What is the smallest credible test?`,
+        endGoal: `Turn uncertainty into bounded experiments (Frame → Experiment → Measure → Learn → Decide).`
+      },
+      {
+        ch: 7, id: `wsem`, acronym: `WSEM`,
+        name: `Weak-Signal Escalation Matrix`,
+        genai: `AI risk sensing, drift monitoring`,
+        algo: `Overfitting vs generalization`,
+        question: `What is changing that history can't show?`,
+        endGoal: `Pair the 6-stage Strategic Sentinel with weighted escalation thresholds and named board owners.`
+      },
+      {
+        ch: 8, id: `kcl`, acronym: `KCL`,
+        name: `Knowledge Continuity Ledger`,
+        genai: `Knowledge graphs & model distillation`,
+        algo: `Caching and forgetting`,
+        question: `What knowledge must survive?`,
+        endGoal: `Register critical knowledge assets, custodians, and evidence to Preserve, Transfer, Refresh, or Retire.`
+      },
+      {
+        ch: 9, id: `rfa`, acronym: `RFA`,
+        name: `Reversibility-First Autonomy`,
+        genai: `Confidence calibration, selective prediction`,
+        algo: `Fault tolerance, constrained optimization`,
+        question: `How much autonomy has been earned?`,
+        endGoal: `Match AI autonomy ("batting order for machines") to Impact, Evidence, Reversibility, and Intervention.`
+      },
+      {
+        ch: 10, id: `ppcl`, acronym: `PPCL`,
+        name: `Principle-to-Policy Control Loop`,
+        genai: `Runtime guardrails`,
+        algo: `Constrained optimization`,
+        question: `Are our principles enforceable in workflow?`,
+        endGoal: `Trace institutional values directly into operational rules, runtime controls, tests, and corrective loops.`
+      },
+      {
+        ch: 11, id: `cce`, acronym: `CCE`,
+        name: `Crisis Containment Envelope`,
+        genai: `Generative red-teaming & PEFT`,
+        algo: `Graceful degradation & exploration budget`,
+        question: `Can one failure be contained?`,
+        endGoal: `Define what must be protected, isolated, and restored first ("Protect. Contain. Restore. Decide.").`
+      },
+      {
+        ch: 12, id: `afb`, acronym: `AFB`,
+        name: `Adaptive Futures Boardroom`,
+        genai: `Digital twins, multi-agent simulation`,
+        algo: `Game theory & 8-dimension signal screen`,
+        question: `How do we govern a system that adapts to us?`,
+        endGoal: `Rehearse multi-actor futures to identify Robust Choices, Contingent Bets, and Adaptation Triggers.`
+      }
+    ];
+
+    const BFOS_ENGINES = [
+      {
+        num: `01`, name: `Scenario Engine`,
+        role: `Generates plausible futures rather than anchoring decisions on a single forecast.`,
+        tools: `Four-Archetype Scenarios (Baseline Drift, Extreme Shock, Wild-Card Acceleration, Adjacent-Market Disruption) + PESTLE mapping.`,
+        where: `Labs 1 to 3 · Chapters 1, 4, 12`,
+        output: `Scenario Pack & Provocative Future Headlines`
+      },
+      {
+        num: `02`, name: `Threat Engine`,
+        role: `Identifies forces, dependencies, delays, nonlinearities, and feedback loops that could destabilize strategy.`,
+        tools: `Multi-variable Threat Simulation (4–7 variables) + Cascade Impact Chart.`,
+        where: `Lab 4 · Chapters 7, 9, 11`,
+        output: `Threat Matrix & Driver–Dependency Map`
+      },
+      {
+        num: `03`, name: `Counterfactual Engine`,
+        role: `Challenges hidden assumptions by asking what if a critical event were removed, shifted, reversed, or inverted.`,
+        tools: `Counterfactual Timelines + Strategy Autopsy + Strategy Inversion.`,
+        where: `Labs 5 & 6 · Chapter 5`,
+        output: `Strategy Vulnerability Table & Assumption Stress-Test`
+      },
+      {
+        num: `04`, name: `Early-Warning Engine`,
+        role: `Detects weak signals and shadow indicators confirming a plausible future is beginning to emerge.`,
+        tools: `Strategic Sentinel (SCAN → DETECT → CORRELATE → INTERPRET → TRIGGER → LEARN) + WSEM.`,
+        where: `Lab 7 · Chapters 2, 4, 7`,
+        output: `Observable Trigger & Threshold Monitoring Sheet`
+      },
+      {
+        num: `05`, name: `Strategic Playbook`,
+        role: `Pre-decides contingency pathways, containment envelopes, and leader scripts before crisis pressure arrives.`,
+        tools: `Intervention Matrix comparing options on speed, cost, and reversibility + CCE + DIP.`,
+        where: `Lab 8 · Chapters 3, 9, 10`,
+        output: `Pre-Authorized Playbook & Escalation Routes`
+      },
+      {
+        num: `06`, name: `Future Simulation OS`,
+        role: `Integrates scenarios, signals, assumptions, and actor incentives into an ongoing, living decision system.`,
+        tools: `Ecosystem Game Board + 2052 Backcast Strategy Map + Multi-Future Decision Canvas.`,
+        where: `Labs 9 & 10 · Chapter 12`,
+        output: `Robust Choices, Contingent Bets & Adaptation Triggers`
+      }
+    ];
+
+    const BFOS_LABS = [
+      { id: 1, name: `Future Headlines`, time: `30 min`, stage: `Imagine`, deliverable: `Three headlines + assumptions to test` },
+      { id: 2, name: `Four Futures`, time: `45 min`, stage: `Imagine`, deliverable: `Initial scenario pack` },
+      { id: 3, name: `PESTLE Stress Test`, time: `45 min`, stage: `Imagine`, deliverable: `Scenario PESTLE maps` },
+      { id: 4, name: `Threat Cascade`, time: `45 min`, stage: `Stress-test`, deliverable: `Threat matrix + cascade chart` },
+      { id: 5, name: `Counterfactual Board`, time: `45 min`, stage: `Challenge`, deliverable: `Counterfactual pack` },
+      { id: 6, name: `Strategy Autopsy`, time: `60 min`, stage: `Challenge / Learn`, deliverable: `Strategy vulnerability table` },
+      { id: 7, name: `Strategic Sentinel`, time: `45 min`, stage: `Detect`, deliverable: `Early-warning dashboard` },
+      { id: 8, name: `Intervention Game`, time: `45 min`, stage: `Prepare`, deliverable: `Strategic playbook` },
+      { id: 9, name: `Ecosystem Game Board`, time: `60 min`, stage: `Decide`, deliverable: `Ecosystem game board` },
+      { id: 10, name: `Board of 2052`, time: `60 min`, stage: `All`, deliverable: `Backcast strategy map` }
+    ];
+
+    const AGENDA_SEGMENTS = [
+      { time: `0 to 5 min`, mins: 5, title: `Frame the Strategic Question`, detail: `Define decision horizon, non-negotiable purpose, and exact board vs. management decision rights.` },
+      { time: `5 to 12 min`, mins: 7, title: `Review Four Futures & Primary Assumptions`, detail: `Inspect Baseline Drift, Extreme Shock, Wild-Card, and Adjacent Disruption assumptions.` },
+      { time: `12 to 20 min`, mins: 8, title: `Examine Top Threat Cascade & Pressure Points`, detail: `Trace second- and third-order dependencies across technology, regulation, and talent.` },
+      { time: `20 to 27 min`, mins: 7, title: `Counterfactual Timeline & Strategy Inversion`, detail: `Test which single broken assumption would invalidate the current operating plan.` },
+      { time: `27 to 34 min`, mins: 7, title: `Leading Signals, Triggers & Thresholds`, detail: `Review Strategic Sentinel flags approaching pre-agreed quantitative thresholds.` },
+      { time: `34 to 40 min`, mins: 6, title: `Compare Interventions on Speed, Cost & Reversibility`, detail: `Weigh bounded pilots (ESF) and exit-cost assessments (SCG) before committing capital.` },
+      { time: `40 to 45 min`, mins: 5, title: `Decide, Assign Owners & Record Monitoring Questions`, detail: `Lock in named accountable owners, review dates, and update the Learning Log.` }
+    ];
+
+    const PROMPT_CARDS = [
+      {
+        id: `card1`,
+        num: `Card 1`,
+        title: `Four-Archetype Scenario Generator`,
+        purpose: `Expand the board's scenario space beyond a single forecast without treating scenarios as predictions.`,
+        template: `Act as an enterprise foresight team for {{ORG}} operating in {{SECTOR}} over the {{HORIZON}} horizon (Risk Posture: {{POSTURE}}). Using only authorized context, generate four distinct scenarios: (1) Baseline Drift, (2) Extreme Shock, (3) Wild-Card Acceleration, and (4) Adjacent-Market Disruption. For each, provide: title, narrative, key assumptions, primary drivers, second-order consequences, strategic implications, uncertainties, PESTLE map, early indicators, and one provocative future headline. Do not present scenarios as predictions. Clearly distinguish evidence, inference, and speculation.`
+      },
+      {
+        id: `card7`,
+        num: `Card 7`,
+        title: `Strategic Signal Scanner`,
+        purpose: `Surface weak signals, shadow indicators, and anomalies against established baselines.`,
+        template: `Review the authorized evidence for {{ORG}} ({{SECTOR}}) for the current monitoring period. Identify weak signals, shadow indicators, anomalies, trend breaks, and emerging correlations relevant to our {{HORIZON}} strategy. Compare each with the established baseline. Flag signals approaching trigger or threshold levels. Separate observed facts from interpretation, identify conflicting evidence, and recommend which items require human investigation. Do not change thresholds or make autonomous decisions.`
+      },
+      {
+        id: `card8`,
+        num: `Card 8`,
+        title: `Trigger and Threshold Builder`,
+        purpose: `Turn vague strategic warnings into operationally observable metrics with named owners.`,
+        template: `For each material scenario facing {{ORG}} in {{SECTOR}}, identify 3 to 5 observable indicators. Define baseline, trigger point, threshold, accountable owner, escalation route, and pre-authorized intervention aligned with a {{POSTURE}} risk posture. Make thresholds operationally observable and avoid vague language such as "significant" unless a measurable definition is supplied.`
+      },
+      {
+        id: `card9`,
+        num: `Card 9`,
+        title: `Master Board Foresight Prompt`,
+        purpose: `Execute the full 8-stage BFOS cycle in one structured executive session.`,
+        template: `Act as a board-level enterprise foresight team supporting the senior leadership of {{ORG}} ({{SECTOR}}, horizon: {{HORIZON}}, posture: {{POSTURE}}). Use only authorized and clearly identified evidence. Define the strategic question, decision horizon, and key assumptions. Generate 4 to 6 plausible scenarios (including baseline drift, extreme shock, wild-card acceleration, and adjacent-market disruption) with PESTLE maps and headlines. Perform multi-variable threat simulations using 4 to 7 variables, producing a threat matrix, driver–dependency map, and cascade impact chart. Conduct counterfactual analysis (remove, shift, reverse sequence, invert strategy) to produce a strategy vulnerability table and backcast map. Convert scenarios into a Strategic Sentinel monitoring sheet with observable triggers, thresholds, and owners, plus a strategic playbook ranked by consequence, urgency, confidence, reversibility, and relevance. Do not make autonomous strategic decisions or alter governance rules. End with five board questions that would most improve decision quality.`
+      },
+      {
+        id: `card10`,
+        num: `Card 10`,
+        title: `Independent Strategy Challenge (Ch. 5)`,
+        purpose: `Stress-test a preferred strategy by surfacing the five assumptions most likely to invalidate it.`,
+        template: `For {{ORG}} in {{SECTOR}} ({{HORIZON}}), identify the five assumptions most capable of invalidating our current core strategy. For each assumption, provide supporting evidence, disconfirming evidence, one leading indicator, one plausible counterfactual future, and one low-cost bounded experiment (ESF) that could reduce uncertainty. Clearly distinguish retrieved evidence from inference, identify gaps in available evidence, and do not assume the strategy is correct.`
+      },
+      {
+        id: `card11`,
+        num: `Card 11`,
+        title: `AI Governance Decision Brief (Ch. 10)`,
+        purpose: `Compare autonomy models before expanding an AI system into higher-consequence workflows.`,
+        template: `You are advising the board of {{ORG}} ({{SECTOR}}) on AI governance under a {{POSTURE}} posture. Management proposes expanding our AI assistant to resolve complex cases and execute decisions without routine employee review. Tasks: (1) list objectives, stakeholders, constraints, and assumptions; (2) compare three models: A) efficiency-led autonomy, B) risk-based autonomy, C) human-authorized resolution across speed, cost, satisfaction, fairness, workload, consistency, and accountability; (3) test each model against four stress scenarios (dissatisfied user, vulnerable user, disputed high-value case, and pressure to raise escalation thresholds); (4) specify required validation evidence; (5) draft a Decision Brief defining delegated vs. reserved decisions, runtime guardrails (PPCL), and suspension triggers. Flag every claim unsupported by provided data.`
+      },
+      {
+        id: `card14`,
+        num: `Card 14`,
+        title: `Threat Simulation & Strategic Sentinel (Ch. 7)`,
+        purpose: `Run adversarial multi-variable risk cascades and design a 6-stage Sentinel loop.`,
+        template: `Act as an adversarial strategic risk simulation partner and Strategic Sentinel for {{ORG}} ({{SECTOR}}). Identify 5 to 7 primary variables across technological, economic, customer, competitive, regulatory, operational, and societal domains. Simulate scenarios where two or more variables shift simultaneously, examining nonlinearities, delays, and feedback loops. Produce: (1) a Threat Matrix; (2) a Driver–Dependency Map; (3) a Cascade Impact Narrative; (4) a Trigger Board with observable signals, thresholds, owners, and interventions. Define a six-stage Strategic Sentinel (SCAN > DETECT > CORRELATE > INTERPRET > TRIGGER > LEARN), specifying where human judgment or independent validation is mandatory before action. Never present simulated outcomes as predictions.`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      `Strategic question and decision horizon defined?`,
+      `More than one plausible future generated?`,
+      `At least one uncomfortable future included?`,
+      `PESTLE forces mapped?`,
+      `4 to 7 important variables and dependencies identified?`,
+      `Interactions among variables simulated?`,
+      `First-, second- and third-order cascades mapped?`,
+      `Counterfactuals and strategy inversion run?`,
+      `Hidden assumptions tested?`,
+      `Weak signals and shadow indicators defined?`,
+      `Triggers and thresholds observable and measurable?`,
+      `Every threshold has a named owner?`,
+      `Contingency pathways defined?`,
+      `Interventions compared on speed, cost and reversibility?`,
+      `Can leadership explain the decision without relying on AI output alone?`,
+      `Uncertainty and missing evidence recorded?`,
+      `Will we compare the simulation with what actually happens?`,
+      `Learning captured for the next cycle?`
+    ];
+
+    const DEFAULT_SIGNALS = [
+      {
+        id: `sig_1`,
+        panel: `Scenario Library`,
+        desc: `Core technology differentiation erodes as open/low-cost alternatives commoditize baseline models (Book Baseline)`,
+        threshold: `Willingness-to-pay drops >12% YoY on standalone tech`,
+        owner: `Chief Product Officer`,
+        status: `Watch`
+      },
+      {
+        id: `sig_2`,
+        panel: `Early Warning`,
+        desc: `AI capability shifts rapidly from human-assist to autonomous task execution on external benchmarks (Book Baseline)`,
+        threshold: `>70% unassisted completion on domain QA suite`,
+        owner: `CTO & Chief Risk Officer`,
+        status: `Triggered`
+      },
+      {
+        id: `sig_3`,
+        panel: `Threat Simulation`,
+        desc: `Cloud compute cost, energy, or regional sovereign restrictions tighten deployment economics (Book Baseline)`,
+        threshold: `Unit inference cost rises >18% or regional residency mandate`,
+        owner: `VP Infrastructure`,
+        status: `Baseline`
+      },
+      {
+        id: `sig_4`,
+        panel: `Early Warning`,
+        desc: `Shadow AI usage spikes where approved internal tools lag frontline workflow needs (Book Baseline)`,
+        threshold: `>10% departments using unapproved external endpoints`,
+        owner: `CISO`,
+        status: `Watch`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE (Persisted via window.notebookAppApi)
+    ========================================================================= */
+    let appState = {
+      orgName: `Meridian Holdings (Sample)`,
+      orgSector: `Consumer Finance & Enterprise Cloud`,
+      orgHorizon: `2027–2030 (Near-Term Transition)`,
+      orgPosture: `Balanced Dual-Speed`,
+      selectedChapterId: `preface`,
+      selectedLens: `narrative`,
+      stageFilter: `All`,
+      readSections: [],
+      activeFrameworkId: `pac`,
+      frameworkInputs: {
+        pac: {
+          keep: `Customer trust charter & domain underwriting judgment`,
+          evolve: `Core workflow platforms with human-verified AI copilots`,
+          replace: `Manual batch reconciliation & static annual strategy decks`,
+          explore: `Agentic dispute resolution within strict rollback bounds`
+        },
+        pacelct: { p: 78, a: 85, c: 64, e: 70, l: 88, cont: 74, t: 80, tier: `Customer-Facing` },
+        dip: { risk: 58, confidence: 76, reversibility: 72, scope: `Bounded Workflow` },
+        tvn: { escTime: 65, roleConc: 48, velocity: 72, shadowAi: 38 },
+        scg: { evidence: 72, alts: 3, infoValue: 55, reversibility: 68, thresholdMet: `Yes` },
+        esf: {
+          frame: `Test bounded AI triage on Tier-1 disputes to cut resolution latency 30%`,
+          limit: `Max $25,000 exposure; auto-stop if error rate >2.0%`,
+          metric: `Baseline 4.2 days → Target <2.5 days with ≥98% accuracy`,
+          learned: `Requires explicit escalation trigger for vulnerable-customer flags`,
+          decision: `Refine`
+        },
+        wsem: {
+          signal: `Frontline staff inventing manual workarounds around AI output`,
+          source: `Quarterly Operations Audit`,
+          conf: 4, conseq: 4, vel: 3, exp: 4,
+          threshold: `>8% workaround rate in two consecutive sprints`,
+          owner: `Chief Operating Officer`
+        },
+        kcl: {
+          asset: `Legacy Pricing & Risk Exception Heuristics`,
+          custodian: `Principal Risk Architect (Single Point)`,
+          evidence: `Partially documented in 2022 runbooks`,
+          risk: `High`,
+          action: `Transfer`
+        },
+        rfa: { impact: 55, evidence: 74, reversibility: 78, intervention: 82 },
+        ppcl: {
+          principle: `No automated financial denial without explainable, appealable criteria`,
+          policy: `All adverse credit/refund actions require policy-rule citation`,
+          guardrail: `Runtime schema blocks ungrounded reason codes before emission`,
+          test: `Weekly adversarial counterfactual audit on 200 edge cases`,
+          correction: `Auto-revert to Rung 2 (Human Draft) on >1.5% drift`
+        },
+        cce: {
+          critical: `Core payment settlement, identity verification & human escalation desk`,
+          limits: `Max 15 min degradation on primary channel; 0% tolerance on unlogged payouts`,
+          boundary: `Isolate autonomous agent gateway via circuit-breaker flag`,
+          recovery: `1) Auth & Audit Log → 2) Human Queue → 3) Read-Only Assist`,
+          authority: `On-Call Incident Commander & Chief Risk Officer`
+        },
+        afb: {
+          impact: 5, tti: 4, conf: 4, rev: 3, dep: 4, inter: 5, purp: 4, trust: 5,
+          noRegret: `Establish provenance logging & reversible rollback paths across all workflows`,
+          trigger: `Competitor launches autonomous outcome-based pricing >15% below baseline`
+        }
+      },
+      savedLedger: [],
+      activeEngineIdx: 0,
+      labStatuses: {},
+      activeAgendaIdx: 0,
+      signals: JSON.parse(JSON.stringify(DEFAULT_SIGNALS)),
+      activePromptId: `card1`,
+      checklist: CHECKLIST_ITEMS.map(() => ({ status: ``, note: `` }))
+    };
+
+    let radarChartInstance = null;
+    let agendaTimerInterval = null;
+    let agendaRemainingSeconds = AGENDA_SEGMENTS[0].mins * 60;
+    let agendaTimerRunning = false;
+
+    /* =========================================================================
+       PERSISTENCE HELPERS (notebookAppApi)
+    ========================================================================= */
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.warn(`State persistence skipped:`, err);
+      }
+    }
+
+    function showStatusBanner(msg, isWarn) {
+      const banner = document.getElementById(`global-status-banner`);
+      const text = document.getElementById(`global-status-text`);
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.toggle(`warn`, Boolean(isWarn));
+      banner.classList.add(`visible`);
+    }
+
+    function hideStatusBanner() {
+      const banner = document.getElementById(`global-status-banner`);
+      if (banner) banner.classList.remove(`visible`);
+    }
+
+    /* =========================================================================
+       ORGANIZATION CONTEXT & HEADER KPIS
+    ========================================================================= */
+    function updateOrgContext() {
+      const nameEl = document.getElementById(`org-name-input`);
+      const secEl = document.getElementById(`org-sector-input`);
+      const horEl = document.getElementById(`org-horizon-select`);
+      const posEl = document.getElementById(`org-posture-select`);
+
+      if (nameEl) appState.orgName = nameEl.value.trim() || `Enterprise Organization`;
+      if (secEl) appState.orgSector = secEl.value.trim() || `Enterprise Operations`;
+      if (horEl) appState.orgHorizon = horEl.value;
+      if (posEl) appState.orgPosture = posEl.value;
+
+      syncOrgMirrors();
+      renderActivePrompt();
+      updateVerdictPanel();
+      persistState();
+    }
+
+    function syncOrgMirrors() {
+      const mirrors = document.querySelectorAll(`.org-name-mirror`);
+      mirrors.forEach((el) => {
+        el.textContent = appState.orgName;
+      });
+    }
+
+    function updateKPIs() {
+      const readEl = document.getElementById(`kpi-reading-progress`);
+      if (readEl) readEl.textContent = `${appState.readSections.length} / ${BOOK_SECTIONS.length}`;
+
+      const fwSavedEl = document.getElementById(`kpi-frameworks-saved`);
+      if (fwSavedEl) fwSavedEl.textContent = `${appState.savedLedger.length} customized org artefacts saved`;
+
+      const doneLabs = Object.values(appState.labStatuses).filter((v) => v === `Completed`).length;
+      const labsEl = document.getElementById(`kpi-labs-progress`);
+      if (labsEl) labsEl.textContent = `${doneLabs} / ${BFOS_LABS.length}`;
+      const labsBadge = document.getElementById(`labs-badge`);
+      if (labsBadge) labsBadge.textContent = `${doneLabs} / ${BFOS_LABS.length} Done`;
+
+      const yesCount = appState.checklist.filter((c) => c.status === `Yes`).length;
+      const naCount = appState.checklist.filter((c) => c.status === `N.A.`).length;
+      const denom = Math.max(1, CHECKLIST_ITEMS.length - naCount);
+      const pct = Math.round((yesCount / denom) * 100);
+      const auditEl = document.getElementById(`kpi-audit-score`);
+      if (auditEl) auditEl.textContent = `${pct}%`;
+      const auditSubEl = document.getElementById(`kpi-audit-sub`);
+      if (auditSubEl) auditSubEl.textContent = `${yesCount} of ${denom} applicable items verified`;
+      const chkPctEl = document.getElementById(`checklist-readiness-pct`);
+      if (chkPctEl) chkPctEl.textContent = `${pct}%`;
+    }
+
+    /* =========================================================================
+       SECTION 1: BOOK READER
+    ========================================================================= */
+    function filterChapters(stage, btn) {
+      appState.stageFilter = stage;
+      const row = document.getElementById(`stage-filter-row`);
+      if (row) {
+        row.querySelectorAll(`.filter-btn`).forEach((b) => b.classList.remove(`active`));
+      }
+      if (btn) btn.classList.add(`active`);
+      renderChapterList();
+      persistState();
+    }
+
+    function renderChapterList() {
+      const panel = document.getElementById(`chapter-list-panel`);
+      if (!panel) return;
+      const list = appState.stageFilter === `All`
+        ? BOOK_SECTIONS
+        : BOOK_SECTIONS.filter((s) => s.stage === appState.stageFilter);
+
+      panel.innerHTML = list.map((s) => {
+        const isActive = s.id === appState.selectedChapterId;
+        const isRead = appState.readSections.includes(s.id);
+        return `
+          <button type="button" class="chapter-item ${isActive ? `active` : ``}" onclick="selectChapter('${s.id}')">
+            <div class="chapter-item-top">
+              <span class="chapter-num">${s.num}</span>
+              ${isRead ? `<span class="chapter-read-mark">Reviewed</span>` : ``}
+            </div>
+            <div class="chapter-title-line">${s.title}</div>
+            <div class="chapter-artefact-line">${s.artefact}</div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function selectChapter(id) {
+      appState.selectedChapterId = id;
+      renderChapterList();
+      renderReaderPane();
+      persistState();
+    }
+
+    function selectReaderLens(lens, btn) {
+      appState.selectedLens = lens;
+      document.querySelectorAll(`.lens-tab`).forEach((t) => t.classList.remove(`active`));
+      if (btn) btn.classList.add(`active`);
+      renderReaderPane();
+      persistState();
+    }
+
+    function renderReaderPane() {
+      const sec = BOOK_SECTIONS.find((s) => s.id === appState.selectedChapterId) || BOOK_SECTIONS[0];
+      const kickerEl = document.getElementById(`reader-kicker`);
+      const titleEl = document.getElementById(`reader-title`);
+      const subEl = document.getElementById(`reader-subtitle`);
+      const qEl = document.getElementById(`reader-board-question`);
+      const proseEl = document.getElementById(`reader-prose-body`);
+      const artEl = document.getElementById(`reader-artefact-name`);
+      const readBtn = document.getElementById(`btn-mark-read`);
+      const jumpBtn = document.getElementById(`btn-jump-framework`);
+
+      if (kickerEl) kickerEl.textContent = `${sec.num.toUpperCase()} · STAGE: ${sec.stage.toUpperCase()}`;
+      if (titleEl) titleEl.textContent = sec.title;
+      if (subEl) subEl.textContent = sec.subtitle;
+      if (qEl) qEl.textContent = `Board Question: "${sec.boardQuestion}"`;
+      if (proseEl) proseEl.innerHTML = sec[appState.selectedLens] || sec.narrative;
+      if (artEl) artEl.textContent = sec.artefact;
+
+      const isRead = appState.readSections.includes(sec.id);
+      if (readBtn) {
+        readBtn.textContent = isRead ? `Reviewed (Undo)` : `Mark as Reviewed`;
+        readBtn.className = isRead ? `btn btn-sm btn-primary` : `btn btn-sm btn-secondary`;
+      }
+
+      document.querySelectorAll(`.lens-tab`).forEach((t) => {
+        t.classList.toggle(`active`, t.dataset.lens === appState.selectedLens);
+      });
+
+      const matchingFw = SIGNATURE_FRAMEWORKS.find((f) => `ch${String(f.ch).padStart(2, `0`)}` === sec.id);
+      if (jumpBtn) {
+        jumpBtn.style.display = matchingFw ? `inline-flex` : `none`;
+      }
+    }
+
+    function toggleCurrentSectionRead() {
+      const id = appState.selectedChapterId;
+      const idx = appState.readSections.indexOf(id);
+      if (idx >= 0) {
+        appState.readSections.splice(idx, 1);
+      } else {
+        appState.readSections.push(id);
+      }
+      renderChapterList();
+      renderReaderPane();
+      updateKPIs();
+      persistState();
+    }
+
+    function stepChapter(delta) {
+      const idx = BOOK_SECTIONS.findIndex((s) => s.id === appState.selectedChapterId);
+      const nextIdx = Math.max(0, Math.min(BOOK_SECTIONS.length - 1, idx + delta));
+      selectChapter(BOOK_SECTIONS[nextIdx].id);
+    }
+
+    function jumpToActiveFramework() {
+      const fw = SIGNATURE_FRAMEWORKS.find((f) => `ch${String(f.ch).padStart(2, `0`)}` === appState.selectedChapterId);
+      if (fw) {
+        selectFramework(fw.id);
+        const target = document.getElementById(`section-frameworks`);
+        if (target) target.scrollIntoView({ behavior: `smooth` });
+      }
+    }
+
+    /* =========================================================================
+       SECTION 2: SIGNATURE FRAMEWORKS STUDIO (ALL 12 FRAMEWORKS)
+    ========================================================================= */
+    function renderFrameworksTable() {
+      const tbody = document.getElementById(`frameworks-table-body`);
+      if (!tbody) return;
+      tbody.innerHTML = SIGNATURE_FRAMEWORKS.map((f) => {
+        const savedCount = appState.savedLedger.filter((item) => item.frameworkId === f.id).length;
+        const isSel = f.id === appState.activeFrameworkId;
+        return `
+          <tr class="${isSel ? `selected-row` : ``}">
+            <td class="num-col tabular">${f.ch}</td>
+            <td><strong>${f.name}</strong> <span class="tag" style="margin-left: 4px;">${f.acronym}</span></td>
+            <td>${f.genai} · <span style="color: var(--on-surface-variant);">${f.algo}</span></td>
+            <td>${f.question}</td>
+            <td class="num-col tabular">${savedCount}</td>
+            <td>
+              <button type="button" class="btn btn-sm ${isSel ? `btn-primary` : `btn-secondary`}" onclick="selectFramework('${f.id}')">
+                ${isSel ? `Active` : `Customize`}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function selectFramework(fwId) {
+      appState.activeFrameworkId = fwId;
+      renderFrameworksTable();
+      renderFrameworkWorkbench();
+      persistState();
+    }
+
+    function renderFrameworkWorkbench() {
+      const fw = SIGNATURE_FRAMEWORKS.find((f) => f.id === appState.activeFrameworkId) || SIGNATURE_FRAMEWORKS[0];
+      const kicker = document.getElementById(`fw-kicker`);
+      const title = document.getElementById(`fw-title`);
+      const endGoal = document.getElementById(`fw-end-goal`);
+      const tag = document.getElementById(`fw-acronym-tag`);
+      const area = document.getElementById(`fw-interactive-area`);
+      const chartWrap = document.getElementById(`fw-chart-wrapper`);
+
+      if (kicker) kicker.textContent = `CHAPTER ${fw.ch} · ${fw.genai.toUpperCase()}`;
+      if (title) title.textContent = `${fw.name} (${fw.acronym})`;
+      if (endGoal) endGoal.textContent = `End Goal: ${fw.endGoal}`;
+      if (tag) tag.textContent = fw.acronym;
+      if (!area) return;
+
+      const d = appState.frameworkInputs[fw.id];
+      let html = ``;
+
+      if (fw.id === `pac`) {
+        html = `
+          <div class="quadrant-grid">
+            <div class="quadrant-cell">
+              <h4>KEEP — Enduring Purpose &amp; Core</h4>
+              <textarea id="pac-keep" oninput="updatePacInput('keep', this.value)">${d.keep}</textarea>
+            </div>
+            <div class="quadrant-cell">
+              <h4>EVOLVE — Adapt Methods &amp; Delivery</h4>
+              <textarea id="pac-evolve" oninput="updatePacInput('evolve', this.value)">${d.evolve}</textarea>
+            </div>
+            <div class="quadrant-cell">
+              <h4>REPLACE — Obsolete Models &amp; Habits</h4>
+              <textarea id="pac-replace" oninput="updatePacInput('replace', this.value)">${d.replace}</textarea>
+            </div>
+            <div class="quadrant-cell">
+              <h4>EXPLORE — Future Capabilities</h4>
+              <textarea id="pac-explore" oninput="updatePacInput('explore', this.value)">${d.explore}</textarea>
+            </div>
+          </div>
+          <p class="field-hint">Foresight rule: Name what belongs in KEEP before debating what to REPLACE.</p>
+        `;
+      } else if (fw.id === `pacelct`) {
+        const dims = [
+          { key: `p`, label: `P · Predictability &amp; Reliability` },
+          { key: `a`, label: `A · Accountability &amp; Ownership` },
+          { key: `c`, label: `C · Calibration &amp; Uncertainty Honesty` },
+          { key: `e`, label: `E · Explainability &amp; Traceability` },
+          { key: `l`, label: `L · Legitimacy &amp; Legal Compliance` },
+          { key: `cont`, label: `C · Continuity &amp; Containment` },
+          { key: `t`, label: `T · Transparency &amp; Stakeholder Trust` }
+        ];
+        html = `
+          <div class="field-group">
+            <label class="field-label" for="pacelct-tier">Operating Context / Consequence Tier</label>
+            <select id="pacelct-tier" onchange="updatePacelctTier(this.value)">
+              <option value="Internal Brainstorming" ${d.tier === `Internal Brainstorming` ? `selected` : ``}>Internal Brainstorming (Low Consequence)</option>
+              <option value="Customer-Facing" ${d.tier === `Customer-Facing` ? `selected` : ``}>Customer-Facing Workflows (Moderate–High)</option>
+              <option value="Credit / Regulated / Safety" ${d.tier === `Credit / Regulated / Safety` ? `selected` : ``}>Credit / Regulated / Safety-Critical (High)</option>
+            </select>
+          </div>
+          ${dims.map((dim) => `
+            <div>
+              <div class="slider-header">
+                <label class="field-label" for="pacelct-slider-${dim.key}">${dim.label}</label>
+                <span class="field-hint tabular" id="pacelct-readout-${dim.key}">${d[dim.key]} / 100</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="pacelct-slider-${dim.key}" min="0" max="100" value="${d[dim.key]}" oninput="syncPacelctSlider('${dim.key}', this.value)">
+                <input type="number" id="pacelct-num-${dim.key}" min="0" max="100" value="${d[dim.key]}" aria-label="${dim.label} numeric value" oninput="syncPacelctNumber('${dim.key}', this.value)">
+              </div>
+            </div>
+          `).join(``)}
+        `;
+      } else if (fw.id === `dip`) {
+        html = `
+          <div class="field-group">
+            <label class="field-label" for="dip-scope">Permitted Delegation Scope</label>
+            <select id="dip-scope" onchange="updateDipField('scope', this.value)">
+              <option value="Read-Only Assist" ${d.scope === `Read-Only Assist` ? `selected` : ``}>Read-Only Assist</option>
+              <option value="Bounded Workflow" ${d.scope === `Bounded Workflow` ? `selected` : ``}>Bounded Workflow (Draft &amp; Route)</option>
+              <option value="Autonomous Execution" ${d.scope === `Autonomous Execution` ? `selected` : ``}>Autonomous Execution Within Envelope</option>
+            </select>
+          </div>
+          ${[
+            { k: `risk`, lbl: `Live Risk Exposure (0 = Benign, 100 = Severe)` },
+            { k: `confidence`, lbl: `Model / Evidence Confidence (0–100)` },
+            { k: `reversibility`, lbl: `Rollback &amp; Safe Pause Reversibility (0–100)` }
+          ].map((item) => `
+            <div>
+              <div class="slider-header">
+                <label class="field-label" for="dip-slider-${item.k}">${item.lbl}</label>
+                <span class="field-hint tabular">${d[item.k]}</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="dip-slider-${item.k}" min="0" max="100" value="${d[item.k]}" oninput="syncDipSlider('${item.k}', this.value)">
+                <input type="number" id="dip-num-${item.k}" min="0" max="100" value="${d[item.k]}" aria-label="${item.lbl}" oninput="syncDipNumber('${item.k}', this.value)">
+              </div>
+            </div>
+          `).join(``)}
+          <div class="quadrant-grid">
+            <div class="quadrant-cell"><h4>ACT</h4><p class="field-hint">Proceed within documented task, permission &amp; risk boundary.</p></div>
+            <div class="quadrant-cell"><h4>YIELD</h4><p class="field-hint">Pause into safe state when higher-priority event takes precedence.</p></div>
+            <div class="quadrant-cell"><h4>INTERRUPT</h4><p class="field-hint">Stop immediately when safety, policy, or confidence trigger hits.</p></div>
+            <div class="quadrant-cell"><h4>ESCALATE</h4><p class="field-hint">Transfer decision to authorized human with full audit trail.</p></div>
+          </div>
+        `;
+      } else if (fw.id === `tvn`) {
+        html = `
+          ${[
+            { k: `escTime`, lbl: `Near-Miss Escalation Speed (100 = Surfaces in minutes)` },
+            { k: `roleConc`, lbl: `Critical-Role Concentration Risk (100 = Single-person bottleneck)` },
+            { k: `velocity`, lbl: `Cross-Silo Business–Tech Velocity (100 = Seamless routing)` },
+            { k: `shadowAi`, lbl: `Shadow AI Usage Spike (100 = Widespread unofficial tools)` }
+          ].map((item) => `
+            <div>
+              <div class="slider-header">
+                <label class="field-label" for="tvn-slider-${item.k}">${item.lbl}</label>
+                <span class="field-hint tabular">${d[item.k]}</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="tvn-slider-${item.k}" min="0" max="100" value="${d[item.k]}" oninput="syncTvnSlider('${item.k}', this.value)">
+                <input type="number" id="tvn-num-${item.k}" min="0" max="100" value="${d[item.k]}" aria-label="${item.lbl}" oninput="syncTvnNumber('${item.k}', this.value)">
+              </div>
+            </div>
+          `).join(``)}
+        `;
+      } else if (fw.id === `scg`) {
+        html = `
+          ${[
+            { k: `evidence`, lbl: `Observed Evidence Strength (0–100)` },
+            { k: `infoValue`, lbl: `Value of Additional Search Before Committing (0–100)` },
+            { k: `reversibility`, lbl: `Reversibility / Exit Ease (0 = Irreversible, 100 = Instant Exit)` }
+          ].map((item) => `
+            <div>
+              <div class="slider-header">
+                <label class="field-label" for="scg-slider-${item.k}">${item.lbl}</label>
+                <span class="field-hint tabular">${d[item.k]}</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="scg-slider-${item.k}" min="0" max="100" value="${d[item.k]}" oninput="syncScgSlider('${item.k}', this.value)">
+                <input type="number" id="scg-num-${item.k}" min="0" max="100" value="${d[item.k]}" aria-label="${item.lbl}" oninput="syncScgNumber('${item.k}', this.value)">
+              </div>
+            </div>
+          `).join(``)}
+          <div class="two-col-equal" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="scg-alts">Credible Alternatives Evaluated (incl. Do Nothing)</label>
+              <input type="number" id="scg-alts" min="1" max="12" value="${d.alts}" oninput="updateScgField('alts', Number(this.value))">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="scg-thresh">Commitment Milestone Met?</label>
+              <select id="scg-thresh" onchange="updateScgField('thresholdMet', this.value)">
+                <option value="Yes" ${d.thresholdMet === `Yes` ? `selected` : ``}>Yes — Milestone Verified</option>
+                <option value="Partial" ${d.thresholdMet === `Partial` ? `selected` : ``}>Partial — Evidence Incomplete</option>
+                <option value="Failed" ${d.thresholdMet === `Failed` ? `selected` : ``}>Failed — Assumptions Invalidated</option>
+              </select>
+            </div>
+          </div>
+        `;
+      } else if (fw.id === `esf`) {
+        html = `
+          <div class="field-group">
+            <label class="field-label" for="esf-frame">1. Frame (Testable Hypothesis &amp; Decision Informed)</label>
+            <textarea id="esf-frame" oninput="updateEsfField('frame', this.value)">${d.frame}</textarea>
+          </div>
+          <div class="two-col-equal" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="esf-limit">2. Experiment (Bounded Cost &amp; Risk Safeguards)</label>
+              <input type="text" id="esf-limit" value="${d.limit}" oninput="updateEsfField('limit', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="esf-metric">3. Measure (Baseline vs. Criteria)</label>
+              <input type="text" id="esf-metric" value="${d.metric}" oninput="updateEsfField('metric', this.value)">
+            </div>
+          </div>
+          <div class="two-col-equal" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="esf-learned">4. Learn (Updated Assumptions)</label>
+              <input type="text" id="esf-learned" value="${d.learned}" oninput="updateEsfField('learned', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="esf-decision">5. Decide (Explicit Next Gate)</label>
+              <select id="esf-decision" onchange="updateEsfField('decision', this.value)">
+                <option value="Scale" ${d.decision === `Scale` ? `selected` : ``}>Scale — Expand Scope</option>
+                <option value="Refine" ${d.decision === `Refine` ? `selected` : ``}>Refine — Adjust &amp; Re-test</option>
+                <option value="Repeat" ${d.decision === `Repeat` ? `selected` : ``}>Repeat — Gather More Baseline Data</option>
+                <option value="Stop" ${d.decision === `Stop` ? `selected` : ``}>Stop — Archive Learning &amp; Reallocate</option>
+              </select>
+            </div>
+          </div>
+        `;
+      } else if (fw.id === `wsem`) {
+        html = `
+          <div class="two-col-equal" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="wsem-signal">Weak Signal Description</label>
+              <input type="text" id="wsem-signal" value="${d.signal}" oninput="updateWsemField('signal', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="wsem-source">Signal Source</label>
+              <input type="text" id="wsem-source" value="${d.source}" oninput="updateWsemField('source', this.value)">
+            </div>
+          </div>
+          <div class="quadrant-grid">
+            ${[
+              { k: `conf`, lbl: `Evidence Confidence (1–5)` },
+              { k: `conseq`, lbl: `Potential Consequence (1–5)` },
+              { k: `vel`, lbl: `Velocity of Change (1–5)` },
+              { k: `exp`, lbl: `Enterprise Exposure (1–5)` }
+            ].map((item) => `
+              <div class="field-group">
+                <label class="field-label" for="wsem-${item.k}">${item.lbl}</label>
+                <input type="number" id="wsem-${item.k}" min="1" max="5" value="${d[item.k]}" oninput="updateWsemNum('${item.k}', this.value)">
+              </div>
+            `).join(``)}
+          </div>
+          <div class="two-col-equal" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="wsem-threshold">Escalation Trigger Threshold</label>
+              <input type="text" id="wsem-threshold" value="${d.threshold}" oninput="updateWsemField('threshold', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="wsem-owner">Named Signal Owner</label>
+              <input type="text" id="wsem-owner" value="${d.owner}" oninput="updateWsemField('owner', this.value)">
+            </div>
+          </div>
+        `;
+      } else if (fw.id === `kcl`) {
+        html = `
+          <div class="two-col-equal" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="kcl-asset">Critical Knowledge Asset</label>
+              <input type="text" id="kcl-asset" value="${d.asset}" oninput="updateKclField('asset', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="kcl-custodian">Current Custodian(s)</label>
+              <input type="text" id="kcl-custodian" value="${d.custodian}" oninput="updateKclField('custodian', this.value)">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="kcl-evidence">Verification Evidence &amp; Codification Status</label>
+            <input type="text" id="kcl-evidence" value="${d.evidence}" oninput="updateKclField('evidence', this.value)">
+          </div>
+          <div class="two-col-equal" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="kcl-risk">Continuity Risk</label>
+              <select id="kcl-risk" onchange="updateKclField('risk', this.value)">
+                <option value="Low" ${d.risk === `Low` ? `selected` : ``}>Low (Redundant Coverage)</option>
+                <option value="Moderate" ${d.risk === `Moderate` ? `selected` : ``}>Moderate (Partial Documentation)</option>
+                <option value="High" ${d.risk === `High` ? `selected` : ``}>High (Single-Point Dependency)</option>
+                <option value="Critical" ${d.risk === `Critical` ? `selected` : ``}>Critical (Undocumented &amp; Fragile)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="kcl-action">Continuity Action</label>
+              <select id="kcl-action" onchange="updateKclField('action', this.value)">
+                <option value="Preserve" ${d.action === `Preserve` ? `selected` : ``}>Preserve (Lock in Institutional Canon)</option>
+                <option value="Transfer" ${d.action === `Transfer` ? `selected` : ``}>Transfer (Distil &amp; Cross-Train)</option>
+                <option value="Refresh" ${d.action === `Refresh` ? `selected` : ``}>Refresh (Revalidate Stale Logic)</option>
+                <option value="Retire" ${d.action === `Retire` ? `selected` : ``}>Retire (Sunset Obsolete Knowledge)</option>
+              </select>
+            </div>
+          </div>
+        `;
+      } else if (fw.id === `rfa`) {
+        html = `
+          ${[
+            { k: `impact`, lbl: `1. Impact Severity (100 = Severe Stakeholder Harm)` },
+            { k: `evidence`, lbl: `2. Task-Specific Validation Evidence (100 = Rigorous)` },
+            { k: `reversibility`, lbl: `3. Rollback &amp; Reversibility (100 = Instant Safe Undo)` },
+            { k: `intervention`, lbl: `4. Human Detection &amp; Stop Speed (100 = Real-Time Override)` }
+          ].map((item) => `
+            <div>
+              <div class="slider-header">
+                <label class="field-label" for="rfa-slider-${item.k}">${item.lbl}</label>
+                <span class="field-hint tabular">${d[item.k]} / 100</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="rfa-slider-${item.k}" min="0" max="100" value="${d[item.k]}" oninput="syncRfaSlider('${item.k}', this.value)">
+                <input type="number" id="rfa-num-${item.k}" min="0" max="100" value="${d[item.k]}" aria-label="${item.lbl}" oninput="syncRfaNumber('${item.k}', this.value)">
+              </div>
+            </div>
+          `).join(``)}
+        `;
+      } else if (fw.id === `ppcl`) {
+        html = `
+          <div class="field-group">
+            <label class="field-label" for="ppcl-principle">1. Stated Board Principle</label>
+            <input type="text" id="ppcl-principle" value="${d.principle}" oninput="updatePpclField('principle', this.value)">
+          </div>
+          <div class="two-col-equal" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="ppcl-policy">2. Operational Policy Rule</label>
+              <input type="text" id="ppcl-policy" value="${d.policy}" oninput="updatePpclField('policy', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ppcl-guardrail">3. Enforceable Runtime Guardrail</label>
+              <input type="text" id="ppcl-guardrail" value="${d.guardrail}" oninput="updatePpclField('guardrail', this.value)">
+            </div>
+          </div>
+          <div class="two-col-equal" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="ppcl-test">4. Adversarial Audit / Verification Test</label>
+              <input type="text" id="ppcl-test" value="${d.test}" oninput="updatePpclField('test', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ppcl-correction">5. Automated Correction / Step-Down Loop</label>
+              <input type="text" id="ppcl-correction" value="${d.correction}" oninput="updatePpclField('correction', this.value)">
+            </div>
+          </div>
+        `;
+      } else if (fw.id === `cce`) {
+        html = `
+          <div class="field-group">
+            <label class="field-label" for="cce-critical">1. Critical Capabilities (Minimum Vital Services)</label>
+            <input type="text" id="cce-critical" value="${d.critical}" oninput="updateCceField('critical', this.value)">
+          </div>
+          <div class="two-col-equal" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="cce-limits">2. Failure Limits (Tolerable Degradation &amp; Duration)</label>
+              <input type="text" id="cce-limits" value="${d.limits}" oninput="updateCceField('limits', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cce-boundary">3. Containment Boundary (Isolation Mechanism)</label>
+              <input type="text" id="cce-boundary" value="${d.boundary}" oninput="updateCceField('boundary', this.value)">
+            </div>
+          </div>
+          <div class="two-col-equal" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="cce-recovery">4. Recovery Priority Sequence</label>
+              <input type="text" id="cce-recovery" value="${d.recovery}" oninput="updateCceField('recovery', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cce-authority">5. Named Stop &amp; Fallback Authority</label>
+              <input type="text" id="cce-authority" value="${d.authority}" oninput="updateCceField('authority', this.value)">
+            </div>
+          </div>
+        `;
+      } else if (fw.id === `afb`) {
+        const screenCols = [
+          { k: `impact`, lbl: `Impact (1–5)` },
+          { k: `tti`, lbl: `Time to Impact (1–5)` },
+          { k: `conf`, lbl: `Evidence Conf (1–5)` },
+          { k: `rev`, lbl: `Wait Reversibility (1–5)` },
+          { k: `dep`, lbl: `Cascade Dependency (1–5)` },
+          { k: `inter`, lbl: `Strategic Interaction (1–5)` },
+          { k: `purp`, lbl: `Purpose Exposure (1–5)` },
+          { k: `trust`, lbl: `Trust &amp; Ethics (1–5)` }
+        ];
+        html = `
+          <span class="label-voice">8-Dimension Board Signal Attention Screen</span>
+          <div class="quadrant-grid">
+            ${screenCols.map((item) => `
+              <div class="field-group">
+                <label class="field-label" for="afb-${item.k}">${item.lbl}</label>
+                <input type="number" id="afb-${item.k}" min="1" max="5" value="${d[item.k]}" oninput="updateAfbNum('${item.k}', this.value)">
+              </div>
+            `).join(``)}
+          </div>
+          <div class="two-col-equal" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="afb-noregret">Robust "No-Regret" Choice Across Futures</label>
+              <input type="text" id="afb-noregret" value="${d.noRegret}" oninput="updateAfbField('noRegret', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="afb-trigger">Observable Adaptation Trigger</label>
+              <input type="text" id="afb-trigger" value="${d.trigger}" oninput="updateAfbField('trigger', this.value)">
+            </div>
+          </div>
+        `;
+      }
+
+      area.innerHTML = html;
+
+      const needsChart = fw.id === `pacelct` || fw.id === `rfa` || fw.id === `afb`;
+      if (chartWrap) chartWrap.style.display = needsChart ? `block` : `none`;
+
+      updateVerdictPanel();
+      if (needsChart) renderFrameworkChart();
+    }
+
+    function computeFrameworkVerdict(fwId) {
+      const d = appState.frameworkInputs[fwId];
+      if (fwId === `pac`) {
+        const filled = [`keep`, `evolve`, `replace`, `explore`].filter((k) => d[k].trim().length > 5).length;
+        return {
+          label: `PAC PORTFOLIO CLARITY`,
+          value: `${filled} / 4 Quadrants Defined`,
+          summary: `Preserving "${d.keep.slice(0, 60)}${d.keep.length > 60 ? `…` : ``}" while actively exploring "${d.explore.slice(0, 55)}${d.explore.length > 55 ? `…` : ``}".`
+        };
+      }
+      if (fwId === `pacelct`) {
+        const avg = Math.round((d.p + d.a + d.c + d.e + d.l + d.cont + d.t) / 7);
+        const minDim = Math.min(d.p, d.a, d.c, d.e, d.l, d.cont, d.t);
+        let tierGate = 70;
+        if (d.tier === `Credit / Regulated / Safety`) tierGate = 85;
+        if (d.tier === `Internal Brainstorming`) tierGate = 55;
+        let verdict = `Bounded Autonomy Ready`;
+        if (avg < tierGate || minDim < 55) verdict = `Human-in-the-Loop Mandatory`;
+        if (avg < 50 || minDim < 40) verdict = `Sandbox / Shadow Evaluation Only`;
+        return {
+          label: `PACELCT TRUST INDEX (${d.tier.toUpperCase()})`,
+          value: `${avg} / 100 · ${verdict}`,
+          summary: `Weakest pillar score: ${minDim}/100 (Gate threshold for ${d.tier}: ${tierGate}/100). Update Bayesian posterior after each audit cycle.`
+        };
+      }
+      if (fwId === `dip`) {
+        const pressure = Math.round((d.risk * 0.55) + ((100 - d.confidence) * 0.3) + ((100 - d.reversibility) * 0.15));
+        let action = `ACT — Proceed Within Envelope`;
+        if (pressure >= 38 && pressure < 58) action = `YIELD — Safe Pause & Check`;
+        if (pressure >= 58 && pressure < 75) action = `ESCALATE — Hand Up to Human Owner`;
+        if (pressure >= 75) action = `INTERRUPT — Immediate Stop & State Save`;
+        return {
+          label: `LIVE DIP BOUNDARY SCORE (${d.scope.toUpperCase()})`,
+          value: `${pressure} / 100 · ${action}`,
+          summary: `Risk Exposure ${d.risk}, Confidence ${d.confidence}, Reversibility ${d.reversibility}. Pre-emption saves process state cleanly before hand-off.`
+        };
+      }
+      if (fwId === `tvn`) {
+        const health = Math.round((d.escTime + d.velocity + (100 - d.roleConc) + (100 - d.shadowAi)) / 4);
+        let signature = `Connected / Learning Organization`;
+        if (d.roleConc >= 65) signature = `Talent Concentration Trap`;
+        else if (d.shadowAi >= 60) signature = `Fragmented Enterprise (Shadow AI Risk)`;
+        else if (health < 55) signature = `Fragmented Enterprise`;
+        return {
+          label: `NETWORK ROUTING HEALTH`,
+          value: `${health} / 100 · ${signature}`,
+          summary: `Monitors Near-Miss Speed (${d.escTime}), Role Concentration (${d.roleConc}), Silo Velocity (${d.velocity}), and Shadow AI (${d.shadowAi}).`
+        };
+      }
+      if (fwId === `scg`) {
+        let decision = `Continue Research`;
+        if (d.thresholdMet === `Failed`) decision = `STOP — Exit & Record Learning`;
+        else if (d.evidence >= 75 && d.reversibility >= 60 && d.thresholdMet === `Yes`) decision = `COMMIT — Proportional Scale`;
+        else if (d.evidence >= 50 && d.alts >= 2) decision = `EXPERIMENT — Bounded Pilot`;
+        else if (d.thresholdMet === `Partial` && d.reversibility < 45) decision = `PIVOT — Lower Irreversibility`;
+        return {
+          label: `STRATEGIC COMMITMENT GATE`,
+          value: decision,
+          summary: `Evidence ${d.evidence}/100 vs. Reversibility ${d.reversibility}/100 across ${d.alts} credible alternatives. Higher irreversibility demands stronger evidence.`
+        };
+      }
+      if (fwId === `esf`) {
+        return {
+          label: `FLYWHEEL EXIT DECISION`,
+          value: `${d.decision.toUpperCase()} GATE`,
+          summary: `Hypothesis: "${d.frame.slice(0, 75)}${d.frame.length > 75 ? `…` : ``}" · Safeguard: ${d.limit}`
+        };
+      }
+      if (fwId === `wsem`) {
+        const score = d.conf * d.conseq + d.vel * d.exp;
+        let tier = `Log in Sentinel Watchlist`;
+        if (score >= 18 && score < 30) tier = `Correlate & Watch Closely`;
+        if (score >= 30 && score < 40) tier = `Authorize Bounded Experiment`;
+        if (score >= 40) tier = `Immediate Board Escalation`;
+        return {
+          label: `WSEM ESCALATION PRIORITY`,
+          value: `${score} / 50 · ${tier}`,
+          summary: `Owner: ${d.owner} · Trigger: ${d.threshold}. Remember: an alert without an owner is not an early-warning system.`
+        };
+      }
+      if (fwId === `kcl`) {
+        return {
+          label: `CONTINUITY REGISTER ACTION`,
+          value: `${d.action.toUpperCase()} (${d.risk} Risk)`,
+          summary: `Asset "${d.asset}" currently held by ${d.custodian}. Evidence: ${d.evidence}.`
+        };
+      }
+      if (fwId === `rfa`) {
+        const readiness = Math.round(((100 - d.impact) * 0.25) + (d.evidence * 0.3) + (d.reversibility * 0.25) + (d.intervention * 0.2));
+        let rung = `Rung 1 · Observe & Advise Only`;
+        if (readiness >= 48 && readiness < 64) rung = `Rung 2 · Draft & Propose (Human Approves)`;
+        if (readiness >= 64 && readiness < 80) rung = `Rung 3 · Act Within Envelope (Fast Rollback)`;
+        if (readiness >= 80 && d.evidence >= 75 && d.reversibility >= 70) rung = `Rung 4 · Autonomous Operations + Audit`;
+        return {
+          label: `AUTONOMY BATTING ORDER`,
+          value: `${readiness} / 100 · ${rung}`,
+          summary: `Impact ${d.impact} · Evidence ${d.evidence} · Reversibility ${d.reversibility} · Intervention ${d.intervention}.`
+        };
+      }
+      if (fwId === `ppcl`) {
+        return {
+          label: `CONTROL LOOP TRACEABILITY`,
+          value: `5 / 5 Links Mapped`,
+          summary: `Runtime guardrail "${d.guardrail.slice(0, 65)}…" verified by: ${d.test}.`
+        };
+      }
+      if (fwId === `cce`) {
+        return {
+          label: `CONTAINMENT ENVELOPE READY`,
+          value: `Protect · Contain · Restore · Decide`,
+          summary: `Stop Authority: ${d.authority}. Isolation: ${d.boundary}.`
+        };
+      }
+      // afb
+      const total = d.impact + d.tti + d.conf + d.rev + d.dep + d.inter + d.purp + d.trust;
+      const priority = total >= 32 ? `Tier-1 Board Simulation Priority` : total >= 24 ? `Monitor & Rehearse Quarterly` : `Operational Watch`;
+      return {
+        label: `8-DIMENSION SIGNAL ATTENTION SCORE`,
+        value: `${total} / 40 · ${priority}`,
+        summary: `No-Regret Choice: ${d.noRegret}. Trigger: ${d.trigger}.`
+      };
+    }
+
+    function updateVerdictPanel() {
+      const res = computeFrameworkVerdict(appState.activeFrameworkId);
+      const lbl = document.getElementById(`fw-verdict-label`);
+      const val = document.getElementById(`fw-verdict-value`);
+      const sum = document.getElementById(`fw-verdict-summary`);
+      if (lbl) lbl.textContent = res.label;
+      if (val) val.textContent = res.value;
+      if (sum) sum.textContent = res.summary;
+    }
+
+    function renderFrameworkChart() {
+      const canvas = document.getElementById(`fw-radar-canvas`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const cPrimary = styles.getPropertyValue(`--data-1`).trim();
+      const cPrimaryFill = styles.getPropertyValue(`--data-1-fill`).trim();
+      const cBrass = styles.getPropertyValue(`--data-2`).trim();
+      const cGrid = styles.getPropertyValue(`--outline-variant`).trim();
+      const cInk = styles.getPropertyValue(`--on-surface`).trim();
+
+      const fwId = appState.activeFrameworkId;
+      const d = appState.frameworkInputs[fwId];
+      let labels = [];
+      let values = [];
+      let maxVal = 100;
+
+      if (fwId === `pacelct`) {
+        labels = [`Predictability`, `Accountability`, `Calibration`, `Explainability`, `Legitimacy`, `Continuity`, `Transparency`];
+        values = [d.p, d.a, d.c, d.e, d.l, d.cont, d.t];
+      } else if (fwId === `rfa`) {
+        labels = [`Low Impact Safety`, `Validation Evidence`, `Reversibility`, `Human Intervention`];
+        values = [100 - d.impact, d.evidence, d.reversibility, d.intervention];
+      } else if (fwId === `afb`) {
+        labels = [`Impact`, `Time-to-Impact`, `Confidence`, `Wait Reversibility`, `Dependency`, `Interaction`, `Purpose Exp.`, `Trust/Ethics`];
+        values = [d.impact, d.tti, d.conf, d.rev, d.dep, d.inter, d.purp, d.trust];
+        maxVal = 5;
+      }
+
+      if (radarChartInstance) {
+        radarChartInstance.destroy();
+        radarChartInstance = null;
+      }
+
+      radarChartInstance = new Chart(canvas, {
+        type: `radar`,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `${appState.orgName} Profile`,
+            data: values,
+            borderColor: cPrimary,
+            backgroundColor: cPrimaryFill,
+            pointBackgroundColor: cBrass,
+            pointBorderColor: cPrimary,
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: maxVal,
+              grid: { color: cGrid },
+              angleLines: { color: cGrid },
+              pointLabels: { color: cInk, font: { family: `Inter`, size: 11, weight: `600` } },
+              ticks: { backdropColor: `transparent`, color: cInk, stepSize: maxVal === 5 ? 1 : 25 }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    /* Dedicated input handlers for Frameworks (preventing slider snap-back) */
+    function updatePacInput(key, val) {
+      appState.frameworkInputs.pac[key] = val;
+      updateVerdictPanel();
+      persistState();
+    }
+    function updatePacelctTier(val) {
+      appState.frameworkInputs.pacelct.tier = val;
+      updateVerdictPanel();
+      persistState();
+    }
+    function syncPacelctSlider(key, val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.frameworkInputs.pacelct[key] = n;
+      const numEl = document.getElementById(`pacelct-num-${key}`);
+      const readEl = document.getElementById(`pacelct-readout-${key}`);
+      if (numEl) numEl.value = n;
+      if (readEl) readEl.textContent = `${n} / 100`;
+      updateVerdictPanel();
+      renderFrameworkChart();
+      persistState();
+    }
+    function syncPacelctNumber(key, val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.frameworkInputs.pacelct[key] = n;
+      const sEl = document.getElementById(`pacelct-slider-${key}`);
+      const readEl = document.getElementById(`pacelct-readout-${key}`);
+      if (sEl) sEl.value = n;
+      if (readEl) readEl.textContent = `${n} / 100`;
+      updateVerdictPanel();
+      renderFrameworkChart();
+      persistState();
+    }
+
+    function updateDipField(key, val) {
+      appState.frameworkInputs.dip[key] = val;
+      updateVerdictPanel();
+      persistState();
+    }
+    function syncDipSlider(key, val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.frameworkInputs.dip[key] = n;
+      const numEl = document.getElementById(`dip-num-${key}`);
+      if (numEl) numEl.value = n;
+      updateVerdictPanel();
+      persistState();
+    }
+    function syncDipNumber(key, val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.frameworkInputs.dip[key] = n;
+      const sEl = document.getElementById(`dip-slider-${key}`);
+      if (sEl) sEl.value = n;
+      updateVerdictPanel();
+      persistState();
+    }
+
+    function syncTvnSlider(key, val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.frameworkInputs.tvn[key] = n;
+      const numEl = document.getElementById(`tvn-num-${key}`);
+      if (numEl) numEl.value = n;
+      updateVerdictPanel();
+      persistState();
+    }
+    function syncTvnNumber(key, val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.frameworkInputs.tvn[key] = n;
+      const sEl = document.getElementById(`tvn-slider-${key}`);
+      if (sEl) sEl.value = n;
+      updateVerdictPanel();
+      persistState();
+    }
+
+    function updateScgField(key, val) {
+      appState.frameworkInputs.scg[key] = val;
+      updateVerdictPanel();
+      persistState();
+    }
+    function syncScgSlider(key, val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.frameworkInputs.scg[key] = n;
+      const numEl = document.getElementById(`scg-num-${key}`);
+      if (numEl) numEl.value = n;
+      updateVerdictPanel();
+      persistState();
+    }
+    function syncScgNumber(key, val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.frameworkInputs.scg[key] = n;
+      const sEl = document.getElementById(`scg-slider-${key}`);
+      if (sEl) sEl.value = n;
+      updateVerdictPanel();
+      persistState();
+    }
+
+    function updateEsfField(key, val) {
+      appState.frameworkInputs.esf[key] = val;
+      updateVerdictPanel();
+      persistState();
+    }
+    function updateWsemField(key, val) {
+      appState.frameworkInputs.wsem[key] = val;
+      updateVerdictPanel();
+      persistState();
+    }
+    function updateWsemNum(key, val) {
+      appState.frameworkInputs.wsem[key] = Math.max(1, Math.min(5, Number(val) || 1));
+      updateVerdictPanel();
+      persistState();
+    }
+    function updateKclField(key, val) {
+      appState.frameworkInputs.kcl[key] = val;
+      updateVerdictPanel();
+      persistState();
+    }
+
+    function syncRfaSlider(key, val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.frameworkInputs.rfa[key] = n;
+      const numEl = document.getElementById(`rfa-num-${key}`);
+      if (numEl) numEl.value = n;
+      updateVerdictPanel();
+      renderFrameworkChart();
+      persistState();
+    }
+    function syncRfaNumber(key, val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.frameworkInputs.rfa[key] = n;
+      const sEl = document.getElementById(`rfa-slider-${key}`);
+      if (sEl) sEl.value = n;
+      updateVerdictPanel();
+      renderFrameworkChart();
+      persistState();
+    }
+
+    function updatePpclField(key, val) {
+      appState.frameworkInputs.ppcl[key] = val;
+      updateVerdictPanel();
+      persistState();
+    }
+    function updateCceField(key, val) {
+      appState.frameworkInputs.cce[key] = val;
+      updateVerdictPanel();
+      persistState();
+    }
+    function updateAfbNum(key, val) {
+      appState.frameworkInputs.afb[key] = Math.max(1, Math.min(5, Number(val) || 1));
+      updateVerdictPanel();
+      renderFrameworkChart();
+      persistState();
+    }
+    function updateAfbField(key, val) {
+      appState.frameworkInputs.afb[key] = val;
+      updateVerdictPanel();
+      persistState();
+    }
+
+    function saveFrameworkEntry() {
+      const fw = SIGNATURE_FRAMEWORKS.find((f) => f.id === appState.activeFrameworkId);
+      const initEl = document.getElementById(`fw-initiative-input`);
+      const ownerEl = document.getElementById(`fw-owner-input`);
+      const ratEl = document.getElementById(`fw-rationale-input`);
+      const verdict = computeFrameworkVerdict(appState.activeFrameworkId);
+
+      const entry = {
+        uid: `led_${Date.now()}`,
+        frameworkId: fw.id,
+        acronym: fw.acronym,
+        initiative: (initEl && initEl.value.trim()) || `Enterprise Initiative`,
+        owner: (ownerEl && ownerEl.value.trim()) || `Board Committee`,
+        verdict: verdict.value,
+        rationale: (ratEl && ratEl.value.trim()) || verdict.summary,
+        timestamp: new Date().toISOString().slice(0, 10)
+      };
+
+      appState.savedLedger.unshift(entry);
+      if (ratEl) ratEl.value = ``;
+      renderLedgerList();
+      renderFrameworksTable();
+      updateKPIs();
+      persistState();
+      showStatusBanner(`Saved ${fw.acronym} governance record for "${entry.initiative}".`, false);
+    }
+
+    function deleteLedgerEntry(uid) {
+      appState.savedLedger = appState.savedLedger.filter((item) => item.uid !== uid);
+      renderLedgerList();
+      renderFrameworksTable();
+      updateKPIs();
+      persistState();
+    }
+
+    function renderLedgerList() {
+      const container = document.getElementById(`org-ledger-list`);
+      const countLbl = document.getElementById(`ledger-count-label`);
+      if (countLbl) countLbl.textContent = `${appState.savedLedger.length} saved customization${appState.savedLedger.length === 1 ? `` : `s`}`;
+      if (!container) return;
+
+      if (appState.savedLedger.length === 0) {
+        container.innerHTML = `
+          <div class="ledger-item">
+            <span class="label-voice">Empty Organization Ledger</span>
+            <p class="field-hint">No customized framework records saved yet. Configure any of the 12 Signature Frameworks on the left and click "Save to Organization Ledger" to build your board charter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = appState.savedLedger.map((item) => `
+        <div class="ledger-item">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="tag">${item.acronym} · ${item.timestamp}</span>
+            <button type="button" class="btn btn-sm btn-subtle" onclick="deleteLedgerEntry('${item.uid}')">Remove</button>
+          </div>
+          <strong>${item.initiative}</strong>
+          <div style="font-size: 0.85rem; font-weight: 600; color: var(--primary);">${item.verdict}</div>
+          <div class="field-hint">Owner: ${item.owner} — ${item.rationale}</div>
+        </div>
+      `).join(``);
+    }
+
+    /* =========================================================================
+       SECTION 3: BFOS OPERATING SYSTEM
+    ========================================================================= */
+    function selectBfosEngine(idx) {
+      appState.activeEngineIdx = idx;
+      renderBfosEngine();
+      persistState();
+    }
+
+    function renderBfosEngine() {
+      const eng = BFOS_ENGINES[appState.activeEngineIdx] || BFOS_ENGINES[0];
+      const styles = getComputedStyle(document.documentElement);
+      const cPrimary = styles.getPropertyValue(`--primary`).trim();
+      const cOutline = styles.getPropertyValue(`--outline-variant`).trim();
+
+      BFOS_ENGINES.forEach((_, i) => {
+        const rect = document.getElementById(`svg-eng-${i}`);
+        if (rect) {
+          rect.setAttribute(`stroke`, i === appState.activeEngineIdx ? cPrimary : cOutline);
+          rect.setAttribute(`stroke-width`, i === appState.activeEngineIdx ? `2.5` : `1.5`);
+        }
+      });
+
+      const panel = document.getElementById(`bfos-engine-detail`);
+      if (!panel) return;
+      panel.innerHTML = `
+        <span class="label-voice">BFOS ENGINE ${eng.num}</span>
+        <h3 style="font-size: var(--headline-size); font-weight: 400;">${eng.name}</h3>
+        <p>${eng.role}</p>
+        <div class="verdict-box" style="padding: var(--space-sm) var(--space-md);">
+          <span class="label-voice">Primary Mechanism &amp; Tools</span>
+          <p style="font-size: 0.9rem; margin-top: 4px;">${eng.tools}</p>
+        </div>
+        <div class="two-col-equal" style="gap: var(--space-sm);">
+          <div>
+            <span class="label-voice">Where You Build It</span>
+            <p class="field-hint" style="margin-top: 2px;">${eng.where}</p>
+          </div>
+          <div>
+            <span class="label-voice">Key Deliverable</span>
+            <p class="field-hint" style="margin-top: 2px;">${eng.output}</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap; padding-top: var(--space-xs);">
+          ${BFOS_ENGINES.map((e, i) => `
+            <button type="button" class="filter-btn ${i === appState.activeEngineIdx ? `active` : ``}" onclick="selectBfosEngine(${i})">${e.num} · ${e.name.split(` `)[0]}</button>
+          `).join(``)}
+        </div>
+      `;
+    }
+
+    function renderBfosLabs() {
+      const tbody = document.getElementById(`bfos-labs-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = BFOS_LABS.map((lab) => {
+        const status = appState.labStatuses[lab.id] || `Not Started`;
+        return `
+          <tr>
+            <td><strong>${lab.id}. ${lab.name}</strong></td>
+            <td class="num-col tabular">${lab.time}</td>
+            <td>${lab.stage}</td>
+            <td>${lab.deliverable}</td>
+            <td>
+              <select aria-label="Status for Lab ${lab.id}" onchange="updateLabStatus(${lab.id}, this.value)" style="min-height: 36px; padding: 0.25rem 1.75rem 0.25rem 0.5rem; font-size: 0.8rem;">
+                <option value="Not Started" ${status === `Not Started` ? `selected` : ``}>Not Started</option>
+                <option value="In Progress" ${status === `In Progress` ? `selected` : ``}>In Progress</option>
+                <option value="Completed" ${status === `Completed` ? `selected` : ``}>Completed</option>
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function updateLabStatus(labId, val) {
+      appState.labStatuses[labId] = val;
+      updateKPIs();
+      persistState();
+    }
+
+    /* 45-Minute Board Agenda Runner */
+    function renderAgendaSteps() {
+      const listEl = document.getElementById(`agenda-steps-list`);
+      const lblEl = document.getElementById(`agenda-active-label`);
+      const seg = AGENDA_SEGMENTS[appState.activeAgendaIdx] || AGENDA_SEGMENTS[0];
+      if (lblEl) lblEl.textContent = `Segment ${appState.activeAgendaIdx + 1} of 7 · ${seg.time}`;
+
+      if (!listEl) return;
+      listEl.innerHTML = AGENDA_SEGMENTS.map((s, i) => `
+        <div class="agenda-step ${i === appState.activeAgendaIdx ? `active` : ``}" onclick="selectAgendaSegment(${i})">
+          <div class="agenda-time">${s.time}</div>
+          <div>
+            <strong>${s.title}</strong>
+            <div class="field-hint">${s.detail}</div>
+          </div>
+        </div>
+      `).join(``);
+      updateAgendaTimerDisplay();
+    }
+
+    function selectAgendaSegment(idx) {
+      stopAgendaTimer();
+      appState.activeAgendaIdx = idx;
+      agendaRemainingSeconds = AGENDA_SEGMENTS[idx].mins * 60;
+      renderAgendaSteps();
+      persistState();
+    }
+
+    function stepAgendaSegment(delta) {
+      const next = (appState.activeAgendaIdx + delta + AGENDA_SEGMENTS.length) % AGENDA_SEGMENTS.length;
+      selectAgendaSegment(next);
+    }
+
+    function updateAgendaTimerDisplay() {
+      const disp = document.getElementById(`agenda-timer-display`);
+      const btn = document.getElementById(`btn-timer-toggle`);
+      const m = String(Math.floor(agendaRemainingSeconds / 60)).padStart(2, `0`);
+      const s = String(agendaRemainingSeconds % 60).padStart(2, `0`);
+      if (disp) disp.textContent = `${m}:${s}`;
+      if (btn) btn.textContent = agendaTimerRunning ? `Pause` : `Start Segment`;
+    }
+
+    function toggleAgendaTimer() {
+      if (agendaTimerRunning) {
+        stopAgendaTimer();
+      } else {
+        agendaTimerRunning = true;
+        agendaTimerInterval = setInterval(() => {
+          if (agendaRemainingSeconds > 0) {
+            agendaRemainingSeconds -= 1;
+            updateAgendaTimerDisplay();
+          } else {
+            stopAgendaTimer();
+            showStatusBanner(`Board agenda segment "${AGENDA_SEGMENTS[appState.activeAgendaIdx].title}" completed. Advance to next segment.`, false);
+          }
+        }, 1000);
+        updateAgendaTimerDisplay();
+      }
+    }
+
+    function stopAgendaTimer() {
+      agendaTimerRunning = false;
+      if (agendaTimerInterval) {
+        clearInterval(agendaTimerInterval);
+        agendaTimerInterval = null;
+      }
+      updateAgendaTimerDisplay();
+    }
+
+    function resetAgendaTimer() {
+      stopAgendaTimer();
+      agendaRemainingSeconds = AGENDA_SEGMENTS[appState.activeAgendaIdx].mins * 60;
+      updateAgendaTimerDisplay();
+    }
+
+    /* Live Signal Register */
+    function renderBfosSignals() {
+      const tbody = document.getElementById(`bfos-signals-tbody`);
+      if (!tbody) return;
+      if (appState.signals.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="field-hint">No active signals logged. Add an assumption or weak signal above.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = appState.signals.map((sig) => `
+        <tr>
+          <td><span class="tag">${sig.panel}</span></td>
+          <td>${sig.desc}</td>
+          <td>${sig.threshold}</td>
+          <td>${sig.owner}</td>
+          <td>
+            <select aria-label="Signal status" onchange="updateSignalStatus('${sig.id}', this.value)" style="min-height: 36px; padding: 0.25rem 1.75rem 0.25rem 0.5rem; font-size: 0.8rem;">
+              <option value="Baseline" ${sig.status === `Baseline` ? `selected` : ``}>Baseline</option>
+              <option value="Watch" ${sig.status === `Watch` ? `selected` : ``}>Watch</option>
+              <option value="Triggered" ${sig.status === `Triggered` ? `selected` : ``}>Triggered</option>
+              <option value="Resolved" ${sig.status === `Resolved` ? `selected` : ``}>Resolved</option>
+            </select>
+          </td>
+          <td>
+            <button type="button" class="btn btn-sm btn-subtle" onclick="removeBfosSignal('${sig.id}')">Remove</button>
+          </td>
+        </tr>
+      `).join(``);
+    }
+
+    function addBfosSignal() {
+      const pEl = document.getElementById(`sig-panel-select`);
+      const dEl = document.getElementById(`sig-desc-input`);
+      const tEl = document.getElementById(`sig-threshold-input`);
+      const oEl = document.getElementById(`sig-owner-input`);
+
+      const desc = dEl ? dEl.value.trim() : ``;
+      const threshold = tEl ? tEl.value.trim() : ``;
+      const owner = oEl ? oEl.value.trim() : ``;
+
+      if (!desc || !threshold || !owner) {
+        showStatusBanner(`Please complete the Signal Description, Observable Threshold, and Named Owner before adding.`, true);
+        return;
+      }
+
+      appState.signals.unshift({
+        id: `sig_${Date.now()}`,
+        panel: pEl ? pEl.value : `Early Warning`,
+        desc: desc,
+        threshold: threshold,
+        owner: owner,
+        status: `Watch`
+      });
+
+      if (dEl) dEl.value = ``;
+      if (tEl) tEl.value = ``;
+      if (oEl) oEl.value = ``;
+      renderBfosSignals();
+      persistState();
+      showStatusBanner(`Added signal to BFOS Register with named owner "${owner}".`, false);
+    }
+
+    function updateSignalStatus(id, val) {
+      const sig = appState.signals.find((s) => s.id === id);
+      if (sig) sig.status = val;
+      persistState();
+    }
+
+    function removeBfosSignal(id) {
+      appState.signals = appState.signals.filter((s) => s.id !== id);
+      renderBfosSignals();
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 4: PROMPT LIBRARY & 18-POINT CHECKLIST
+    ========================================================================= */
+    function renderPromptList() {
+      const panel = document.getElementById(`prompt-list-panel`);
+      if (!panel) return;
+      panel.innerHTML = PROMPT_CARDS.map((c) => `
+        <button type="button" class="chapter-item ${c.id === appState.activePromptId ? `active` : ``}" onclick="selectPromptCard('${c.id}')">
+          <div class="chapter-item-top">
+            <span class="chapter-num">${c.num}</span>
+          </div>
+          <div class="chapter-title-line">${c.title}</div>
+          <div class="chapter-artefact-line">${c.purpose}</div>
+        </button>
+      `).join(``);
+    }
+
+    function selectPromptCard(id) {
+      appState.activePromptId = id;
+      const fb = document.getElementById(`prompt-copy-feedback`);
+      if (fb) fb.textContent = ``;
+      renderPromptList();
+      renderActivePrompt();
+      persistState();
+    }
+
+    function buildPersonalizedPromptText(card) {
+      return card.template
+        .replace(/\{\{ORG\}\}/g, appState.orgName)
+        .replace(/\{\{SECTOR\}\}/g, appState.orgSector)
+        .replace(/\{\{HORIZON\}\}/g, appState.orgHorizon)
+        .replace(/\{\{POSTURE\}\}/g, appState.orgPosture);
+    }
+
+    function renderActivePrompt() {
+      const card = PROMPT_CARDS.find((c) => c.id === appState.activePromptId) || PROMPT_CARDS[0];
+      const kEl = document.getElementById(`prompt-kicker`);
+      const tEl = document.getElementById(`prompt-title`);
+      const pEl = document.getElementById(`prompt-purpose`);
+      const txtEl = document.getElementById(`prompt-rendered-text`);
+
+      if (kEl) kEl.textContent = `${card.num.toUpperCase()} · PARAMETERIZED FOR ${appState.orgName.toUpperCase()}`;
+      if (tEl) tEl.textContent = card.title;
+      if (pEl) pEl.textContent = card.purpose;
+      if (txtEl) txtEl.textContent = buildPersonalizedPromptText(card);
+    }
+
+    async function copyActivePrompt() {
+      const card = PROMPT_CARDS.find((c) => c.id === appState.activePromptId) || PROMPT_CARDS[0];
+      const text = buildPersonalizedPromptText(card);
+      const fb = document.getElementById(`prompt-copy-feedback`);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          if (fb) fb.textContent = `Copied personalized ${card.num} prompt to clipboard.`;
+        } else {
+          if (fb) fb.textContent = `Clipboard unavailable in preview — select and copy text from the prompt box above.`;
+        }
+      } catch (e) {
+        if (fb) fb.textContent = `Clipboard permission restricted — select and copy text from the prompt box above.`;
+      }
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-rows-container`);
+      if (!container) return;
+      container.innerHTML = CHECKLIST_ITEMS.map((q, i) => {
+        const item = appState.checklist[i] || { status: ``, note: `` };
+        return `
+          <div class="checklist-row">
+            <span class="label-voice tabular">${String(i + 1).padStart(2, `0`)}</span>
+            <div>${q}</div>
+            <div class="tri-toggle" role="group" aria-label="Checklist item ${i + 1}">
+              <button type="button" class="tri-btn ${item.status === `Yes` ? `sel-yes` : ``}" onclick="setChecklistStatus(${i}, 'Yes')">Yes</button>
+              <button type="button" class="tri-btn ${item.status === `No` ? `sel-no` : ``}" onclick="setChecklistStatus(${i}, 'No')">No</button>
+              <button type="button" class="tri-btn ${item.status === `N.A.` ? `sel-na` : ``}" onclick="setChecklistStatus(${i}, 'N.A.')">N.A.</button>
+            </div>
+            <input type="text" aria-label="Evidence or action note for item ${i + 1}" placeholder="Evidence or action required…" value="${item.note.replace(/"/g, `&quot;`)}" oninput="setChecklistNote(${i}, this.value)" style="min-height: 36px; padding: 0.35rem 0.6rem; font-size: 0.82rem;">
+          </div>
+        `;
+      }).join(``);
+      updateKPIs();
+    }
+
+    function setChecklistStatus(idx, status) {
+      if (!appState.checklist[idx]) appState.checklist[idx] = { status: ``, note: `` };
+      appState.checklist[idx].status = appState.checklist[idx].status === status ? `` : status;
+      renderChecklist();
+      persistState();
+    }
+
+    function setChecklistNote(idx, note) {
+      if (!appState.checklist[idx]) appState.checklist[idx] = { status: ``, note: `` };
+      appState.checklist[idx].note = note;
+      persistState();
+    }
+
+    /* =========================================================================
+       EXPORTS & RESET (Two-step inline confirmation, no alert/confirm)
+    ========================================================================= */
+    function exportExecutiveCharter() {
+      const lines = [
+        `THE NEXT BALL — AUTONOMOUS ENTERPRISE GOVERNANCE CHARTER`,
+        `Organization: ${appState.orgName}`,
+        `Domain: ${appState.orgSector}`,
+        `Strategic Horizon: ${appState.orgHorizon}`,
+        `Risk Posture: ${appState.orgPosture}`,
+        `Generated: ${new Date().toISOString().slice(0, 10)}`,
+        ``,
+        `--- SAVED SIGNATURE FRAMEWORK CUSTOMIZATIONS (${appState.savedLedger.length}) ---`
+      ];
+
+      appState.savedLedger.forEach((l, i) => {
+        lines.push(`${i + 1}. [${l.acronym}] ${l.initiative} | Verdict: ${l.verdict} | Owner: ${l.owner}`);
+        lines.push(`   Rationale: ${l.rationale}`);
+      });
+
+      lines.push(``, `--- ACTIVE BFOS SIGNAL REGISTER (${appState.signals.length}) ---`);
+      appState.signals.forEach((s, i) => {
+        lines.push(`${i + 1}. [${s.panel} · ${s.status}] ${s.desc}`);
+        lines.push(`   Threshold: ${s.threshold} | Owner: ${s.owner}`);
+      });
+
+      lines.push(``, `--- 18-POINT BOARD FORESIGHT CHECKLIST ---`);
+      CHECKLIST_ITEMS.forEach((q, i) => {
+        const c = appState.checklist[i] || { status: `Unmarked`, note: `` };
+        lines.push(`${i + 1}. [${c.status || `Unmarked`}] ${q}${c.note ? ` — Note: ${c.note}` : ``}`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `The_Next_Ball_Governance_Charter.txt`
+        });
+        showStatusBanner(`Exported Governance Charter for ${appState.orgName}.`, false);
+      }
+    }
+
+    function exportLedgerCSV() {
+      const rows = [`Framework,Initiative,Verdict,Owner,Date,Rationale`];
+      appState.savedLedger.forEach((l) => {
+        const esc = (v) => `"${String(v).replace(/"/g, `""`)}"`;
+        rows.push([l.acronym, l.initiative, l.verdict, l.owner, l.timestamp, l.rationale].map(esc).join(`,`));
+      });
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: rows.join(`\n`),
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `AEG_Organization_Ledger.csv`
+        });
+        showStatusBanner(`Exported Organization Governance Ledger CSV.`, false);
+      }
+    }
+
+    function handleResetWorkspace(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset`;
+            if (window.lucide) lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset`;
+      if (window.lucide) lucide.createIcons();
+
+      appState.readSections = [];
+      appState.savedLedger = [];
+      appState.labStatuses = {};
+      appState.signals = JSON.parse(JSON.stringify(DEFAULT_SIGNALS));
+      appState.checklist = CHECKLIST_ITEMS.map(() => ({ status: ``, note: `` }));
+      renderAll();
+      persistState();
+      showStatusBanner(`Workspace restored to baseline defaults.`, false);
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+    ========================================================================= */
+    function renderAll() {
+      const nameEl = document.getElementById(`org-name-input`);
+      const secEl = document.getElementById(`org-sector-input`);
+      const horEl = document.getElementById(`org-horizon-select`);
+      const posEl = document.getElementById(`org-posture-select`);
+      if (nameEl) nameEl.value = appState.orgName;
+      if (secEl) secEl.value = appState.orgSector;
+      if (horEl) horEl.value = appState.orgHorizon;
+      if (posEl) posEl.value = appState.orgPosture;
+
+      syncOrgMirrors();
+      renderChapterList();
+      renderReaderPane();
+      renderFrameworksTable();
+      renderFrameworkWorkbench();
+      renderLedgerList();
+      renderBfosEngine();
+      renderBfosLabs();
+      renderAgendaSteps();
+      renderBfosSignals();
+      renderPromptList();
+      renderActivePrompt();
+      renderChecklist();
+      updateKPIs();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (!appState.frameworkInputs) appState.frameworkInputs = {};
+          }
+        }
+      } catch (err) {
+        console.warn(`Could not restore state:`, err);
+      }
+
+      renderAll();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

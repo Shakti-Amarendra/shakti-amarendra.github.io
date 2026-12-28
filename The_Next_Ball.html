@@ -1,0 +1,3197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>The Next Ball — Executive Governance &amp; Foresight Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter Style Tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+      --font-ui: 'Inter', sans-serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 3. Shared Design Foundation Tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+      --header-bg: #14213d;
+      --header-fg: #f7f4ec;
+      --header-muted: #c9d1e0;
+      --header-brass: #d5bc8f;
+      --header-surface: #1d2d50;
+      --status-green-bg: #e4efe9;
+      --status-amber-bg: #f4ebd8;
+      --status-red-bg: #f5e2e2;
+
+      /* Type scale (Dashboard / Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #10172a;
+      --surface-container-low: #1a2338;
+      --surface-container: #1f2a42;
+      --surface-container-high: #263350;
+
+      --on-surface: #ece6d8;
+      --on-surface-variant: #a9afbd;
+
+      --outline: #c9ad7a;
+      --outline-variant: #34415c;
+
+      --primary: #c2cbe0;
+      --on-primary: #14213d;
+      --primary-container: #243252;
+      --on-primary-container: #ece6d8;
+      --secondary: #8fb3a3;
+      --tertiary: #c9ad7a;
+      --error: #e07a7a;
+      --on-error: #1a0b0b;
+
+      --data-1: #c9ad7a;
+      --data-2: #8fb3a3;
+      --data-3: #8ea9d4;
+      --data-4: #d4896a;
+      --data-context: #475675;
+
+      --positive: #8fb3a3;
+      --warning: #c9ad7a;
+      --focus: #c9ad7a;
+      --header-bg: #182238;
+      --header-fg: #ece6d8;
+      --header-muted: #a9afbd;
+      --header-brass: #c9ad7a;
+      --header-surface: #23304d;
+      --status-green-bg: #1b312a;
+      --status-amber-bg: #31291b;
+      --status-red-bg: #361d1d;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Charter Navy Title Band */
+    .title-band {
+      background-color: var(--header-bg);
+      color: var(--header-fg);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-lg) var(--space-xl);
+    }
+    .title-band-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .title-band-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--header-brass);
+      margin-bottom: var(--space-xs);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--header-fg);
+    }
+    .title-band h1 em {
+      color: var(--header-brass);
+      font-style: italic;
+    }
+    .title-lede {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.95rem;
+      color: var(--header-muted);
+      max-width: 68ch;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background-color: var(--header-surface);
+      color: var(--header-fg);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-header:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-header-accent {
+      background-color: var(--outline);
+      color: var(--header-bg);
+      border-color: var(--outline);
+      font-weight: 600;
+    }
+    .btn-header-accent:hover {
+      background-color: var(--header-brass);
+      color: var(--header-bg);
+    }
+
+    /* Primary Portal Navigation Strip */
+    .portal-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+    .portal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .portal-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: transparent;
+      color: var(--header-muted);
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      border-radius: var(--rounded);
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .portal-tab:hover {
+      color: var(--header-fg);
+      background-color: var(--header-surface);
+    }
+    .portal-tab.active {
+      color: var(--header-fg);
+      background-color: var(--header-surface);
+      border-bottom: 2px solid var(--header-brass);
+    }
+    .header-meta-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--header-muted);
+    }
+    .header-meta-stats strong {
+      color: var(--header-brass);
+      font-weight: 600;
+    }
+
+    /* Main Shell Grid */
+    .portal-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-xl) var(--space-2xl);
+      align-items: start;
+    }
+    .portal-shell * { min-width: 0; }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sidebar-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .sidebar-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .mobile-sidebar-toggle {
+      display: none;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--brass-rule);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .search-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.875rem;
+      min-height: 40px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-control { padding-right: 2rem; }
+    .textarea-control { min-height: 84px; resize: vertical; }
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .nav-stage-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: var(--space-sm);
+    }
+    .nav-stage-title {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-xs);
+      border-bottom: var(--hairline);
+      margin-bottom: 4px;
+    }
+    .nav-item-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 2px solid transparent;
+      padding: 0.45rem 0.55rem;
+      min-height: 38px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      line-height: 1.3;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-item-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .nav-item-btn.active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left-color: var(--outline);
+      font-weight: 600;
+    }
+    .nav-item-code {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+    .nav-item-status {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Main Content & Charter Treatments */
+    .main-canvas {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    h2.caslon-heading {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h3.caslon-subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .lede-copy {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Charter Figure Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .figure-delta.positive { color: var(--positive); }
+    .figure-delta.error { color: var(--error); }
+
+    /* Leaf Panel & Asymmetric Split */
+    .leaf-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Buttons & Stamps */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      font-size: 0.78rem;
+    }
+
+    .stamp-tag {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: transparent;
+      border-radius: var(--rounded);
+      padding: 0.15rem 0.45rem;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .status-green { background-color: var(--status-green-bg); color: var(--positive); }
+    .status-amber { background-color: var(--status-amber-bg); color: var(--tertiary); }
+    .status-red { background-color: var(--status-red-bg); color: var(--error); }
+
+    /* Sub-tabs inside Reader */
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .subtab-btn {
+      min-height: 40px;
+      padding: 0 var(--space-md);
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+    .subtab-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .subtab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+
+    /* Prose & Quotes */
+    .prose-col {
+      max-width: 68ch;
+      line-height: 1.68;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+    .quote-callout {
+      border-left: 3px solid var(--outline);
+      background-color: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .quote-callout cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Tables (Charter Style) */
+    .table-wrap {
+      overflow-x: auto;
+      border-bottom: var(--brass-rule);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    table.charter-table thead th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--brass-rule);
+      font-weight: 600;
+    }
+    table.charter-table tbody td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.charter-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+    }
+
+    /* Framework Selector Grid */
+    .fw-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .fw-pill {
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .fw-pill:hover {
+      background-color: var(--surface-container);
+    }
+    .fw-pill.active {
+      background-color: var(--primary-container);
+      border-top: 2px solid var(--outline);
+      border-color: var(--outline);
+      color: var(--on-primary-container);
+    }
+    .fw-pill-code {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      text-transform: uppercase;
+    }
+    .fw-pill-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Sliders & Controls */
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: var(--space-md);
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 28px;
+    }
+    .inline-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline);
+      background-color: var(--surface-container);
+      font-size: 0.875rem;
+      margin-top: var(--space-sm);
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+    }
+
+    /* Stepper / Cycle Strip */
+    .cycle-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .cycle-step-btn {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      min-height: 54px;
+      color: var(--on-surface);
+    }
+    .cycle-step-btn.active {
+      background-color: var(--primary-container);
+      border-top-color: var(--outline);
+      color: var(--on-primary-container);
+    }
+
+    /* Prompt Card */
+    .prompt-pre {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .portal-footer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-xl) var(--space-xl);
+      border-top: var(--brass-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .portal-shell {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .mobile-sidebar-toggle {
+        display: inline-flex;
+      }
+      .sidebar {
+        display: none;
+      }
+      .sidebar.mobile-open {
+        display: flex;
+      }
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-md); }
+      .portal-footer { padding: var(--space-md); }
+      .portal-tab { padding: 0 var(--space-sm); font-size: 0.74rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Charter Full-Width Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-band-top">
+        <div>
+          <div class="title-kicker">Autonomous Enterprise Governance (AEG) · Boardroom Portal · Edition 2027</div>
+          <h1>The Next Ball: <em>Cricket, AI &amp; Governing the Autonomous Enterprise</em></h1>
+          <p class="title-lede">
+            By Shakti Amarendra — An interactive executive reader, 12-framework governance laboratory, and Board Foresight Operating System (BFOS) implementation suite spanning from the 2011 Wankhede final to the Boardroom of 2052.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-header" id="btn-theme-toggle" onclick="toggleTheme()">
+            <i data-lucide="moon" aria-hidden="true" width="16" height="16"></i>
+            <span id="theme-label">Midnight Mode</span>
+          </button>
+          <button type="button" class="btn-header btn-header-accent" onclick="exportBoardBrief()">
+            <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+            <span>Export Board Brief</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="portal-nav-bar">
+        <nav class="portal-tabs" aria-label="Portal sections">
+          <button type="button" class="portal-tab active" data-view="reader" onclick="switchView('reader')">
+            <i data-lucide="book-open" aria-hidden="true" width="15" height="15"></i>
+            <span>Chapter &amp; Section Reader</span>
+          </button>
+          <button type="button" class="portal-tab" data-view="frameworks" onclick="switchView('frameworks')">
+            <i data-lucide="sliders" aria-hidden="true" width="15" height="15"></i>
+            <span>Signature Frameworks Lab</span>
+          </button>
+          <button type="button" class="portal-tab" data-view="bfos" onclick="switchView('bfos')">
+            <i data-lucide="compass" aria-hidden="true" width="15" height="15"></i>
+            <span>BFOS Suite</span>
+          </button>
+          <button type="button" class="portal-tab" data-view="overview" onclick="switchView('overview')">
+            <i data-lucide="network" aria-hidden="true" width="15" height="15"></i>
+            <span>AEG Map &amp; Walk-Away Test</span>
+          </button>
+        </nav>
+        <div class="header-meta-stats">
+          <span>Read: <strong id="stat-read-count">0 / 17</strong></span>
+          <span>Frameworks Calibrated: <strong id="stat-fw-count">0 / 12</strong></span>
+          <span>BFOS Engines Active: <strong id="stat-bfos-count">2 / 6</strong></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="portal-shell">
+    <!-- Responsive Sidebar Navigation -->
+    <div>
+      <button type="button" class="mobile-sidebar-toggle" onclick="toggleMobileSidebar()" id="mobile-nav-btn">
+        <i data-lucide="menu" aria-hidden="true" width="16" height="16"></i>
+        <span>Browse Chapters &amp; Filter</span>
+      </button>
+
+      <aside class="sidebar" id="portal-sidebar" aria-label="Book navigation">
+        <div class="sidebar-header-row">
+          <span class="sidebar-label">Manuscript Index</span>
+          <span class="stamp-tag" id="sidebar-match-count">17 Sections</span>
+        </div>
+
+        <div class="search-box">
+          <label class="field-label" for="chapter-search">Search chapters, lenses, frameworks</label>
+          <input type="text" id="chapter-search" class="input-control" oninput="filterNavigation()" placeholder="e.g., Dhoni, PACELCT, LoRA, 2052">
+        </div>
+
+        <div class="search-box">
+          <label class="field-label" for="stage-filter">Filter by Stage</label>
+          <select id="stage-filter" class="select-control" onchange="filterNavigation()">
+            <option value="all">All 6 Stages &amp; Companion</option>
+            <option value="front">Front Matter (Forewords, Preface, Prologue)</option>
+            <option value="stage1">Stage 1: See the Future (Ch 1–2)</option>
+            <option value="stage2">Stage 2: Understand the Future (Ch 3–4)</option>
+            <option value="stage3">Stage 3: Challenge the Future (Ch 5–6)</option>
+            <option value="stage4">Stage 4: Detect the Future (Ch 7–8)</option>
+            <option value="stage5">Stage 5: Act on the Future (Ch 9–11)</option>
+            <option value="stage6">Stage 6: Simulate the Future (Ch 12)</option>
+            <option value="back">Epilogue &amp; Board Companion</option>
+          </select>
+        </div>
+
+        <div id="sidebar-nav-tree"></div>
+
+        <div class="inline-banner" id="export-status-banner">
+          Hosted specification: shaktiamarendra.github.io/the-next-ball · Progress saves automatically via Notebook API.
+        </div>
+      </aside>
+    </div>
+
+    <!-- Main Dynamic View Area -->
+    <main class="main-canvas" id="main-canvas">
+      <!-- VIEW 1: CHAPTER & SECTION READER -->
+      <section id="view-reader"></section>
+
+      <!-- VIEW 2: INTERACTIVE SIGNATURE FRAMEWORKS LAB -->
+      <section id="view-frameworks" class="hidden"></section>
+
+      <!-- VIEW 3: BFOS IMPLEMENTATION SUITE -->
+      <section id="view-bfos" class="hidden"></section>
+
+      <!-- VIEW 4: AEG ARCHITECTURE MAP & WALK-AWAY TEST -->
+      <section id="view-overview" class="hidden"></section>
+    </main>
+  </div>
+
+  <footer class="portal-footer">
+    <div>
+      <strong>The Next Ball: Cricket, AI and the Art of Governing the Autonomous Enterprise</strong> · Copyright © 2027 Shakti Amarendra. Educational &amp; board governance portal.
+    </div>
+    <div>
+      Course-map architecture inspired by <em>Agentic AI: From First Principles to Production</em> (Haggai Roitman, arXiv:2606.24937, CC BY-SA 4.0).
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: COMPLETE MANUSCRIPT & GOVERNANCE KNOWLEDGE BASE (BACKTICK SAFE)
+    // =========================================================================
+
+    const CHAPTERS = [
+      {
+        id: `front-forewords`,
+        code: `FWD`,
+        stage: `front`,
+        stageLabel: `Front Matter`,
+        title: `Forewords & About the Author`,
+        subtitle: `Strategic Foresight (Rajani Rao) & Leadership (Abhishek Ghosh) Perspectives`,
+        framework: `AEG`,
+        frameworkName: `Autonomous Enterprise Governance`,
+        readTime: `8 min`,
+        quote: `The future belongs not to those who predict the next ball, but to those who know what they must preserve and what they must be willing to change.`,
+        quoteSource: `Rajani Rao, Foreword: The Strategic Foresight Perspective (Cambridge, December 2026)`,
+        summary: `Two executive forewords frame the book's central challenge: leading under irreversible uncertainty. Rajani Rao recalls Johannesburg, September 2007—MS Dhoni handing the final over of the first World T20 to Joginder Sharma—and distils three essential boardroom questions. Abhishek Ghosh (VP, Capital One USA) recounts pulling Shakti Amarendra from the spectator stands in college to open the bowling against aggressive seniors, illustrating why "culture eats strategy for breakfast" and why institutions need an "Always On" strategic mindset.`,
+        passages: [
+          `Johannesburg, September 2007. The final of the first World Twenty20. Pakistan need 13 runs from the last over, with one wicket left. MS Dhoni hands the ball to Joginder Sharma, who is nobody's obvious choice. No one in the ground knows what the next ball will do. Dhoni does not know either. He decides anyway, and the decision stays his. India win.`,
+          `In your next AI meeting you will be able to ask three questions, and the book gives you a tool for each: (1) How far has this system earned the right to act, and who signed that off? (2) How hard is this decision to undo, and is our evidence strong enough for that? (3) What would make us stop, and who owns that call? Technology may recommend, negotiate and execute. People remain accountable.`,
+          `During the final of a college cricket competition against our seniors, I pulled Shakti out of the spectator stands to open the bowling. His first delivery went for six. His second went for four. His third rattled the stumps. Sometimes, the capability we need to face the next challenge may still be sitting in the stands.`,
+          `About the Author: Shakti Amarendra brings 25+ years of engineering and transformation leadership across Amazon, Dell, HP, NXP/Philips, and Atria University. He holds 12 patents, 16 defensive publications, a B.Tech from IIT Guwahati, an MBA from IIM Bangalore, and an executive program in Generative AI for Business Transformation at Purdue University.`
+        ],
+        lenses: {
+          cricket: `MS Dhoni entrusting Joginder Sharma with the final T20 over (2007) and Abhishek Ghosh summoning Shakti from the stands to bowl in-cutters.`,
+          business: `Moving from "Once a Year" strategic planning to an "Always On" operating posture where culture empowers unconventional talent.`,
+          genai: `Designing agentic skills and operational guardrails precise enough for AI agents to follow while retaining human sign-off.`,
+          algorithm: `Distinguishing single-point prediction (betting on one path) from multi-future foresight (tracking early divergence signals).`,
+          foresight: `Preparing the organization to play the next ball well before the pitch conditions are fully known.`
+        },
+        boardQuestions: [
+          `How far has each enterprise AI system earned the right to act, and which named human signed that authority off?`,
+          `How hard is this strategic or automated decision to undo, and does our evidence match its irreversibility?`,
+          `What observable condition would make us stop an autonomous initiative, and who owns the off-switch?`,
+          `Where is unconventional capability currently "sitting in the stands" inside our own organization?`
+        ],
+        tryIt: `Audit your next board AI agenda using Rajani Rao's three questions. Require every AI funding proposal to attach a named human owner for authority sign-off, reversibility class, and stop-trigger.`
+      },
+      {
+        id: `front-preface`,
+        code: `PREF`,
+        stage: `front`,
+        stageLabel: `Front Matter`,
+        title: `Preface & Prologue: From 2011 to 2052`,
+        subtitle: `The Five Lenses, Prediction vs. Foresight, and From AEG to BFOS`,
+        framework: `BFOS`,
+        frameworkName: `Board Foresight Operating System`,
+        readTime: `10 min`,
+        quote: `A captain cannot hide behind a presentation when the next ball is already on its way. Neither, in the end, can a board.`,
+        quoteSource: `Prologue: The Second of April 2011`,
+        summary: `Opening on 2 April 2011 at Wankhede Stadium—India chasing 275 against Sri Lanka, three wickets down, out-of-form captain MS Dhoni promoting himself ahead of tournament star Yuvraj Singh—the Prologue defines why cricket is a decision-making laboratory. It introduces the Five Lenses (Cricket, Business, Generative AI, Algorithms, Strategic Foresight), clarifies why 2052 is a vantage point rather than a forecast, and connects Autonomous Enterprise Governance (AEG) to the six engines of the Board Foresight Operating System (BFOS).`,
+        passages: [
+          `Every ball changes the game. In cricket, a delivery is never just a delivery. Its significance depends on the score, the wickets remaining, the condition of the pitch, the opposition's strategy and the time left in the match. The challenge is not simply to play the next ball well. It is to understand what the next ball means in the context of the game.`,
+          `Instead, Dhoni walks out ahead of Yuvraj. For a few seconds, the decision appears almost irrational. Dhoni and Gambhir absorb the pressure, rotate the strike and gradually wrest control of the chase. India won the World Cup. Dhoni finishes the match with a six. But the six is not the most important moment. The most important moment came earlier, when the captain had to decide without knowing how the story would end.`,
+          `The year 2052 in this book is not a prediction. Stand in that imagined future and ask a deliberately simple question of today's leaders: If the world changes in ways we cannot yet describe, will the organization we are building today still know how to respond?`,
+          `AEG is the overarching philosophy of this book: how an enterprise evolves towards greater autonomy without losing purpose, institutional coherence, ethical boundaries or human accountability. Within it sits the Board Foresight Operating System (BFOS), built from six connected engines: Scenario Engine, Threat Engine, Counterfactual Engine, Early-Warning Engine, Strategic Playbook, and Future Simulation OS.`
+        ],
+        lenses: {
+          cricket: `Wankhede, 2 April 2011: MS Dhoni promoting himself at No. 5 ahead of Yuvraj Singh during a tense 275 chase.`,
+          business: `Distinguishing good decisions from fortunate scoreboard outcomes, and looking beyond lagging financial metrics to institutional health.`,
+          genai: `Using AI not merely for text productivity, but to sense weak signals, simulate counterfactuals, and challenge board assumptions.`,
+          algorithm: `Explore vs. exploit, optimal stopping, and Bayesian updating translated into executive mental models.`,
+          foresight: `Widening the field of plausible futures rather than anchoring strategy on a single brittle forecast.`
+        },
+        boardQuestions: [
+          `Are we confusing a fortunate scoreboard result with a sound decision process?`,
+          `Which of our current strategic assumptions would become invalid if 2052's competitive rules arrived ten years early?`,
+          `Do we have an ongoing BFOS operating loop, or only an annual strategy off-site?`
+        ],
+        tryIt: `Map one high-stakes enterprise decision across the Five Lenses before reviewing the financial business case. Note where the Cricket lens and Algorithmic lens disagree with management's narrative.`
+      },
+      {
+        id: `ch01`,
+        code: `CH 01`,
+        stage: `stage1`,
+        stageLabel: `Stage 1 · See the Future`,
+        title: `Purpose Before Performance`,
+        subtitle: `Why Enduring Institutions Reinvent Without Losing Their Identity`,
+        framework: `PAC`,
+        frameworkName: `Purpose–Adaptation Compass`,
+        readTime: `12 min`,
+        quote: `Preservation protects the past. Stewardship protects the future.`,
+        quoteSource: `Chapter 1 · Signature Framework: The Purpose–Adaptation Compass (PAC)`,
+        summary: `Using Sachin Tendulkar's 24-year evolution—from a fearless 16-year-old in Sialkot to putting away his signature cover drive for an unbeaten 241 in Sydney (2004) and scoring the first men's ODI double century in Gwalior (2010)—Chapter 1 separates enduring purpose from temporary business models. Contrasting Philips (which reinvented its portfolio around deep technological capability) with Kodak (which overfit to photographic film), it maps Transformer Attention (Q/K/V) as an institutional attention filter and introduces the Purpose–Adaptation Compass (PAC).`,
+        passages: [
+          `At Sydney in 2004, Tendulkar made an unbeaten 241 after deliberately curbing his celebrated cover drive. It was a remarkable act of restraint: setting aside a signature strength because the conditions and the match situation demanded something different. He did not abandon the shot. He brought it back when the circumstances allowed. A strength becomes a weakness when an organization forgets that it was developed for a particular set of conditions.`,
+          `Performance tells us how well an institution is executing its current model. Purpose tells us why the institution deserves to exist beyond that model. Confusing the two is dangerous. A successful product can become obsolete. A profitable model can lose relevance. Yet the institution's deeper reason for creating value may matter just as much as ever.`,
+          `In a rigid organization, the relevance of information is often predetermined by reporting structures and legacy assumptions ("The Dashboard That Was Too Green"). Purpose acts as the organization's attention filter—helping leadership distinguish what matters to the institution's reason for being from what is merely urgent or fashionable.`,
+          `The Purpose–Adaptation Compass (PAC) operates across Five Layers—Purpose, Identity, Capabilities, Business Model, and Technology—and Four Adaptation Responses: Preserve, Evolve, Replace, or Explore. Step 4 records assumptions, indicators, an accountable owner, and a review trigger so decisions remain open to new evidence.`
+        ],
+        lenses: {
+          cricket: `Sachin Tendulkar's 24-year career: Sydney 2004 (241* without cover drives), Gwalior 2010 (200* ODI), Wankhede 2013 farewell.`,
+          business: `Philips vs. Kodak vs. Fujifilm: separating enduring capability from a decaying product container (illustrated via Philips PESTLE).`,
+          genai: `Transformer Attention (Query/Key/Value, multi-head, positional encoding): Sense, Rehearse, Brief.`,
+          algorithm: `Attention weights; Explore vs. Exploit; Overfitting when success fits historical data and fails out-of-distribution.`,
+          foresight: `Using PAC's five layers and four choices (Preserve, Evolve, Replace, Explore) with explicit Assumption Radars.`
+        },
+        boardQuestions: [
+          `Purpose before technology: Which customer or societal outcome must improve before we approve a new AI platform?`,
+          `Which of our proudest capabilities has quietly become an overfitted habit designed for yesterday's market?`,
+          `On our five layers (Purpose, Identity, Capabilities, Business Model, Technology), which items must we Preserve vs. Replace?`,
+          `What early-warning evidence would force us to revisit an active Explore or Preserve choice?`
+        ],
+        tryIt: `60-Minute Lab: Pick one core business line. Classify at least 10 elements into KEEP / EVOLVE / REPLACE / EXPLORE using the PAC Lab tool, then build an Assumption Radar for the three assumptions with the weakest evidence.`
+      },
+      {
+        id: `ch02`,
+        code: `CH 02`,
+        stage: `stage1`,
+        stageLabel: `Stage 1 · See the Future`,
+        title: `Trust Before Triumph`,
+        subtitle: `Why Enduring Institutions Earn Confidence Before They Deliver Results`,
+        framework: `PACELCT`,
+        frameworkName: `PACELCT Trust Index`,
+        readTime: `11 min`,
+        quote: `Trust looks forward; reputation looks back. A question management cannot answer with evidence is a governance gap, not a technology detail.`,
+        quoteSource: `Chapter 2 · Trust Stress Test & PACELCT`,
+        summary: `Anchored by Rahul Dravid and V.V.S. Laxman batting out Adelaide against Australia's 556 after slipping to 85 for 4, Chapter 2 frames trust as an evidence-based forward judgement rather than a brand declaration. It traces the Trust Chain (Principle → Behavior → Evidence → Confidence → Trust), explores Constitutional AI for situations where rules run out, models Bayesian updating one piece of evidence at a time, and introduces the 7-pillar PACELCT Trust Index.`,
+        passages: [
+          `India came to Adelaide with their heads held high, but Australia had piled up 556 and India slipped to 85 for four. Only V.V.S. Laxman remained of the specialist middle order, walking out to join Rahul Dravid. Before the scoreboard turned, teammates trusted them because their discipline held when keeping the promise was costly.`,
+          `This is the tension at the heart of institutional trust. Too little trust creates dependency: every decision travels upwards and the organization becomes slow. Trust without boundaries creates the opposite danger: authority expands, assumptions go unchallenged, and responsibility vanishes when something fails. The answer is not to choose between trust and control—it is to design the relationship between them.`,
+          `Trust updates one piece of evidence at a time (Bayesian updating), and the Trust Chain is multiplicative: Principle → Behavior → Evidence → Confidence → Trust. If any link drops to zero, the entire chain collapses.`,
+          `The PACELCT Trust Index scores AI agents across seven operational dimensions: Purpose alignment, Accountability, Competence, Explainability, Legality/compliance, Control/containment, and Transparency—translating stakeholder promises into verifiable audit trails.`
+        ],
+        lenses: {
+          cricket: `Adelaide Test (2003): Dravid & Laxman rescuing India from 85/4 against 556 through unshakeable composure.`,
+          business: `Trust Stress Test (Promise, Behavior, Evidence, Negative triggers, Escalation) and Four Trust Futures (Compounds, Plateaus, Fractures, Redistributed).`,
+          genai: `Constitutional AI: encoding governing principles so an agent knows how to abstain or escalate when explicit rules run out.`,
+          algorithm: `Bayesian updating (updating prior beliefs with likelihood ratios as new incident or audit evidence arrives).`,
+          foresight: `Board Trust Early-Warning Dashboard: asking "Which indicator could turn red first?" rather than "Is it green today?"`
+        },
+        boardQuestions: [
+          `What explicit promise does this AI system ask customers, employees, or regulators to rely upon?`,
+          `What observable evidence—logs, override rates, audit trails—proves the AI behaves consistently at edge cases?`,
+          `Which of the Four Trust Futures (Compounds, Plateaus, Fractures, Redistributed) are we drifting toward?`,
+          `Which PACELCT pillar is currently our weakest multiplicative link?`
+        ],
+        tryIt: `60-Minute Lab: Score one live AI deployment across the 5 Trust Stress Test questions (Green = evidence exists, Amber = partial, Red = assertion only), then calibrate its 7-pillar PACELCT score in the Frameworks Lab.`
+      },
+      {
+        id: `ch03`,
+        code: `CH 03`,
+        stage: `stage2`,
+        stageLabel: `Stage 2 · Understand the Future`,
+        title: `Leadership Before Authority`,
+        subtitle: `Why Enduring Institutions Orchestrate Capability Instead of Hoarding Control`,
+        framework: `DIP`,
+        frameworkName: `Delegation–Interruption Protocol`,
+        readTime: `10 min`,
+        quote: `Authority chooses the actor. Leadership designs the conditions in which the actor can succeed. Delegation without an off-switch is not leadership. It is hope.`,
+        quoteSource: `Chapter 3 · The Boardroom Parallel`,
+        summary: `A cricket captain who hands over the ball does not walk off the field—between deliveries he adjusts fielders and stays close enough to intervene. Chapter 3 contrasts traditional command-and-control authority with Satya Nadella's orchestration at Microsoft ("know-it-all" to "learn-it-all"), examines multi-agent orchestration, applies operating-system pre-emption ("a decision right to start is not thereby right to finish"), and delivers the Delegation–Interruption Protocol (DIP).`,
+        passages: [
+          `A captain who hands over the ball is still standing there. Between deliveries he can move a fielder, walk up for a word, change the plan. Delegation in cricket is never a disappearing act; the captain stays close enough to intervene.`,
+          `A board cannot review every API call. A CEO cannot personally approve every automated transaction. The leadership question shifts from "Who has authority?" to "What architecture allows authority to be delegated safely?"`,
+          `Satya Nadella pushed Microsoft from a "know-it-all" culture towards a "learn-it-all" one. The point was not to make hierarchy disappear; it was to make hierarchy less of a bottleneck. Within weeks, Office arrived on rival tablets and Azure replaced Windows at the center of the company.`,
+          `Pre-emption rule: A decision that was right to start is not thereby right to finish. Define in advance what would make you stop. Organizations under crisis pressure often waste the first hours explaining while the rogue workflow keeps running. Containment first is the pre-emption rule applied live.`
+        ],
+        lenses: {
+          cricket: `Captaincy orchestration on the field: delegating the over while adjusting placements ball-by-ball.`,
+          business: `Satya Nadella's cultural and architectural shift at Microsoft, decoupling authority bottlenecks from execution speed.`,
+          genai: `Agentic AI and multi-agent orchestration: coordinating specialized agents with explicit tool-use bounds.`,
+          algorithm: `OS pre-emption and interruption: priority interrupts, safe pause states, and bounded execution leases.`,
+          foresight: `Incident Decision Clock and pre-agreed pre-emption triggers across Strategy, Technology, AI workflows, and Capital.`
+        },
+        boardQuestions: [
+          `For each autonomous workflow, what is the pre-defined "safe pause state" and who holds the named authority to trigger it?`,
+          `In an AI incident, does our Incident Decision Clock prioritize containment first or explanation first?`,
+          `Who is authorized to restart a suspended autonomous process after a pre-emption trigger fires?`
+        ],
+        tryIt: `45-Minute Lab: Select one active AI agent or automated workflow. Complete four rows of a DIP Decision-Rights Matrix specifying safe pause states, pre-emption thresholds, and restart owners.`
+      },
+      {
+        id: `ch04`,
+        code: `CH 04`,
+        stage: `stage2`,
+        stageLabel: `Stage 2 · Understand the Future`,
+        title: `Culture Before Talent`,
+        subtitle: `Why Enduring Institutions Build the Conversion Mechanism Before Buying Capability`,
+        framework: `TVN`,
+        frameworkName: `Talent-to-Value Network`,
+        readTime: `12 min`,
+        quote: `Culture is not what an organization says about itself. Culture is what people believe will happen to them if they act a certain way.`,
+        quoteSource: `Chapter 4 · The Culture Contract`,
+        summary: `Reflecting on Sourav Ganguly's emergence as captain (and the author's own Bayesian failure when initially dismissing Ganguly's leadership potential because Sachin was the superstar), Chapter 4 shows why hiring star talent fails without a high-trust conversion mechanism. Contrasting Toyota's Andon cord (culture as machinery) with Olympus (culture failing as plumbing), and linking Mixture-of-Experts (MoE) routing to organizational network flow, it presents the Talent-to-Value Network (TVN).`,
+        passages: [
+          `Some of my Bengali batch mates began suggesting Ganguly would make a better captain. I dismissed it as parochial. I was confusing current performance with sustainable culture and treating trust as a fixed judgement. I was a poor Bayesian: I held a prior belief and let no evidence move it.`,
+          `For any important behavior, ask: What does this person think will happen if I do this? The gap between stated policy and expected consequence is where culture actually lives. In a low-trust reading, reporting a near miss means admitting failure; in a high-trust reading, it means protecting the system.`,
+          `Toyota's Andon cord is culture as infrastructure—the factory version of a pre-emption rule: Signal → Stop → Learn → Standardize. Olympus shows culture failing as plumbing: not who is in the room, but what bad news is permitted to travel to the room.`,
+          `Stretch the conversion logic across the enterprise: Individual talent → Culture and environment → Network flow → Institutional capability → Enterprise outcomes. Before approving 30 new AI hires, a board should map the Talent-to-Value Network for the talent it already has.`
+        ],
+        lenses: {
+          cricket: `The Balcony at Lord's and Sourav Ganguly forging a fearless Indian team out of emerging talent.`,
+          business: `Netflix & Uber talent dynamics; Toyota's Andon cord vs. Olympus governance breakdown.`,
+          genai: `Mixture of Experts (MoE): routing the right query to the right specialist and propagating lessons across the network.`,
+          algorithm: `Network routing, graph bottlenecks, single points of failure, and feedback latency.`,
+          foresight: `Five Network Futures (Connected, Fragmented, Ecosystem, Talent Concentration Trap, Learning) + 30-day Culture Contract Audit.`
+        },
+        boardQuestions: [
+          `Where are critical AI and domain skills isolated or held by a single indispensable person?`,
+          `How long does dissenting technical evidence take to reach the board without management pre-screening?`,
+          `Which hand-offs between business, risk, and engineering lose critical context?`,
+          `Does Shadow AI usage indicate that approved governance tools are slowing down legitimate work?`
+        ],
+        tryIt: `60-Minute Lab: Conduct a 30-day Culture Contract Audit on three AI behaviors (challenging assumptions, reporting near misses, escalating drift) and map your Talent-to-Value Network to flag single-person bottlenecks.`
+      },
+      {
+        id: `ch05`,
+        code: `CH 05`,
+        stage: `stage3`,
+        stageLabel: `Stage 3 · Challenge the Future`,
+        title: `Strategy Before Execution`,
+        subtitle: `Why Great Decisions Begin Before the Commitment`,
+        framework: `SCG`,
+        frameworkName: `Strategic Commitment Gate`,
+        readTime: `11 min`,
+        quote: `Speed removes unnecessary delay. Haste removes necessary thinking.`,
+        quoteSource: `Chapter 5 · Looking Ahead & Strategic Commitment Gate`,
+        summary: `Starting with Kapil Dev before the coin goes up and adapting in Sharjah when India stood at 125, Chapter 5 tackles a classic boardroom dilemma: a polished ₹500 crore AI customer-service platform proposal where every instinct says "act now". Using Retrieval-Augmented Generation (RAG) as an independent strategy challenge team, Optimal Stopping theory to decide when to quit searching and commit, and counterfactual backcasting, it introduces the Strategic Commitment Gate (SCG).`,
+        passages: [
+          `Kapil could not control the toss, the pitch or the West Indies. In Sharjah, he could not undo the 125 on the scoreboard. What he could shape was how his team responded as context changed: not a promise that the plan will work, but the preparation to make the next decision when the original plan is no longer enough.`,
+          `A ₹500 crore AI platform proposal lands on the board table. The instinct is to ask a binary question: Should we invest? But strategy is a disciplined commitment under uncertainty. Could a ₹5 crore pilot test the most consequential assumptions before we commit ₹500 crores?`,
+          `Strategic urgency must not be mistaken for evidence of readiness. Competitive pressure explains why an organization wants to move quickly; it cannot establish that the organization is ready to proceed.`,
+          `The Strategic Commitment Gate (SCG) calibrates governance gates to irreversibility: Explore when poorly understood, Compare via bounded experiments when alternatives exist, Exploit with monitoring when validated, and Reopen Exploration if market assumptions shift.`
+        ],
+        lenses: {
+          cricket: `Kapil Dev's pre-toss preparation and tactical adaptation in Sharjah when defending 125.`,
+          business: `De-risking a ₹500 Cr AI transformation via targeted ₹5 Cr assumption-testing pilots.`,
+          genai: `Retrieval-Augmented Generation (RAG): grounding strategy challenge in verified internal evidence (while recognizing retrieval ≠ truth).`,
+          algorithm: `Optimal stopping (when one more study costs more than it reveals), counterfactuals, and backcasting.`,
+          foresight: `Building a 5-row vulnerability map and explicit stop-search threshold before committing capital.`
+        },
+        boardQuestions: [
+          `What must be true for this investment to deliver promised value, and which assumptions are mere estimates vs. tested evidence?`,
+          `What is the cheapest credible pilot that tests the riskiest assumption before capital becomes irreversible?`,
+          `What explicit stop-search threshold tells us we have gathered enough evidence to either commit or walk away?`
+        ],
+        tryIt: `90-Minute Lab: Take a pending capital proposal. Build a 5-row vulnerability map, run three counterfactual inversions, write three backcast milestones, and define your SCG stop-search threshold.`
+      },
+      {
+        id: `ch06`,
+        code: `CH 06`,
+        stage: `stage3`,
+        stageLabel: `Stage 3 · Challenge the Future`,
+        title: `Innovation Before Comfort`,
+        subtitle: `Why Great Institutions Make Reinvention a Habit`,
+        framework: `ESF`,
+        frameworkName: `Experiment-to-Scale Flywheel`,
+        readTime: `10 min`,
+        quote: `What can we do because of who we are? Agree on the trigger board before results arrive—it protects against sunk-cost bias.`,
+        quoteSource: `Chapter 6 · Resource-Driven Innovation Canvas`,
+        summary: `When Indian cricket lacked express fast bowlers in England, Mansur Ali Khan Pataudi refused the conventional attack and fielded four spinners—turning apparent weakness into tactical deception. Paired with a personal story of walking a fashion runway alongside Rajani Rao, Chapter 6 introduces LoRA fine-tuning (right-sizing intelligence without rebuilding the entire foundation) and the Experiment-to-Scale Flywheel (ESF) anchored by an 8-signal Innovation Trigger Board.`,
+        passages: [
+          `Two Tests down, Indian cricket lacked the fast-bowling firepower English conditions seemed to demand. Conventional wisdom called for a standard balanced attack. Instead, Mansur Ali Khan Pataudi looked at four spinners who offered variety, deception, and the chance to turn India's apparent weakness into its greatest strength.`,
+          `Success has a way of hardening into convention. The advantage that won yesterday becomes the habit that defines today. Nobody decides to stop questioning it; it simply stops appearing on any agenda.`,
+          `Just as LoRA (Low-Rank Adaptation) adapts a large foundation model efficiently by freezing core weights and training small targeted adapters, enterprises can reinvent around asymmetric capabilities without betting the entire institution.`,
+          `The Experiment-to-Scale Flywheel (ESF) pairs a 10-element Resource-Driven Innovation Canvas with a pre-committed Innovation Trigger Board covering Adoption velocity, Repeat usage, Unit cost, Competitor entry, Regulatory signals, Talent concentration, Customer behavior, and Ecosystem pull.`
+        ],
+        lenses: {
+          cricket: `Tiger Pataudi unleashing India's famous four-spinner attack in England, defying pitch orthodoxy.`,
+          business: `Resource-Driven Innovation: recombining asymmetric assets while masking structural weaknesses.`,
+          genai: `LoRA fine-tuning and right-sizing intelligence: adapting capability cleanly without full foundation rebuilds.`,
+          algorithm: `Experimentation as information gain; knapsack bounding (what to pack and when to stop an experiment).`,
+          foresight: `Pre-agreed Innovation Trigger Boards that force Stop, Adapt, or Scale decisions before sunk-cost bias sets in.`
+        },
+        boardQuestions: [
+          `What asymmetric resource do we possess unusually well that rivals cannot easily imitate?`,
+          `Which structural weakness would a new AI configuration reduce or mask?`,
+          `Have we locked our Stop / Adapt / Scale triggers in writing before the pilot results arrive?`
+        ],
+        tryIt: `45-Minute Lab: Complete the 10-step Resource-Driven Innovation Canvas and lock in numeric thresholds for at least 4 signals on the ESF Trigger Board.`
+      },
+      {
+        id: `ch07`,
+        code: `CH 07`,
+        stage: `stage4`,
+        stageLabel: `Stage 4 · Detect the Future`,
+        title: `Risk, Signals & Early Warning`,
+        subtitle: `From Threat Simulation to Strategic Early Warning`,
+        framework: `WSEM`,
+        frameworkName: `Weak-Signal Escalation Matrix`,
+        readTime: `12 min`,
+        quote: `The Kumble Principle is not "act on every warning." It is "do not let an important uncertainty pass without deciding what one more look is worth."`,
+        quoteSource: `Chapter 7 · Perth 2008 & WSEM`,
+        summary: `At Perth in 2008, with Australia chasing 413 after 16 straight Test wins, Anil Kumble spotted faint uncertainty in Ricky Ponting and gave an exhausted 19-year-old Ishant Sharma "one more over"—capturing the decisive wicket. Chapter 7 contrasts backward-looking risk registers with the 6-stage Strategic Sentinel (SCAN → DETECT → CORRELATE → INTERPRET → TRIGGER → LEARN), debunks the AWS "idle Christmas server" myth, uses GenAI as an Adversarial Board Member, and delivers the Weak-Signal Escalation Matrix (WSEM).`,
+        passages: [
+          `Ricky Ponting was showing the faintest signs of uncertainty. At the other end, nineteen-year-old Ishant Sharma had been running in for nine relentless overs. Every conventional measure suggested giving him a break. But Anil Kumble was looking at something the scorecard could not capture.`,
+          `A risk register records what the organization already knows to be dangerous ("What happened?"). A Strategic Sentinel tells the board what may be becoming dangerous ("What is beginning to happen?")—shifting from individual indicators and static controls to correlated signals and dynamic thresholds.`,
+          `Generative AI earns its place as an Adversarial Board Member: not asking "What strategy should we pursue?" but "What could make our current strategy wrong, and what seven variables would shift together first?"`,
+          `Two mechanisms work together: the Strategic Sentinel senses and correlates weak signals, while the Weak-Signal Escalation Matrix (WSEM) forces competing hypotheses, defines observable trigger points and thresholds, and assigns an accountable decision owner.`
+        ],
+        lenses: {
+          cricket: `Perth 2008: Anil Kumble giving Ishant Sharma one more over to dismiss Ricky Ponting.`,
+          business: `AWS origin insight (structural infrastructure thesis, not idle servers) and HP Inc. AI-PC adversarial stress test.`,
+          genai: `AI risk sensing, drift monitoring, and GenAI as a structured Adversarial Board Member.`,
+          algorithm: `Overfitting vs. generalization in risk models; correlated multi-variable anomaly detection.`,
+          foresight: `6-stage Strategic Sentinel (SCAN → DETECT → CORRELATE → INTERPRET → TRIGGER → LEARN) + Weak-Signal Escalation Matrix.`
+        },
+        boardQuestions: [
+          `Which principal strategic assumptions lack leading shadow indicators that move before headline financials?`,
+          `When our Strategic Sentinel flags correlated anomalies, who holds the authority to intervene before the scoreboard turns?`,
+          `What competing hypothesis could explain these signals without requiring a knee-jerk pivot?`
+        ],
+        tryIt: `Run BFOS Lab 4 (Threat Cascade) and Lab 7 (Strategic Sentinel) using Card 14 to produce a Threat Matrix, Cascade Narrative, and Trigger Board.`
+      },
+      {
+        id: `ch08`,
+        code: `CH 08`,
+        stage: `stage4`,
+        stageLabel: `Stage 4 · Detect the Future`,
+        title: `Succession Before Success`,
+        subtitle: `How Great Leaders Plant Seeds They May Never See Become Trees`,
+        framework: `KCL`,
+        frameworkName: `Knowledge Continuity Ledger`,
+        readTime: `11 min`,
+        quote: `Automating a decision creates speed. Developing the person who can make it creates continuity.`,
+        quoteSource: `Chapter 8 · Looking Ahead from Early Warning to Succession`,
+        summary: `Opening at the MCG in 2022 where Virat Kohli—no longer captain—anchored an unforgettable 82* against Pakistan, Chapter 8 defines succession as an institutional capability rather than a calendar date. Examining Tata Group's 158-year succession experiment, applying Knowledge Graphs ("don't clone the leader, distil the leader"), and warning against the "Human Cache" failure when all precedent is handed to an opaque AI, it equips boards with the Knowledge Continuity Ledger (KCL).`,
+        passages: [
+          `At the MCG amid 90,000 spectators at 31 for 4, captaincy had passed to Rohit Sharma, yet the fitness standards and refusal to surrender that Kohli had forged endured without his formal authority. Legacy = values preserved + knowledge transferred + capability renewed.`,
+          `Remove your chief executive for forty-eight hours. Which decisions become impossible because the answer lived in one head? Now add a newer thought: suppose the knowledge was handed years ago to an AI system that executes every routine. The day that AI layer fails, does anyone remember how the work was done—or why?`,
+          `Institutional Workforce Distillation maps every critical process across five steps—Retrieve precedent, Analyze alternatives, Relationship judgment, Execute routine action, Learn from outcome—assigning explicit Human+AI roles and board controls.`,
+          `Leader as gardener, not tree: the measure is whether the garden grows after the gardener leaves. The Knowledge Continuity Ledger (KCL) logs every critical knowledge item, where it lives, who can recover it, how fast, and the remediation action.`
+        ],
+        lenses: {
+          cricket: `MCG 2022 (India vs Pakistan): Virat Kohli's 82* showing fitness and culture outliving formal captaincy.`,
+          business: `Tata Group's 158-year institutional stewardship and Institutional Workforce Distillation across Human+AI workflows.`,
+          genai: `Knowledge Graphs with provenance, permissioning, and auditability—distilling judgment rather than cloning personality.`,
+          algorithm: `Caching and forgetting (The Human Cache): preventing tacit knowledge atrophy when routines are automated.`,
+          foresight: `13 Director Succession Questions + 48-hour leader and AI-layer outage tests.`
+        },
+        boardQuestions: [
+          `If our CEO or key architect disappeared for 48 hours, which decisions would halt immediately?`,
+          `If a critical AI layer failed for 48 hours, could our human teams execute the underlying work from memory?`,
+          `Would our board welcome a successor who succeeds differently as healthy renewal rather than deviation?`
+        ],
+        tryIt: `60-Minute Lab: Answer Director Questions 1, 3, 4, 11, and 12 in writing with named people and systems. Any answer of "we would find out when it happened" goes straight into your KCL.`
+      },
+      {
+        id: `ch09`,
+        code: `CH 09`,
+        stage: `stage5`,
+        stageLabel: `Stage 5 · Act on the Future`,
+        title: `Resilience Before Results`,
+        subtitle: `Why Great Institutions Are Designed to Recover, Not Merely to Succeed`,
+        framework: `RFA`,
+        frameworkName: `Reversibility-First Autonomy`,
+        readTime: `12 min`,
+        quote: `Resilience means preserving the capability, not necessarily the container.`,
+        quoteSource: `Chapter 9 · Preserve the Capability, Not the Container`,
+        summary: `During India's 2020–21 tour of Australia, losing the captain, frontline bowlers, and half the batting order led to a historic triumph at the Gabba—embodied by Cheteshwar Pujara absorbing body blows and refusing to retreat. Chapter 9 traces how IBM modernized mainframes to coexist with cloud and AI, examines Air India's AI.g assistant (40,000 queries/day across 1,300+ question types), applies distribution-shift detection and selective prediction (knowing when AI must abstain), and codifies Reversibility-First Autonomy (RFA) across tiers T0–T4.`,
+        passages: [
+          `In the winter of 2020–21, India lost its captain, its best bowlers, and half its batting order—and won at the Gabba where no visiting team had won in over three decades. A team does not become resilient because it is never broken; it becomes resilient when it discovers how to respond after something has broken.`,
+          `From tabulation to mainframes to hybrid cloud and agentic AI, resilient enterprises preserve core capability while evolving the technological container. Two algorithmic lenses govern this: Distribution Shift (when the world stops matching the training model) and Relaxation (knowing what can bend without breaking non-negotiable values).`,
+          `Air India's AI.g system on Azure handles ~40,000 queries a day across 1,300+ question types. Scale alone does not create resilience; once an AI system is operationally material, it requires explicit controls for confidence calibration, escalation, dependencies, and recovery.`,
+          `Reversibility-First Autonomy (RFA) matches autonomy tiers (T0 Observe → T1 Suggest → T2 Bounded Act → T3 Supervised Autonomous → T4 Full Bounded Autonomy) to demonstrated reliability, monitoring coverage, and the cost of undoing an error.`
+        ],
+        lenses: {
+          cricket: `Gabba 2020–21 & Cheteshwar Pujara: absorbing relentless blows while holding the innings together with an injured reserve XI.`,
+          business: `IBM Mainframe-to-Hybrid-Cloud evolution and Air India's AI.g customer-service scale governance.`,
+          genai: `Confidence calibration, selective prediction (abstaining under uncertainty), and the Resilience Sentinel brief.`,
+          algorithm: `Fault tolerance, constrained optimization, distribution-shift detection, and graceful relaxation.`,
+          foresight: `Graduated Autonomy Tiers (T0–T4) where evidence—not vendor hype—moves an agent up or down.`
+        },
+        boardQuestions: [
+          `Which of our core capabilities are non-negotiable, and which technical containers can be redesigned under stress?`,
+          `How does our AI detect distribution shift and abstain before issuing fluent, confident errors?`,
+          `For every live agent action, what exact evidence moves it from Tier T2 to T3—or demotes it back to T1?`
+        ],
+        tryIt: `Assign autonomy tiers T0 to T4 to every action of one live enterprise agent in the RFA Lab, naming the exact evidence metric required to promote or demote it.`
+      },
+      {
+        id: `ch10`,
+        code: `CH 10`,
+        stage: `stage5`,
+        stageLabel: `Stage 5 · Act on the Future`,
+        title: `Principles Under Pressure`,
+        subtitle: `The Spirit of the Game & Enforceable Operational Ethics`,
+        framework: `PPCL`,
+        frameworkName: `Principle-to-Policy Control Loop`,
+        readTime: `10 min`,
+        quote: `A boundary that can be bought with a bigger score is not a constraint. It is a tariff. Show me where our values live inside the machine.`,
+        quoteSource: `Chapter 10 · Lines to Underline`,
+        summary: `When an autonomous system acts in milliseconds, a PDF policy document cannot stop ten thousand flawed decisions. Drawing on Eden Gardens 2001, contrasting Apple's defense of values under pressure with Dell's operationalization, and simulating governance lessons from Klarna's AI customer service pivot (where cost was over-weighted until human reachability was restored), Chapter 10 pairs constrained optimization ("win, but not at any price") with runtime guardrails inside the Principle-to-Policy Control Loop (PPCL).`,
+        passages: [
+          `The system acts in milliseconds. By the time a person has read the policy, the decision has been made ten thousand times. If a principle is going to hold, it has to live inside the process as a boundary the system cannot cross, whatever the commercial incentives.`,
+          `If the answer is "it is written in our AI policy," the principle has only been stated, not operationalized. Values stated → Values tested → Values operationalized: that is the point at which ethics stops being a compliance exercise and becomes a strategic capability.`,
+          `In the Klarna AI customer-service case simulation, handling two-thirds of inquiries initially slashed cost, but the company later acknowledged quality suffered when cost was over-weighted and customers always need a path to reach a human.`,
+          `The Principle-to-Policy Control Loop (PPCL) and Ethical Resilience Matrix require an explicit "AI Encoding" row for every board principle: hard runtime guardrails, escalation hooks, incentive alignment, and audit evidence reviewed by directors.`
+        ],
+        lenses: {
+          cricket: `Kolkata 2001 & the Spirit of the Game: holding standards when the scoreboard turns hostile.`,
+          business: `Apple (defending principles under pressure), Dell (embedding values in workflow), and Klarna's customer-service rebalancing.`,
+          genai: `Runtime guardrails, policy-as-code, and verifiable human-escalation routes inside agentic loops.`,
+          algorithm: `Constrained optimization: maximizing performance strictly inside hard feasibility constraints rather than soft penalties.`,
+          foresight: `Ethical Resilience Matrix auditing how values survive 2052-scale machine velocity.`
+        },
+        boardQuestions: [
+          `Show me where our stated values actually live inside the machine's runtime constraints—not in a PDF policy.`,
+          `Where have our KPI incentives turned an ethical boundary into a mere "tariff" that gets traded away for quarterly margin?`,
+          `Can every customer and employee always reach a qualified human when an automated system stalls or misbehaves?`
+        ],
+        tryIt: `Build an Ethical Resilience Matrix row in the PPCL Lab for your highest-velocity AI workflow: name the commercial pressure, runtime guardrail, and audit evidence.`
+      },
+      {
+        id: `ch11`,
+        code: `CH 11`,
+        stage: `stage5`,
+        stageLabel: `Stage 5 · Act on the Future`,
+        title: `The Crisis Man`,
+        subtitle: `When the Last Wicket Matters & Crisis Containment`,
+        framework: `CCE`,
+        frameworkName: `Crisis Containment Envelope`,
+        readTime: `13 min`,
+        quote: `A fragile strategy maximizes efficiency under one set of assumptions; a resilient strategy keeps enough redundancy and optionality to operate under several.`,
+        quoteSource: `Chapter 11 · Graceful Degradation`,
+        summary: `Honoring the eleventh name on the cricket team sheet—the capability nobody budgeted for until the top order collapses—Chapter 11 studies NVIDIA's multi-decade GPU+CUDA evolution (including illustrative Exhibits 11.2a/b Critical-Capability Maps), the SCL (Semiconductor Complex Ltd.) fire exposing "The Recovery Paradox" (restoring physical assets without restoring competitive position), Kodak, and Equifax. Combining PEFT adaptation, graceful degradation, and generative red-teaming, it establishes the Crisis Containment Envelope (CCE).`,
+        passages: [
+          `Every team sheet ends with an eleventh name. Organizations have an eleventh name too: the capability nobody budgeted for, the option somebody quietly kept alive, the person or process that still works when the plan does not.`,
+          `Graceful degradation: a hospital that loses power keeps the operating theatres and ventilators running and switches off the vending machines. A resilient enterprise is one in which something can fail without everything failing.`,
+          `The Recovery Paradox (SCL): an institution can rebuild its physical infrastructure and still fail to recover its strategic position if competitors moved ahead during the outage. Recovery must be planned across two horizons: operational (resume essential activity) and strategic (rebuild competitiveness).`,
+          `The Crisis Containment Envelope (CCE) draws a protective boundary around critical capabilities using five elements: Critical Capabilities, Failure Limits, Containment Boundary, Recovery Priority, and Decision Authority ("Protect. Contain. Restore. Decide.").`
+        ],
+        lenses: {
+          cricket: `The No. 11 batter and last-wicket partnerships revealing whether a team's resilience was real or fair-weather.`,
+          business: `NVIDIA's full-stack GPU/CUDA resilience map, SCL's Recovery Paradox, Kodak, and Equifax.`,
+          genai: `Generative red-teaming (Card 12) and PEFT (Parameter-Efficient Fine-Tuning) to adapt rapidly under disruption.`,
+          algorithm: `Graceful degradation, fault isolation boundaries, and protected exploration budgets.`,
+          foresight: `The "Stay in the Game" 7-panel dashboard and the 10-year embarrassment test.`
+        },
+        boardQuestions: [
+          `How many viable strategic options would remain if our single largest source of competitive advantage vanished tomorrow?`,
+          `Which non-essential systems will we switch off immediately in a crisis to protect core theatre operations?`,
+          `In a red-team drill today, can the room immediately name the isolation step, failure threshold, and decision owner for every critical capability?`
+        ],
+        tryIt: `Run the Crisis Containment Envelope simulator twice a year using Card 12 (Strategic Red Team): any cell where the board cannot name the threshold or owner is an immediate governance finding.`
+      },
+      {
+        id: `ch12`,
+        code: `CH 12`,
+        stage: `stage6`,
+        stageLabel: `Stage 6 · Simulate the Future`,
+        title: `The Boardroom of 2052`,
+        subtitle: `Governing an Age of Human–AI Collaboration`,
+        framework: `AFB`,
+        frameworkName: `Adaptive Futures Boardroom`,
+        readTime: `13 min`,
+        quote: `A coach cannot play every ball. A board cannot approve every AI action. Neither should try.`,
+        quoteSource: `Chapter 12 · The Chemistry of Physical and Digital Twins`,
+        summary: `Returning to Gary Kirsten watching from the Wankhede dressing room in 2011 and projecting forward to a sensor-equipped Gabba Test match in 2052 where human and humanoid players share the field, Chapter 12 synthesizes all eleven preceding chapters into the Coach-Board model. Drawing on Amazon, Google, Bill Campbell, and Royal Dutch Shell's 1971–73 scenario team (Pierre Wack & Ted Newland), it pairs Game Theory and Digital Twins with the Adaptive Futures Boardroom (AFB) and the 6-voice Boardroom Coaching Cell.`,
+        passages: [
+          `The Captain's Ladder: Instinct wins the match you can see. Example wins the match you can reach. Design wins the matches you will not be there for. What must a board become? Not the player, not the captain, but the coach—who shapes roles, tests combinations, and builds judgment that remains when the coach is no longer in the room.`,
+          `Before attending to signals, directors apply an 8-dimension Attention Screen: Impact, Time to impact, Confidence, Reversibility, Dependency, Strategic interaction, Purpose exposure, and Trust & ethics.`,
+          `The Adaptive Futures Boardroom (AFB) runs five disciplined stages: Construct Futures → Model Participants → Simulate Reactions → Identify Robust Choices → Set Adaptation Triggers—delivering Robust Choices, Contingent Bets, and Adaptation Triggers on a one-page multi-future canvas.`,
+          `The Boardroom Coaching Cell (Card 13) uses six governed AI voices—The Coach, The Opponent, The Game Theorist, The Risk Officer, The Institutional Historian, and The Challenger—to rehearse a decision without surrendering human decision rights.`
+        ],
+        lenses: {
+          cricket: `Gary Kirsten in the 2011 dressing room, Suresh Raina's tactical selection, and the sensor-augmented Gabba Test of 2052.`,
+          business: `Bill Campbell's coaching discipline at Google/Amazon and Royal Dutch Shell's 1973 oil-embargo scenario foresight.`,
+          genai: `Digital twins, multi-agent simulation, and the 6-voice Boardroom Coaching Cell.`,
+          algorithm: `Game theory for the Coach-Board: mechanism design, incentives, prisoner's dilemmas, and strategic counter-moves.`,
+          foresight: `Adaptive Futures Boardroom (AFB) synthesizing Robust Choices, Contingent Bets, and Adaptation Triggers.`
+        },
+        boardQuestions: [
+          `Which rung of the Captain's Ladder is our enterprise leaning on today—instinct, example, or institutional design?`,
+          `How will competitors, regulators, customers, and autonomous agents react to our strategic move in second- and third-order turns?`,
+          `Which choices remain robust across all four plausible 2052 futures rather than betting on one forecast?`
+        ],
+        tryIt: `Run BFOS Lab 9 (Ecosystem Game Board) and Lab 10 (Board of 2052) using Card 13 to test your top strategic initiative against all six Coaching Cell voices.`
+      },
+      {
+        id: `back-epilogue`,
+        code: `EPIL`,
+        stage: `back`,
+        stageLabel: `Closing & Companion`,
+        title: `Epilogue: The 2052 Match Continues`,
+        subtitle: `The Matrix, The Walk-Away Test & The Team Walks Out`,
+        framework: `WALK`,
+        frameworkName: `The Walk-Away Test`,
+        readTime: `7 min`,
+        quote: `If any answer to the Walk-Away Test depends on the board being in the room, the coaching is not finished.`,
+        quoteSource: `Epilogue · The Walk-Away Test`,
+        summary: `Closing the narrative arc, the Epilogue confronts the interactive Matrix—why no move is safe when every rival agent adapts simultaneously—and hands boards a concrete five-question operational audit: The Walk-Away Test. Even with 2052's vast computational simulations, the decisive question remains human: "What should we do now?"`,
+        passages: [
+          `Chapter 12 ended by asking what your institution would do on the next ball if the board walked away tomorrow. Five questions turn that into a test: (1) Which decisions can the team now make without us and who approved that scope? (2) Which risks have we agreed in advance to accept and which must never be taken? (3) Where are we deliberately unpredictable to rivals and where must we stay legible to those who govern us? (4) If the first plan fails, does anyone besides us know the second? (5) Who is accountable for the choice made on the next ball?`,
+          `In 2052, a board may command more computational power than today's largest enterprises can imagine. AI agents may spot patterns before humans do and rehearse thousands of strategic branches before the first ball. Yet when the decisive moment arrives, the institution must still know what it is trying to achieve, which risks it will accept, how its choices affect others, and who remains accountable.`,
+          `The next ball is always coming. The question is whether we will be ready to play it.`
+        ],
+        lenses: {
+          cricket: `The team walking out to the middle while the coach watches from the boundary.`,
+          business: `Testing true institutional autonomy when the board steps out of the room.`,
+          genai: `Coordinating thousands of autonomous enterprise agents without losing human accountability.`,
+          algorithm: `Interactive game-theoretic matrices where surprise and legibility must be balanced strategically.`,
+          foresight: `Five-question Walk-Away Test validating readiness for self-governing operations.`
+        },
+        boardQuestions: [
+          `Which decisions can our teams and agents execute without board presence, and who signed that scope?`,
+          `Where must we stay unpredictable to competitors yet fully legible to regulators and auditors?`,
+          `If Plan A fails at 2 AM, does an autonomous fallback team know Plan B without calling the boardroom?`
+        ],
+        tryIt: `Complete the interactive 5-question Walk-Away Test in the AEG Map & Walk-Away Test tab to compute your Board Coaching Readiness Score.`
+      },
+      {
+        id: `back-companion`,
+        code: `COMP`,
+        stage: `back`,
+        stageLabel: `Closing & Companion`,
+        title: `The Board Foresight Companion`,
+        subtitle: `Foresight Cycle, 6 BFOS Engines, 10 Labs, 5 Packs & Prompt Library`,
+        framework: `BFOS`,
+        frameworkName: `Board Foresight Operating System`,
+        readTime: `10 min`,
+        quote: `The book teaches a way of thinking. This companion turns it into a practice. A playbook nobody rehearses is not prepared.`,
+        quoteSource: `Appendix · How to Use This Companion`,
+        summary: `The operational appendix converts all twelve chapters into a repeatable governance toolkit: the 8-stage Foresight Cycle (SENSE → INTERPRET → IMAGINE → STRESS-TEST → PRIORITISE → DECIDE → MONITOR → LEARN), the 6 BFOS Engines, the 10 sequential Board Foresight Labs (30–60 min each), the 45-Minute Board Foresight Agenda, the 8-panel live Board Foresight Dashboard, 5 Deliverable Packs, and structured Prompt Cards (Cards 8, 9, 12, 13, 14).`,
+        passages: [
+          `Safe use of AI in labs: Use only authorized information. Keep source provenance for material claims. Treat generated scenarios as thought experiments, never as forecasts. Keep a record of the prompts, inputs, outputs and decisions where governance requires it.`,
+          `Choose your route: Understand the whole system quickly (Part 1 The Map + Part 2 Running Example, 45 min); Run a board session (Part 4 Lab sequence + 45-min agenda, 45 min to 3 hrs); Study chapter by chapter (Part 3 Reference Sheets, 1 hr/ch); Build team capability over time (All 10 labs + Prompt Library, 8–10 weeks); Evaluate AI agents for autonomy (Part 6 PACELCT Trust Index, half day per system).`,
+          `These twelve artefacts are the author's synthesis of established concepts into boardroom decision aids. They are decision aids, not validated scientific scales, and they do not replace professional judgement.`
+        ],
+        lenses: {
+          cricket: `Match-day training drills turning strategic principles into muscle memory before the final.`,
+          business: `45-Minute Board Foresight Agenda and 8-to-10 week organizational capability buildout.`,
+          genai: `Governed Prompt Cards (Cards 8–14) enforcing provenance, uncertainty labels, and zero autonomous threshold alteration.`,
+          algorithm: `Closed-loop 8-stage operational pipeline feeding Learning Log updates back into scenario assumptions.`,
+          foresight: `Five recurring Deliverable Packs: Scenario, Threat Simulation, Counterfactual, Early-Warning, and Strategic Foresight Packs.`
+        },
+        boardQuestions: [
+          `Which of the 5 reading routes fits our board's current AI maturity and quarterly calendar?`,
+          `Are our generated AI scenarios clearly separated into sourced facts, inferences, and hypotheses?`,
+          `When did the board last rehearse its Strategic Playbook under live time pressure?`
+        ],
+        tryIt: `Open the BFOS Suite tab above to configure the 6 BFOS Engines, run the 10-Lab sequence tracker, and copy the governed Prompt Cards.`
+      }
+    ];
+
+    // Add Front Matter Prologue separately? Let's verify count: FWD, PREF, CH01-12 (12), EPIL, COMP = 16 items, or let's split Preface & Prologue so sidebar has 17 sections cleanly matching "17 Sections"! Let's split Preface and Prologue so readers get full depth on both!
+    const PROLOGUE_SECTION = {
+      id: `front-prologue`,
+      code: `PROL`,
+      stage: `front`,
+      stageLabel: `Front Matter`,
+      title: `Prologue: From Cricket to 2052`,
+      subtitle: `Wankhede 2011, Prediction vs. Foresight, and From AEG to BFOS`,
+      framework: `AEG/BFOS`,
+      frameworkName: `AEG Philosophy & BFOS Engines`,
+      readTime: `9 min`,
+      quote: `The great captain does not know what the next ball will do. The great board does not know what the next disruption will bring. That is the difference between prediction and preparedness.`,
+      quoteSource: `Prologue · The Next Ball`,
+      summary: `Set on the night of 2 April 2011 in Mumbai, the Prologue dissects MS Dhoni's decision to promote himself ahead of Yuvraj Singh before the outcome could be known. It explains why 2052 serves as a foresight vantage point rather than a prediction, maps the relationship between Autonomous Enterprise Governance (AEG) and the six-engine Board Foresight Operating System (BFOS), and outlines the 6-stage reading journey across all 12 chapters.`,
+      passages: [
+        `It is the evening of 2 April 2011. The Wankhede Stadium in Mumbai is holding its breath. India must chase 275 against Sri Lanka. Sehwag falls almost immediately. Tendulkar threatens, then is dismissed. Kohli follows. Every convention points to one answer: send in Yuvraj Singh, in the form of his life. Instead, out-of-form captain MS Dhoni walks out ahead of Yuvraj.`,
+        `Prediction tries to narrow the future to one likely outcome. Foresight widens the field of possibilities so leaders can prepare for several, while retaining the freedom to act as new information arrives. A great captain does not wait for a batter to hit three boundaries before moving a fielder: the first boundary is information, the second confirmation, and by the third the response is too late.`,
+        `From AEG to BFOS: AEG establishes the governance principles and institutional architecture for the autonomous enterprise; the Board Foresight Operating System (BFOS) helps the board apply foresight continuously through six connected engines: Scenario Engine, Threat Engine, Counterfactual Engine, Early-Warning Engine, Strategic Playbook, and Future Simulation OS.`,
+        `Note on Cricket Narratives: First-person passages are literary reconstructions grounded in documented matches, designed to make leadership, pressure, and human judgement visible.`
+      ],
+      lenses: {
+        cricket: `Wankhede 2011 World Cup Final: MS Dhoni taking ownership of the crisis at No. 5 alongside Gautam Gambhir.`,
+        business: `Acting before evidence is complete while preserving strategic optionality when markets move faster than deliberation.`,
+        genai: `Using agentic AI to expand an organization's capacity to sense, imagine, simulate, and challenge its own assumptions.`,
+        algorithm: `Six connected foresight engines converting weak signals into rehearsed decision trees.`,
+        foresight: `Standing in 2052 to stress-test whether today's institution will still know how to respond.`
+      },
+      boardQuestions: [
+        `Where is our board mistaking a single-point financial forecast for genuine strategic foresight?`,
+        `Are we moving a fielder after the first boundary (weak signal), or waiting until the third boundary?`,
+        `How do we link AEG accountability boundaries directly to our BFOS scenario exercises?`
+      ],
+      tryIt: `Review the 6-stage reading map in the AEG Map tab and identify which stage represents your organization's most urgent governance gap.`
+    };
+
+    // Insert PROLOGUE_SECTION right after front-forewords and update front-preface to focus on Preface!
+    CHAPTERS[1] = {
+      id: `front-preface`,
+      code: `PREF`,
+      stage: `front`,
+      stageLabel: `Front Matter`,
+      title: `Preface: The Five Lenses & Beyond the Scoreboard`,
+      subtitle: `Every Ball Changes the Game — An Invitation to the Reader`,
+      framework: `5-LENS`,
+      frameworkName: `Five Lenses on Leadership`,
+      readTime: `7 min`,
+      quote: `The real test of leadership is knowing when to persist, when to adapt and when to rethink the game itself.`,
+      quoteSource: `Preface · Shakti Amarendra`,
+      summary: `Drawing on 25+ years across embedded systems, cloud transformation, and AI, Shakti Amarendra introduces the book's five complementary lenses—Cricket, Business, Generative AI, Algorithms, and Strategic Foresight—and explains why leadership must look beyond the immediate scoreboard to understand institutional health, assumptions, and long-term consequences.`,
+      passages: [
+        `Every ball changes the game. A ball that deserves to be attacked in one situation may demand restraint in another. The same player, facing the same bowler, may need to make a completely different decision a few overs later.`,
+        `Five Lenses on Leadership: Cricket provides the human narrative; Business provides institutional reality; Generative AI expands the capacity to sense and simulate; Algorithms offer disciplined mental models; Strategic Foresight prepares readiness when certainty is impossible.`,
+        `Beyond the Scoreboard: A team may lead comfortably and still be vulnerable. A bold decision may fail despite sound reasoning. Leaders must distinguish good decisions from fortunate results, and ask not whether we can make decisions faster, but whether we can make them more thoughtfully.`
+      ],
+      lenses: {
+        cricket: `Understanding each delivery in the full context of pitch, wickets remaining, tempo, and match objective.`,
+        business: `Balancing quarterly performance against long-term institutional resilience, culture, and trust.`,
+        genai: `Shifting leadership focus from gathering information to interpreting options and governing machine execution.`,
+        algorithm: `Sorting priorities, learning from evidence, and balancing exploration with exploitation.`,
+        foresight: `Asking not only whether a decision is attractive today, but what it makes harder tomorrow.`
+      },
+      boardQuestions: [
+        `Which current executive decisions look good on the scoreboard only because underlying assumptions haven't been stressed?`,
+        `Where are we optimizing decision speed at the expense of decision quality and reversibility?`
+      ],
+      tryIt: `Select one major board decision from the last quarter and separate the quality of the reasoning from the luck of the outcome.`
+    };
+    CHAPTERS.splice(2, 0, PROLOGUE_SECTION);
+
+    // =========================================================================
+    // DATA: 12 SIGNATURE FRAMEWORKS METADATA
+    // =========================================================================
+    const FRAMEWORKS_META = [
+      { id: `PAC`, ch: `Ch 01`, name: `Purpose–Adaptation Compass`, short: `PAC`, stage: `See the Future`, genai: `Transformer Attention (Q/K/V)`, algo: `Attention; Explore vs. Exploit`, question: `What must endure and what can change?` },
+      { id: `PACELCT`, ch: `Ch 02`, name: `PACELCT Trust Index`, short: `PACELCT`, stage: `See the Future`, genai: `Constitutional AI`, algo: `Bayesian Updating`, question: `What evidence justifies trust?` },
+      { id: `DIP`, ch: `Ch 03`, name: `Delegation–Interruption Protocol`, short: `DIP`, stage: `Understand the Future`, genai: `Multi-Agent Orchestration`, algo: `Pre-emption & Interruption`, question: `Who may act, who may stop the work?` },
+      { id: `TVN`, ch: `Ch 04`, name: `Talent-to-Value Network`, short: `TVN`, stage: `Understand the Future`, genai: `Mixture of Experts (MoE)`, algo: `Network Routing`, question: `Does expertise reach the problem?` },
+      { id: `SCG`, ch: `Ch 05`, name: `Strategic Commitment Gate`, short: `SCG`, stage: `Challenge the Future`, genai: `Retrieval-Augmented Generation`, algo: `Optimal Stopping & Backcasting`, question: `When do we search, test, commit or stop?` },
+      { id: `ESF`, ch: `Ch 06`, name: `Experiment-to-Scale Flywheel`, short: `ESF`, stage: `Challenge the Future`, genai: `LoRA Fine-Tuning`, algo: `Experimentation as Information`, question: `What is the smallest credible test?` },
+      { id: `WSEM`, ch: `Ch 07`, name: `Weak-Signal Escalation Matrix`, short: `WSEM`, stage: `Detect the Future`, genai: `AI Risk Sensing & Drift`, algo: `Overfitting vs. Generalization`, question: `What is changing that history can't show?` },
+      { id: `KCL`, ch: `Ch 08`, name: `Knowledge Continuity Ledger`, short: `KCL`, stage: `Detect the Future`, genai: `Knowledge Graphs`, algo: `Caching & Forgetting`, question: `What knowledge must survive?` },
+      { id: `RFA`, ch: `Ch 09`, name: `Reversibility-First Autonomy`, short: `RFA`, stage: `Act on the Future`, genai: `Confidence Calibration`, algo: `Fault Tolerance & Relaxation`, question: `How much autonomy has been earned?` },
+      { id: `PPCL`, ch: `Ch 10`, name: `Principle-to-Policy Control Loop`, short: `PPCL`, stage: `Act on the Future`, genai: `Runtime Guardrails`, algo: `Constrained Optimization`, question: `Are our principles enforceable in workflow?` },
+      { id: `CCE`, ch: `Ch 11`, name: `Crisis Containment Envelope`, short: `CCE`, stage: `Act on the Future`, genai: `Generative Red-Teaming & PEFT`, algo: `Graceful Degradation`, question: `Can one failure be contained?` },
+      { id: `AFB`, ch: `Ch 12`, name: `Adaptive Futures Boardroom`, short: `AFB`, stage: `Simulate the Future`, genai: `Digital Twins & Multi-Agent Sim`, algo: `Game Theory`, question: `How do we govern a system that adapts to us?` }
+    ];
+
+    // =========================================================================
+    // DATA: BFOS SUITE (6 ENGINES, 8 CYCLE STAGES, 10 LABS, 5 PACKS, PROMPTS)
+    // =========================================================================
+    const BFOS_ENGINES = [
+      { id: `scenario`, name: `Scenario Engine`, role: `Generates 4–6 plausible futures with explicit assumptions, PESTLE maps, and provocative headlines rather than single-point forecasts.`, builtIn: `Labs 1–3 · Ch 1, 4, 12`, pack: `Scenario Pack` },
+      { id: `threat`, name: `Threat Engine`, role: `Identifies multi-variable forces, dependencies, nonlinearities, and failure cascades that could destabilize strategy.`, builtIn: `Lab 4 · Ch 7, 9, 11`, pack: `Threat Simulation Pack` },
+      { id: `counterfactual`, name: `Counterfactual Engine`, role: `Inverts strategy, shifts timelines, and removes key events to expose hidden assumptions before capital locks in.`, builtIn: `Labs 5–6 · Ch 5`, pack: `Counterfactual Pack` },
+      { id: `early_warning`, name: `Early-Warning Engine`, role: `Translates scenarios into observable weak signals, shadow indicators, trigger points, and named escalation thresholds.`, builtIn: `Lab 7 · Ch 2, 4, 7`, pack: `Early-Warning Pack` },
+      { id: `playbook`, name: `Strategic Playbook`, role: `Pre-decides contingency pathways, containment protocols, safe pause states, and executive scripts before pressure hits.`, builtIn: `Lab 8 · Ch 3, 9, 10`, pack: `Strategic Foresight Pack` },
+      { id: `simulation_os`, name: `Future Simulation OS`, role: `Integrates scenarios, participants, incentives, triggers, and learning logs into a living boardroom decision system.`, builtIn: `Labs 9–10 · Ch 12`, pack: `All 5 Packs Integrated` }
+    ];
+
+    const FORESIGHT_CYCLE = [
+      { step: 1, name: `Frame`, q: `What are we really deciding?`, tool: `Strategic Question`, out: `Decision horizon & core assumptions` },
+      { step: 2, name: `Imagine`, q: `What could happen?`, tool: `Four Futures + PESTLE`, out: `Scenario Pack (4–6 narratives)` },
+      { step: 3, name: `Stress-test`, q: `What could break?`, tool: `Threat Simulation`, out: `Threat matrix & cascade impact map` },
+      { step: 4, name: `Challenge`, q: `What if we are wrong?`, tool: `Counterfactuals + Inversion`, out: `Strategy vulnerability table` },
+      { step: 5, name: `Detect`, q: `What would we see first?`, tool: `Strategic Sentinel`, out: `Leading signals, triggers, thresholds` },
+      { step: 6, name: `Prepare`, q: `What could we do?`, tool: `Intervention Matrix`, out: `Contingency pathways & scripts` },
+      { step: 7, name: `Decide`, q: `What deserves attention now?`, tool: `Foresight Dashboard`, out: `Robust choices & contingent bets` },
+      { step: 8, name: `Learn`, q: `What did we get wrong?`, tool: `Learning Log`, out: `Updated assumptions & playbook` }
+    ];
+
+    const FORESIGHT_LABS = [
+      { num: 1, name: `Future Headlines`, time: `30 min`, stage: `Imagine`, purpose: `Challenge legacy assumptions`, deliverable: `3 future headlines + assumptions to test` },
+      { num: 2, name: `Four Futures`, time: `45 min`, stage: `Imagine`, purpose: `Expand scenario space`, deliverable: `Initial 4-scenario pack` },
+      { num: 3, name: `PESTLE Stress Test`, time: `45 min`, stage: `Imagine`, purpose: `Broaden macro & regulatory thinking`, deliverable: `Scenario PESTLE maps` },
+      { num: 4, name: `Threat Cascade`, time: `45 min`, stage: `Stress-test`, purpose: `Uncover systemic multi-variable risk`, deliverable: `Threat matrix + cascade chart` },
+      { num: 5, name: `Counterfactual Board`, time: `45 min`, stage: `Challenge`, purpose: `Expose hidden single-path beliefs`, deliverable: `Counterfactual timeline pack` },
+      { num: 6, name: `Strategy Autopsy`, time: `60 min`, stage: `Challenge / Learn`, purpose: `Invert strategy before launch`, deliverable: `Strategy vulnerability table` },
+      { num: 7, name: `Strategic Sentinel`, time: `45 min`, stage: `Detect`, purpose: `Turn scenarios into live monitoring`, deliverable: `Early-warning trigger dashboard` },
+      { num: 8, name: `Intervention Game`, time: `45 min`, stage: `Prepare`, purpose: `Rehearse pre-decided responses`, deliverable: `Rehearsed strategic playbook` },
+      { num: 9, name: `Ecosystem Game Board`, time: `60 min`, stage: `Decide`, purpose: `Explore rival & agent interdependence`, deliverable: `Ecosystem game board + prisoner's dilemma scan` },
+      { num: 10, name: `Board of 2052`, time: `60 min`, stage: `All`, purpose: `Build long-horizon backcast capability`, deliverable: `2052→Today backcast strategy map` }
+    ];
+
+    const DELIVERABLE_PACKS = [
+      { name: `Scenario Pack`, contents: `4–6 plausible narratives (baseline drift, extreme shock, wild-card, adjacent disruption), PESTLE maps, AI-generated future headlines.` },
+      { name: `Threat Simulation Pack`, contents: `Multi-variable Threat Matrix (4–7 variables), Driver–Dependency Map, Cascade Impact Narrative & Chart.` },
+      { name: `Counterfactual Pack`, contents: `Alternate timelines (event removed, moved earlier/later, sequence reversed), Strategy Inversion, Backcast Map, Vulnerability Table.` },
+      { name: `Early-Warning Pack`, contents: `Strategic Sentinel Dashboard, Weak Signal & Shadow Indicator Scans, Operational Trigger-and-Threshold Monitoring Sheet.` },
+      { name: `Strategic Foresight Pack`, contents: `Custom Foresight Dashboard, Rehearsed Strategic Playbook with Leader Scripts, Learning Log & Repeatable Simulation Cadence.` }
+    ];
+
+    const PROMPT_CARDS = [
+      {
+        id: `card9`,
+        title: `Card 9 · Master Board Foresight Prompt`,
+        scope: `Runs the complete 8-stage BFOS cycle in one governed session`,
+        text: `Act as a board-level enterprise foresight team supporting a senior leadership group. Use only authorized and clearly identified evidence. Define the strategic question, decision horizon and key assumptions. Generate 4 to 6 plausible scenarios (baseline drift, extreme shock, wild-card acceleration, adjacent-market disruption) with PESTLE maps and future headlines. Distinguish evidence, inference and speculation. Perform multi-variable threat simulations (4 to 7 variables) and produce a threat matrix, driver-dependency map and cascade chart. Conduct counterfactual analysis (remove/shift/reverse critical event, invert strategy). Convert scenarios into a Strategic Sentinel with weak signals, shadow indicators, trigger points and thresholds. Create a strategic playbook ranked by consequence, urgency, confidence, reversibility and relevance. Do not make autonomous strategic decisions or alter governance rules. End with five board questions.`
+      },
+      {
+        id: `card12`,
+        title: `Card 12 · Strategic Red Team (Ch. 11)`,
+        scope: `Stress-tests competitive durability and the Last-Wicket Question`,
+        text: `Act as a strategic red team advising our board. Institution: [describe business, advantages, dependencies]. (1) Summarize capabilities across tech/architecture, ecosystem, customers, supply chain, and regulation. (2) Build four adversarial discontinuities: technology, business-model, ecosystem, and capability/infrastructure. (3) Argue the strongest case against management's preferred response. (4) Classify proposed investments as Protect, Extend, Option-Preserving, or Exposed. (5) Produce an 8-column Board Decision Map. (6) Answer the Last-Wicket Question: if our main advantage were materially weakened tomorrow, what would still allow us to stay useful? Label every claim as fact, inference or hypothesis.`
+      },
+      {
+        id: `card13`,
+        title: `Card 13 · Boardroom Coaching Cell (Ch. 12)`,
+        scope: `Six adversarial and game-theoretic voices rehearsing a board decision`,
+        text: `You are a Boardroom Coaching Cell. Use only the provided evidence pack. Proposal: [one paragraph]. Respond in six labelled voices: (1) The Coach: do proposed capabilities and roles fit the objective? (2) The Opponent: how could competitors, customers or regulators respond? (3) The Game Theorist: where are coordination failures, perverse incentives and signaling opportunities? (4) The Risk Officer: cascades, tail risks, irreversibility, failure modes. (5) The Institutional Historian: how does this compare with prior decisions? (6) The Challenger: argue against the recommendation and name what would falsify it. Label every claim as sourced evidence, inference, scenario assumption or uncertainty. Do not recommend a decision or alter decision rights.`
+      },
+      {
+        id: `card14`,
+        title: `Card 14 · Threat Simulation & Strategic Sentinel (Ch. 7)`,
+        scope: `Builds the 6-stage Sentinel (SCAN → DETECT → CORRELATE → INTERPRET → TRIGGER → LEARN)`,
+        text: `Act as an adversarial strategic risk simulation partner for [company/industry]. Review [proposed AI system/process] and identify 5–7 variables across technological, economic, customer, competitive, regulatory, operational and societal domains. Simulate two or more variables changing simultaneously, examining delays and feedback loops. Produce: (1) Threat Matrix, (2) Driver–Dependency Map, (3) Cascade Impact Narrative, (4) Trigger Board with observable thresholds and owners. Define the six-stage Strategic Sentinel (SCAN > DETECT > CORRELATE > INTERPRET > TRIGGER > LEARN) specifying where human judgement is mandatory. Never present simulations as predictions.`
+      }
+    ];
+
+    const AGENDA_45 = [
+      { time: `00–05 min`, segment: `Frame strategic question, decision horizon, and decision rights` },
+      { time: `05–12 min`, segment: `Review four plausible futures and primary load-bearing assumptions` },
+      { time: `12–20 min`, segment: `Examine top threat cascade and multi-variable pressure points` },
+      { time: `20–27 min`, segment: `Run counterfactual timeline inversion and vulnerability check` },
+      { time: `27–34 min`, segment: `Inspect leading signals, shadow indicators, triggers, and thresholds` },
+      { time: `34–40 min`, segment: `Compare prepared interventions on speed, cost, and reversibility` },
+      { time: `40–45 min`, segment: `Decide, assign named owners, and log learning-loop review dates` }
+    ];
+
+    const WALK_AWAY_QUESTIONS = [
+      { id: `wa1`, title: `1. Bounded Decision Autonomy`, q: `Which decisions can the team (and AI agents) now make without the board, and who formally approved that scope?` },
+      { id: `wa2`, title: `2. Non-Negotiable Risk Boundaries`, q: `Which risks have we agreed in advance to accept, and which boundaries must never be crossed regardless of reward?` },
+      { id: `wa3`, title: `3. Strategic Asymmetry vs. Governance Legibility`, q: `Where are we deliberately unpredictable to rivals, and where must we stay completely legible to regulators and directors?` },
+      { id: `wa4`, title: `4. Distributed Plan-B Ownership`, q: `If our primary plan fails under crisis, does anyone besides the board know and own the fallback plan?` },
+      { id: `wa5`, title: `5. Next-Ball Accountability`, q: `Who is the named human accountable for the choice made on the next ball?` }
+    ];
+
+    // =========================================================================
+    // PORTAL APPLICATION STATE (PERSISTED VIA notebookAppApi)
+    // =========================================================================
+    let appState = {
+      theme: `light`,
+      activeView: `reader`,
+      activeChapterId: `ch01`,
+      activeReaderTab: `narrative`,
+      activeFramework: `PAC`,
+      readChapters: [],
+      calibratedFrameworks: [],
+      bfosEngines: {
+        scenario: `Operational`,
+        threat: `In Pilot`,
+        counterfactual: `Not Started`,
+        early_warning: `In Pilot`,
+        playbook: `Not Started`,
+        simulation_os: `Not Started`
+      },
+      completedLabs: [1, 2],
+      activeCycleStep: 1,
+      walkAwayScores: { wa1: 3, wa2: 3, wa3: 2, wa4: 2, wa5: 4 },
+      // Interactive Framework States
+      pacItems: [
+        { layer: `Purpose`, element: `Patient/customer trust & core societal value`, choice: `Preserve`, trigger: `Annual charter review` },
+        { layer: `Identity`, element: `Institutional reputation for reliability`, choice: `Preserve`, trigger: `Trust score < 70%` },
+        { layer: `Capabilities`, element: `Cross-functional AI governance & engineering`, choice: `Evolve`, trigger: `Quarterly skill audit` },
+        { layer: `Business model`, element: `Legacy manual service pricing`, choice: `Replace`, trigger: `Unit margin shift > 15%` },
+        { layer: `Technology`, element: `Agentic orchestration & multi-model routing`, choice: `Explore`, trigger: `Pilot error rate < 2%` }
+      ],
+      pacelct: { P: 85, A: 80, C: 78, E: 64, L: 88, Ct: 72, T: 75, priorTrust: 75, evidenceDir: `positive` },
+      dip: { criticality: `High`, latencyMs: 450, pauseState: `Read-only queue + human ticket handoff`, trigger: `Confidence < 0.72 OR spend > ₹50,000`, owner: `VP Platform Operations` },
+      tvn: { challenge: 4, nearmiss: 3, experiment: 4, help: 4, share: 3, spofCount: 2 },
+      scg: { capexCr: 500, pilotCr: 5, reversibility: 25, evidencePct: 48, costOfDelay: 60 },
+      esf: { constraint: `Limited legacy branch footprint`, resource: `20M verified customer telemetry records`, test: `14-day shadow-mode copilot for 200 agents`, signals: { adoption: true, repeat: true, unitCost: true, rival: false } },
+      wsem: { sig1: 68, sig2: 54, sig3: 72, hypA: `Temporary seasonal variance`, hypB: `Structural shift to agent-mediated buying` },
+      kcl: { ceoOutage: 3, aiOutage: 2, provenance: 4, tacitCaptured: 55 },
+      rfa: { reliability: 88, shiftRisk: 35, reversibility: 65, escalation: 80 },
+      ppcl: { principle: `Customers can always reach a human within 60 seconds`, pressure: `30% support cost-reduction target`, encodingLevel: `Tested`, guardrail: `Hard latency cap + confidence fallback route` },
+      cce: { coreCap: `Real-time settlement & clinical/customer safety`, limit: `< 15 min degradation`, boundary: `Isolate automated agent cluster; keep manual core`, optionsRemaining: 4, recoveryHorizon: `Operational: 2h · Strategic: 14d` },
+      afb: { proposal: `Deploy autonomous dynamic-pricing & supplier-negotiation agents across Tier-1 contracts`, impact: 5, time: 4, confidence: 3, reversibility: 2, dependency: 4 }
+    };
+
+    let activeChartInstance = null;
+    let bfosChartInstance = null;
+
+    // =========================================================================
+    // PERSISTENCE HELPERS (notebookAppApi ONLY)
+    // =========================================================================
+    async function saveState() {
+      updateHeaderStats();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful no-op outside host
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (e) {
+          // Use defaults
+        }
+      }
+      applyTheme(appState.theme || `light`);
+      renderSidebarTree();
+      switchView(appState.activeView || `reader`, true);
+      updateHeaderStats();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // =========================================================================
+    // THEME & NAVIGATION
+    // =========================================================================
+    function applyTheme(theme) {
+      appState.theme = theme;
+      document.documentElement.setAttribute(`data-theme`, theme);
+      const label = document.getElementById(`theme-label`);
+      if (label) {
+        label.textContent = theme === `dark` ? `Charter Cream` : `Midnight Mode`;
+      }
+    }
+
+    function toggleTheme() {
+      const next = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(next);
+      saveState();
+      if (appState.activeView === `frameworks`) renderFrameworkLab();
+      if (appState.activeView === `bfos`) renderBfosSuite();
+    }
+
+    function toggleMobileSidebar() {
+      const sb = document.getElementById(`portal-sidebar`);
+      if (sb) sb.classList.toggle(`mobile-open`);
+    }
+
+    function updateHeaderStats() {
+      const elRead = document.getElementById(`stat-read-count`);
+      const elFw = document.getElementById(`stat-fw-count`);
+      const elBfos = document.getElementById(`stat-bfos-count`);
+      if (elRead) elRead.textContent = `${appState.readChapters.length} / ${CHAPTERS.length}`;
+      if (elFw) elFw.textContent = `${appState.calibratedFrameworks.length} / 12`;
+      const activeEngines = Object.values(appState.bfosEngines).filter(v => v === `Operational`).length;
+      if (elBfos) elBfos.textContent = `${activeEngines} / 6`;
+    }
+
+    function switchView(viewName, skipSave) {
+      appState.activeView = viewName;
+      const views = [`reader`, `frameworks`, `bfos`, `overview`];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) {
+          if (v === viewName) el.classList.remove(`hidden`);
+          else el.classList.add(`hidden`);
+        }
+      });
+      document.querySelectorAll(`.portal-tab`).forEach(btn => {
+        if (btn.dataset.view === viewName) btn.classList.add(`active`);
+        else btn.classList.remove(`active`);
+      });
+
+      if (viewName === `reader`) renderReader();
+      if (viewName === `frameworks`) renderFrameworkLab();
+      if (viewName === `bfos`) renderBfosSuite();
+      if (viewName === `overview`) renderOverview();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (!skipSave) saveState();
+    }
+
+    function filterNavigation() {
+      renderSidebarTree();
+    }
+
+    function renderSidebarTree() {
+      const tree = document.getElementById(`sidebar-nav-tree`);
+      const searchEl = document.getElementById(`chapter-search`);
+      const stageEl = document.getElementById(`stage-filter`);
+      const countEl = document.getElementById(`sidebar-match-count`);
+      if (!tree) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const stageFilter = stageEl ? stageEl.value : `all`;
+
+      const filtered = CHAPTERS.filter(ch => {
+        if (stageFilter !== `all` && ch.stage !== stageFilter) return false;
+        if (!query) return true;
+        const blob = `${ch.code} ${ch.title} ${ch.subtitle} ${ch.framework} ${ch.frameworkName} ${ch.summary} ${Object.values(ch.lenses).join(` `)}`.toLowerCase();
+        return blob.includes(query);
+      });
+
+      if (countEl) countEl.textContent = `${filtered.length} Section${filtered.length === 1 ? `` : `s`}`;
+
+      if (filtered.length === 0) {
+        tree.innerHTML = `<div class="inline-banner">No chapters match "${escapeHtml(query)}". Clear search or switch stage filter.</div>`;
+        return;
+      }
+
+      const stagesOrder = [`front`, `stage1`, `stage2`, `stage3`, `stage4`, `stage5`, `stage6`, `back`];
+      let html = ``;
+      stagesOrder.forEach(st => {
+        const group = filtered.filter(c => c.stage === st);
+        if (group.length === 0) return;
+        html += `<div class="nav-stage-group"><div class="nav-stage-title">${escapeHtml(group[0].stageLabel)}</div>`;
+        group.forEach(ch => {
+          const isActive = ch.id === appState.activeChapterId && appState.activeView === `reader`;
+          const isRead = appState.readChapters.includes(ch.id);
+          html += `
+            <button type="button" class="nav-item-btn ${isActive ? `active` : ``}" onclick="selectChapter('${ch.id}')">
+              <span><span class="nav-item-code">${escapeHtml(ch.code)}</span> · ${escapeHtml(ch.title)}</span>
+              <span class="nav-item-status">${isRead ? `READ` : escapeHtml(ch.framework)}</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      });
+      tree.innerHTML = html;
+    }
+
+    function selectChapter(id) {
+      appState.activeChapterId = id;
+      const sb = document.getElementById(`portal-sidebar`);
+      if (sb) sb.classList.remove(`mobile-open`);
+      switchView(`reader`);
+      renderSidebarTree();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    // =========================================================================
+    // VIEW 1: FULL CHAPTER & SECTION READER
+    // =========================================================================
+    function renderReader() {
+      const container = document.getElementById(`view-reader`);
+      if (!container) return;
+      const idx = CHAPTERS.findIndex(c => c.id === appState.activeChapterId);
+      const ch = CHAPTERS[idx >= 0 ? idx : 0];
+      const isRead = appState.readChapters.includes(ch.id);
+      const hasFramework = FRAMEWORKS_META.some(f => f.id === ch.framework);
+      const tab = appState.activeReaderTab || `narrative`;
+
+      const prevCh = idx > 0 ? CHAPTERS[idx - 1] : null;
+      const nextCh = idx < CHAPTERS.length - 1 ? CHAPTERS[idx + 1] : null;
+
+      let tabContent = ``;
+      if (tab === `narrative`) {
+        tabContent = `
+          <div class="split-layout">
+            <div class="leaf-panel prose-col">
+              <div class="section-kicker">Executive Summary &amp; Manuscript Excerpts</div>
+              <p><strong>${escapeHtml(ch.summary)}</strong></p>
+              <blockquote class="quote-callout">
+                “${escapeHtml(ch.quote)}”
+                <cite>${escapeHtml(ch.quoteSource)}</cite>
+              </blockquote>
+              ${ch.passages.map(p => `<p>${escapeHtml(p)}</p>`).join(``)}
+            </div>
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <div class="figure-card">
+                <span class="figure-label">Signature Framework</span>
+                <span class="figure-value" style="font-size:1.5rem;">${escapeHtml(ch.framework)}</span>
+                <span class="figure-delta">${escapeHtml(ch.frameworkName)}</span>
+                ${hasFramework ? `
+                  <div style="margin-top:var(--space-sm);">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="jumpToFramework('${ch.framework}')">
+                      Open ${escapeHtml(ch.framework)} Interactive Lab
+                    </button>
+                  </div>
+                ` : ``}
+              </div>
+              <div class="figure-card">
+                <span class="figure-label">Quick Five-Lens Snapshot</span>
+                <p style="margin:0.35rem 0; font-size:0.85rem;"><strong>Cricket:</strong> ${escapeHtml(ch.lenses.cricket)}</p>
+                <p style="margin:0.35rem 0; font-size:0.85rem;"><strong>GenAI:</strong> ${escapeHtml(ch.lenses.genai)}</p>
+                <p style="margin:0.35rem 0; font-size:0.85rem;"><strong>Algorithm:</strong> ${escapeHtml(ch.lenses.algorithm)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === `lenses`) {
+        tabContent = `
+          <div class="card-grid-2">
+            <div class="figure-card">
+              <span class="figure-label">Lens 01 · Cricket Narrative</span>
+              <h3 class="caslon-subhead">Human Judgement Under Pressure</h3>
+              <p style="margin:0;">${escapeHtml(ch.lenses.cricket)}</p>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">Lens 02 · Business Evidence</span>
+              <h3 class="caslon-subhead">Institutional Reality</h3>
+              <p style="margin:0;">${escapeHtml(ch.lenses.business)}</p>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">Lens 03 · Generative AI</span>
+              <h3 class="caslon-subhead">Machine Capability &amp; Guardrails</h3>
+              <p style="margin:0;">${escapeHtml(ch.lenses.genai)}</p>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">Lens 04 · Algorithmic Thinking</span>
+              <h3 class="caslon-subhead">Formal Mental Model</h3>
+              <p style="margin:0;">${escapeHtml(ch.lenses.algorithm)}</p>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">Lens 05 · Strategic Foresight</span>
+              <h3 class="caslon-subhead">Readiness &amp; Weak Signals</h3>
+              <p style="margin:0;">${escapeHtml(ch.lenses.foresight)}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        tabContent = `
+          <div class="split-layout">
+            <div class="leaf-panel">
+              <div class="section-kicker">Core Questions for Boards</div>
+              <h3 class="caslon-subhead">Director Interrogation Checklist</h3>
+              <ul style="padding-left:1.25rem; margin:var(--space-sm) 0 0; display:flex; flex-direction:column; gap:var(--space-sm);">
+                ${ch.boardQuestions.map(q => `<li>${escapeHtml(q)}</li>`).join(``)}
+              </ul>
+            </div>
+            <div class="leaf-panel">
+              <div class="section-kicker">Chapter Reference Sheet · Boardroom Action</div>
+              <h3 class="caslon-subhead">“Try It” Executive Exercise</h3>
+              <p style="margin:0 0 var(--space-md);">${escapeHtml(ch.tryIt)}</p>
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+                ${hasFramework ? `
+                  <button type="button" class="btn btn-primary btn-sm" onclick="jumpToFramework('${ch.framework}')">
+                    Launch ${escapeHtml(ch.framework)} Tool
+                  </button>
+                ` : ``}
+                <button type="button" class="btn btn-secondary btn-sm" onclick="exportSingleChapter('${ch.id}')">
+                  Download Chapter Brief (.txt)
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">${escapeHtml(ch.code)} · ${escapeHtml(ch.stageLabel)} · ${escapeHtml(ch.readTime)} read</div>
+            <h2 class="caslon-heading">${escapeHtml(ch.title)}</h2>
+            <p class="lede-copy">${escapeHtml(ch.subtitle)}</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+            <button type="button" class="btn ${isRead ? `btn-primary` : `btn-secondary`} btn-sm" onclick="toggleReadChapter('${ch.id}')">
+              <span>${isRead ? `✓ Marked Complete` : `Mark Chapter Complete`}</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportSingleChapter('${ch.id}')">
+              <span>Export Brief</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="subtab-bar" role="tablist" aria-label="Chapter reader views">
+          <button type="button" class="subtab-btn ${tab === `narrative` ? `active` : ``}" onclick="setReaderTab('narrative')">Narrative &amp; Excerpts</button>
+          <button type="button" class="subtab-btn ${tab === `lenses` ? `active` : ``}" onclick="setReaderTab('lenses')">The Five Lenses</button>
+          <button type="button" class="subtab-btn ${tab === `board` ? `active` : ``}" onclick="setReaderTab('board')">Board Questions &amp; Reference Sheet</button>
+        </div>
+
+        ${tabContent}
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-md); border-top:var(--hairline); padding-top:var(--space-md); margin-top:var(--space-md);">
+          ${prevCh ? `
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectChapter('${prevCh.id}')">
+              ← ${escapeHtml(prevCh.code)}: ${escapeHtml(prevCh.title)}
+            </button>
+          ` : `<span></span>`}
+          ${nextCh ? `
+            <button type="button" class="btn btn-primary btn-sm" onclick="selectChapter('${nextCh.id}')">
+              ${escapeHtml(nextCh.code)}: ${escapeHtml(nextCh.title)} →
+            </button>
+          ` : `<span></span>`}
+        </div>
+      `;
+    }
+
+    function setReaderTab(tab) {
+      appState.activeReaderTab = tab;
+      renderReader();
+      saveState();
+    }
+
+    function toggleReadChapter(id) {
+      const idx = appState.readChapters.indexOf(id);
+      if (idx >= 0) appState.readChapters.splice(idx, 1);
+      else appState.readChapters.push(id);
+      renderReader();
+      renderSidebarTree();
+      saveState();
+    }
+
+    function jumpToFramework(fwId) {
+      appState.activeFramework = fwId;
+      switchView(`frameworks`);
+    }
+
+    // =========================================================================
+    // VIEW 2: INTERACTIVE SIGNATURE FRAMEWORKS LAB (ALL 12 FRAMEWORKS)
+    // =========================================================================
+    function markFrameworkCalibrated(fwId) {
+      if (!appState.calibratedFrameworks.includes(fwId)) {
+        appState.calibratedFrameworks.push(fwId);
+        updateHeaderStats();
+      }
+    }
+
+    function selectFramework(fwId) {
+      appState.activeFramework = fwId;
+      renderFrameworkLab();
+      saveState();
+    }
+
+    function renderFrameworkLab() {
+      const container = document.getElementById(`view-frameworks`);
+      if (!container) return;
+
+      const fw = FRAMEWORKS_META.find(f => f.id === appState.activeFramework) || FRAMEWORKS_META[0];
+      const isCal = appState.calibratedFrameworks.includes(fw.id);
+
+      let selectorHtml = `<div class="fw-selector">`;
+      FRAMEWORKS_META.forEach(item => {
+        const active = item.id === fw.id;
+        const done = appState.calibratedFrameworks.includes(item.id);
+        selectorHtml += `
+          <button type="button" class="fw-pill ${active ? `active` : ``}" onclick="selectFramework('${item.id}')">
+            <span class="fw-pill-code">${escapeHtml(item.ch)} · ${escapeHtml(item.short)} ${done ? `✓` : ``}</span>
+            <span class="fw-pill-name">${escapeHtml(item.name)}</span>
+          </button>
+        `;
+      });
+      selectorHtml += `</div>`;
+
+      container.innerHTML = `
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Interactive Signature Frameworks Lab · 12 Executive Instruments</div>
+            <h2 class="caslon-heading">${escapeHtml(fw.ch)}: ${escapeHtml(fw.name)} (${escapeHtml(fw.short)})</h2>
+            <p class="lede-copy">${escapeHtml(fw.stage)} · Board Question: “${escapeHtml(fw.question)}” · GenAI: ${escapeHtml(fw.genai)} · Algorithm: ${escapeHtml(fw.algo)}</p>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); align-items:center;">
+            <span class="stamp-tag">${isCal ? `Calibrated ✓` : `Interactive Mode`}</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportFrameworkMemo('${fw.id}')">Export Framework Memo</button>
+          </div>
+        </div>
+
+        ${selectorHtml}
+
+        <div id="fw-workspace"></div>
+      `;
+
+      renderActiveFrameworkTool(fw.id);
+    }
+
+    function destroyActiveChart() {
+      if (activeChartInstance) {
+        activeChartInstance.destroy();
+        activeChartInstance = null;
+      }
+    }
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || `#14213d`;
+    }
+
+    function renderActiveFrameworkTool(fwId) {
+      const ws = document.getElementById(`fw-workspace`);
+      if (!ws) return;
+      destroyActiveChart();
+
+      if (fwId === `PAC`) renderPacTool(ws);
+      else if (fwId === `PACELCT`) renderPacelctTool(ws);
+      else if (fwId === `DIP`) renderDipTool(ws);
+      else if (fwId === `TVN`) renderTvnTool(ws);
+      else if (fwId === `SCG`) renderScgTool(ws);
+      else if (fwId === `ESF`) renderEsfTool(ws);
+      else if (fwId === `WSEM`) renderWsemTool(ws);
+      else if (fwId === `KCL`) renderKclTool(ws);
+      else if (fwId === `RFA`) renderRfaTool(ws);
+      else if (fwId === `PPCL`) renderPpclTool(ws);
+      else if (fwId === `CCE`) renderCceTool(ws);
+      else if (fwId === `AFB`) renderAfbTool(ws);
+    }
+
+    // 1. PAC Tool
+    function renderPacTool(ws) {
+      const counts = { Preserve: 0, Evolve: 0, Replace: 0, Explore: 0 };
+      appState.pacItems.forEach(r => { if (counts[r.choice] !== undefined) counts[r.choice]++; });
+      const total = appState.pacItems.length;
+      const adaptRatio = Math.round(((counts.Evolve + counts.Replace + counts.Explore) / total) * 100);
+      const posture = counts.Preserve >= 3 && adaptRatio >= 40 ? `Balanced Stewardship (Rooted & Adaptive)` : counts.Preserve === total ? `Overfitting Risk (Static Past)` : `Active Reinvention Mode`;
+
+      ws.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+          <div class="figure-card"><span class="figure-label">Preserve (Enduring Anchor)</span><span class="figure-value">${counts.Preserve}</span><span class="figure-delta">Why we exist</span></div>
+          <div class="figure-card"><span class="figure-label">Evolve / Replace</span><span class="figure-value">${counts.Evolve + counts.Replace}</span><span class="figure-delta">Methods &amp; models</span></div>
+          <div class="figure-card"><span class="figure-label">Explore (Bounded Options)</span><span class="figure-value">${counts.Explore}</span><span class="figure-delta">Future optionality</span></div>
+          <div class="figure-card"><span class="figure-label">Stewardship Posture</span><span class="figure-value" style="font-size:1.25rem;">${escapeHtml(posture)}</span><span class="figure-delta">${adaptRatio}% adaptive layers</span></div>
+        </div>
+        <div class="leaf-panel">
+          <h3 class="caslon-subhead">Five-Layer × Four-Response Decision Matrix</h3>
+          <div class="table-wrap">
+            <table class="charter-table">
+              <thead><tr><th>Layer</th><th>Organizational Element</th><th>PAC Response</th><th>Review Trigger</th></tr></thead>
+              <tbody>
+                ${appState.pacItems.map((row, idx) => `
+                  <tr>
+                    <td><strong>${escapeHtml(row.layer)}</strong></td>
+                    <td><input type="text" class="input-control" value="${escapeHtml(row.element)}" oninput="updatePacField(${idx}, 'element', this.value)" aria-label="Element for ${escapeHtml(row.layer)}"></td>
+                    <td>
+                      <select class="select-control" onchange="updatePacField(${idx}, 'choice', this.value)" aria-label="Response for ${escapeHtml(row.layer)}">
+                        ${[`Preserve`, `Evolve`, `Replace`, `Explore`].map(opt => `<option value="${opt}" ${row.choice === opt ? `selected` : ``}>${opt}</option>`).join(``)}
+                      </select>
+                    </td>
+                    <td><input type="text" class="input-control" value="${escapeHtml(row.trigger)}" oninput="updatePacField(${idx}, 'trigger', this.value)" aria-label="Trigger for ${escapeHtml(row.layer)}"></td>
+                  </tr>
+                `).join(``)}
+              </tbody>
+            </table>
+          </div>
+          <div class="inline-banner">Board Rule: Purpose stays preserved by default; technology and business models must remain open to evidence-based replacement.</div>
+        </div>
+      `;
+    }
+    function updatePacField(idx, field, val) {
+      if (!appState.pacItems[idx]) return;
+      appState.pacItems[idx][field] = val;
+      markFrameworkCalibrated(`PAC`);
+      saveState();
+      if (field === `choice`) renderPacTool(document.getElementById(`fw-workspace`));
+    }
+
+    // 2. PACELCT Trust Index
+    function renderPacelctTool(ws) {
+      const p = appState.pacelct;
+      const pillars = [
+        { key: `P`, label: `Purpose Alignment`, val: p.P },
+        { key: `A`, label: `Accountability`, val: p.A },
+        { key: `C`, label: `Competence`, val: p.C },
+        { key: `E`, label: `Explainability`, val: p.E },
+        { key: `L`, label: `Legality & Compliance`, val: p.L },
+        { key: `Ct`, label: `Control & Containment`, val: p.Ct },
+        { key: `T`, label: `Transparency`, val: p.T }
+      ];
+      const vals = pillars.map(x => x.val);
+      const mean = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+      const minVal = Math.min(...vals);
+      const bottleneck = pillars.find(x => x.val === minVal);
+      // Multiplicative Chain Penalty: geometric mean weighted toward weakest link
+      const geo = Math.round(Math.pow(vals.reduce((acc, v) => acc * (v / 100), 1), 1 / vals.length) * 100);
+      const composite = Math.round(0.45 * geo + 0.55 * minVal);
+      const bayesianPosterior = p.evidenceDir === `positive` ? Math.min(99, Math.round(p.priorTrust * 1.12)) : Math.max(10, Math.round(p.priorTrust * 0.68));
+
+      ws.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+          <div class="figure-card"><span class="figure-label">PACELCT Composite Index</span><span class="figure-value">${composite} / 100</span><span class="figure-delta ${composite >= 75 ? `positive` : composite < 55 ? `error` : ``}">${composite >= 75 ? `Authorized for Bounded Autonomy` : composite >= 55 ? `Supervised / Co-Pilot Only` : `Governance Hold — Remediate Link`}</span></div>
+          <div class="figure-card"><span class="figure-label">Arithmetic Average</span><span class="figure-value">${mean}%</span><span class="figure-delta">Unweighted mean</span></div>
+          <div class="figure-card"><span class="figure-label">Weakest Chain Link</span><span class="figure-value">${minVal}%</span><span class="figure-delta error">Bottleneck: ${escapeHtml(bottleneck.label)}</span></div>
+          <div class="figure-card"><span class="figure-label">Bayesian Posterior Trust</span><span class="figure-value">${bayesianPosterior}%</span><span class="figure-delta">${p.evidenceDir === `positive` ? `Updated upward on audit evidence` : `Updated downward on edge-case incident`}</span></div>
+        </div>
+        <div class="split-layout">
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">Calibrate the 7 Trust Pillars</h3>
+            ${pillars.map(item => `
+              <div class="control-row">
+                <div class="control-header">
+                  <label class="field-label" for="slider-pacelct-${item.key}">${escapeHtml(item.label)}</label>
+                  <span class="stamp-tag" id="val-pacelct-${item.key}">${item.val}%</span>
+                </div>
+                <input type="range" id="slider-pacelct-${item.key}" class="range-slider" min="0" max="100" value="${item.val}" oninput="updatePacelct('${item.key}', this.value)">
+              </div>
+            `).join(``)}
+            <div class="control-row" style="margin-top:var(--space-md); border-top:var(--hairline); padding-top:var(--space-md);">
+              <label class="field-label" for="sel-bayes">Bayesian Evidence Signal (Latest Audit / Incident)</label>
+              <select id="sel-bayes" class="select-control" onchange="updatePacelctBayes(this.value)">
+                <option value="positive" ${p.evidenceDir === `positive` ? `selected` : ``}>Positive: Verified audit log &amp; clean escalation</option>
+                <option value="negative" ${p.evidenceDir === `negative` ? `selected` : ``}>Negative: Edge-case failure or unlogged override</option>
+              </select>
+            </div>
+          </div>
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">Multiplicative Trust Profile</h3>
+            <div class="chart-box"><canvas id="chart-pacelct"></canvas></div>
+            <div class="inline-banner">Notice how a single low pillar pulls down the composite score: trust is multiplicative, never additive.</div>
+          </div>
+        </div>
+      `;
+
+      const ctx = document.getElementById(`chart-pacelct`);
+      if (ctx && window.Chart) {
+        activeChartInstance = new Chart(ctx, {
+          type: `bar`,
+          data: {
+            labels: pillars.map(x => x.key),
+            datasets: [{
+              label: `Pillar Readiness (%)`,
+              data: vals,
+              backgroundColor: vals.map(v => v < 60 ? getCssToken(`--error`) : v < 75 ? getCssToken(`--data-2`) : getCssToken(`--data-1`))
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { min: 0, max: 100, ticks: { color: getCssToken(`--on-surface-variant`) }, grid: { color: getCssToken(`--outline-variant`) } },
+              x: { ticks: { color: getCssToken(`--on-surface`) }, grid: { display: false } }
+            },
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+    }
+    function updatePacelct(key, val) {
+      appState.pacelct[key] = Number(val);
+      markFrameworkCalibrated(`PACELCT`);
+      saveState();
+      renderPacelctTool(document.getElementById(`fw-workspace`));
+    }
+    function updatePacelctBayes(dir) {
+      appState.pacelct.evidenceDir = dir;
+      markFrameworkCalibrated(`PACELCT`);
+      saveState();
+      renderPacelctTool(document.getElementById(`fw-workspace`));
+    }
+
+    // 3. DIP Tool
+    function renderDipTool(ws) {
+      const d = appState.dip;
+      const containWindow = d.criticality === `High` ? `≤ 60 sec (Automated Kill-Switch)` : d.criticality === `Medium` ? `≤ 15 min (Supervisor Pause)` : `≤ 2 hrs (Async Audit)`;
+      ws.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+          <div class="figure-card"><span class="figure-label">Pre-emption SLA</span><span class="figure-value" style="font-size:1.35rem;">${escapeHtml(containWindow)}</span><span class="figure-delta">Containment before explanation</span></div>
+          <div class="figure-card"><span class="figure-label">Max Execution Latency</span><span class="figure-value">${d.latencyMs} ms</span><span class="figure-delta">Interrupt check cycle</span></div>
+          <div class="figure-card"><span class="figure-label">Restart Authority</span><span class="figure-value" style="font-size:1.25rem;">${escapeHtml(d.owner)}</span><span class="figure-delta positive">Named human sign-off</span></div>
+        </div>
+        <div class="split-layout">
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">Configure Delegation &amp; Safe Pause</h3>
+            <div class="control-row">
+              <label class="field-label" for="dip-crit">Decision Criticality</label>
+              <select id="dip-crit" class="select-control" onchange="updateDip('criticality', this.value)">
+                ${[`High`, `Medium`, `Low`].map(c => `<option value="${c}" ${d.criticality === c ? `selected` : ``}>${c}</option>`).join(``)}
+              </select>
+            </div>
+            <div class="control-row">
+              <div class="control-header">
+                <label class="field-label" for="dip-lat">Heartbeat / Interrupt Interval (ms)</label>
+                <span class="stamp-tag">${d.latencyMs} ms</span>
+              </div>
+              <input type="range" id="dip-lat" class="range-slider" min="50" max="2000" step="50" value="${d.latencyMs}" oninput="updateDip('latencyMs', Number(this.value))">
+            </div>
+            <div class="control-row">
+              <label class="field-label" for="dip-trigger">Pre-emption Trigger Rule</label>
+              <input type="text" id="dip-trigger" class="input-control" value="${escapeHtml(d.trigger)}" oninput="updateDip('trigger', this.value)">
+            </div>
+            <div class="control-row">
+              <label class="field-label" for="dip-pause">Safe Pause State</label>
+              <input type="text" id="dip-pause" class="input-control" value="${escapeHtml(d.pauseState)}" oninput="updateDip('pauseState', this.value)">
+            </div>
+            <div class="control-row">
+              <label class="field-label" for="dip-owner">Named Restart Authority</label>
+              <input type="text" id="dip-owner" class="input-control" value="${escapeHtml(d.owner)}" oninput="updateDip('owner', this.value)">
+            </div>
+          </div>
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">Incident Decision Clock</h3>
+            <div class="table-wrap">
+              <table class="charter-table">
+                <thead><tr><th>Window</th><th>Mandatory Action</th><th>Owner</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>T + 0s</strong></td><td>Trigger fires (${escapeHtml(d.trigger)}) → drop to ${escapeHtml(d.pauseState)}</td><td>Runtime Guard</td></tr>
+                  <tr><td><strong>T + 5m</strong></td><td>Verify blast radius contained; freeze downstream API calls</td><td>${escapeHtml(d.owner)}</td></tr>
+                  <tr><td><strong>T + 30m</strong></td><td>Root-cause evidence collected; stakeholder notice if material</td><td>Risk &amp; Ops Lead</td></tr>
+                  <tr><td><strong>T + 2h+</strong></td><td>Formal human sign-off to restore or stay in manual fallback</td><td>${escapeHtml(d.owner)}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function updateDip(key, val) {
+      appState.dip[key] = val;
+      markFrameworkCalibrated(`DIP`);
+      saveState();
+      if (key === `criticality` || key === `latencyMs`) renderDipTool(document.getElementById(`fw-workspace`));
+    }
+
+    // 4. TVN Tool
+    function renderTvnTool(ws) {
+      const t = appState.tvn;
+      const cultureScore = Math.round(((t.challenge + t.nearmiss + t.experiment + t.help + t.share) / 25) * 100);
+      const spofPenalty = t.spofCount * 8;
+      const conversion = Math.max(10, cultureScore - spofPenalty);
+      const networkType = conversion >= 75 ? `Connected Learning Enterprise` : conversion >= 50 ? `Siloed / Friction Network` : `Talent Concentration Trap`;
+
+      ws.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+          <div class="figure-card"><span class="figure-label">Culture Contract Score</span><span class="figure-value">${cultureScore}%</span><span class="figure-delta">Psychological safety &amp; candor</span></div>
+          <div class="figure-card"><span class="figure-label">Single Points of Failure</span><span class="figure-value">${t.spofCount}</span><span class="figure-delta error">-${spofPenalty}% routing penalty</span></div>
+          <div class="figure-card"><span class="figure-label">Talent-to-Value Conversion</span><span class="figure-value">${conversion}%</span><span class="figure-delta ${conversion >= 75 ? `positive` : ``}">${escapeHtml(networkType)}</span></div>
+        </div>
+        <div class="leaf-panel">
+          <h3 class="caslon-subhead">30-Day Culture Contract &amp; Network Bottleneck Diagnostic</h3>
+          <p class="lede-copy" style="margin-bottom:var(--space-md);">Rate each behavior from 1 (Low-trust career risk) to 5 (High-trust institutional norm).</p>
+          <div class="card-grid-2">
+            ${[
+              [`challenge`, `Challenge a senior leader's assumption`],
+              [`nearmiss`, `Report an AI near miss early`],
+              [`experiment`, `Try a new approach &amp; share failure`],
+              [`help`, `Ask cross-silo teams for help`],
+              [`share`, `Share tacit knowledge openly`]
+            ].map(([k, lbl]) => `
+              <div class="control-row">
+                <div class="control-header">
+                  <label class="field-label" for="tvn-${k}">${lbl}</label>
+                  <span class="stamp-tag">${t[k]} / 5</span>
+                </div>
+                <input type="range" id="tvn-${k}" class="range-slider" min="1" max="5" value="${t[k]}" oninput="updateTvn('${k}', Number(this.value))">
+              </div>
+            `).join(``)}
+            <div class="control-row">
+              <div class="control-header">
+                <label class="field-label" for="tvn-spof">Single-Person / Single-Vendor Bottlenecks</label>
+                <span class="stamp-tag">${t.spofCount}</span>
+              </div>
+              <input type="range" id="tvn-spof" class="range-slider" min="0" max="8" value="${t.spofCount}" oninput="updateTvn('spofCount', Number(this.value))">
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function updateTvn(key, val) {
+      appState.tvn[key] = val;
+      markFrameworkCalibrated(`TVN`);
+      saveState();
+      renderTvnTool(document.getElementById(`fw-workspace`));
+    }
+
+    // 5. SCG Tool
+    function renderScgTool(ws) {
+      const s = appState.scg;
+      const irrev = 100 - s.reversibility;
+      const reqEvidence = Math.round(35 + irrev * 0.55);
+      const gap = s.evidencePct - reqEvidence;
+      const recommendation = gap >= 8 ? `Gate Passed: Scale with Monitoring` : gap >= -10 ? `Gate Hold: Run ₹${s.pilotCr} Cr Bounded Pilot` : `Stop / De-scope: Evidence Deficit (${gap}%)`;
+
+      ws.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+          <div class="figure-card"><span class="figure-label">Proposed Commitment</span><span class="figure-value">₹${s.capexCr} Cr</span><span class="figure-delta">vs. ₹${s.pilotCr} Cr pilot</span></div>
+          <div class="figure-card"><span class="figure-label">Required Evidence Bar</span><span class="figure-value">${reqEvidence}%</span><span class="figure-delta">Scaled to ${irrev}% irreversibility</span></div>
+          <div class="figure-card"><span class="figure-label">Validated Evidence</span><span class="figure-value">${s.evidencePct}%</span><span class="figure-delta ${gap >= 0 ? `positive` : `error`}">${gap >= 0 ? `+` : ``}${gap}% vs. bar</span></div>
+          <div class="figure-card"><span class="figure-label">SCG Gate Decision</span><span class="figure-value" style="font-size:1.15rem;">${escapeHtml(recommendation)}</span><span class="figure-delta">Optimal Stopping output</span></div>
+        </div>
+        <div class="split-layout">
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">Commitment &amp; Optimal Stopping Inputs</h3>
+            <div class="control-row">
+              <div class="control-header"><label class="field-label" for="scg-capex">Full Capital Commitment (₹ Cr)</label><span class="stamp-tag">₹${s.capexCr} Cr</span></div>
+              <input type="range" id="scg-capex" class="range-slider" min="10" max="1000" step="10" value="${s.capexCr}" oninput="updateScg('capexCr', Number(this.value))">
+            </div>
+            <div class="control-row">
+              <div class="control-header"><label class="field-label" for="scg-pilot">Cheapest Credible Pilot (₹ Cr)</label><span class="stamp-tag">₹${s.pilotCr} Cr</span></div>
+              <input type="range" id="scg-pilot" class="range-slider" min="1" max="50" step="1" value="${s.pilotCr}" oninput="updateScg('pilotCr', Number(this.value))">
+            </div>
+            <div class="control-row">
+              <div class="control-header"><label class="field-label" for="scg-rev">Decision Reversibility (%)</label><span class="stamp-tag">${s.reversibility}%</span></div>
+              <input type="range" id="scg-rev" class="range-slider" min="5" max="95" value="${s.reversibility}" oninput="updateScg('reversibility', Number(this.value))">
+            </div>
+            <div class="control-row">
+              <div class="control-header"><label class="field-label" for="scg-ev">Validated Evidence Strength (%)</label><span class="stamp-tag">${s.evidencePct}%</span></div>
+              <input type="range" id="scg-ev" class="range-slider" min="5" max="98" value="${s.evidencePct}" oninput="updateScg('evidencePct', Number(this.value))">
+            </div>
+          </div>
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">Evidence Bar vs. Irreversibility Curve</h3>
+            <div class="chart-box"><canvas id="chart-scg"></canvas></div>
+          </div>
+        </div>
+      `;
+
+      const ctx = document.getElementById(`chart-scg`);
+      if (ctx && window.Chart) {
+        const xs = [10, 25, 50, 75, 90];
+        activeChartInstance = new Chart(ctx, {
+          type: `line`,
+          data: {
+            labels: xs.map(x => `${x}% Irrev`),
+            datasets: [
+              { label: `Required Evidence Threshold (%)`, data: xs.map(x => Math.round(35 + x * 0.55)), borderColor: getCssToken(`--data-1`), borderWidth: 2, tension: 0.2 },
+              { label: `Current Proposal Evidence (%)`, data: xs.map(() => s.evidencePct), borderColor: getCssToken(`--data-2`), borderDash: [6, 4], borderWidth: 2 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { min: 0, max: 100, ticks: { color: getCssToken(`--on-surface-variant`) }, grid: { color: getCssToken(`--outline-variant`) } },
+              x: { ticks: { color: getCssToken(`--on-surface`) }, grid: { display: false } }
+            }
+          }
+        });
+      }
+    }
+    function updateScg(key, val) {
+      appState.scg[key] = val;
+      markFrameworkCalibrated(`SCG`);
+      saveState();
+      renderScgTool(document.getElementById(`fw-workspace`));
+    }
+
+    // 6. ESF Tool
+    function renderEsfTool(ws) {
+      const e = appState.esf;
+      const sigs = e.signals;
+      const activePos = (sigs.adoption ? 1 : 0) + (sigs.repeat ? 1 : 0) + (sigs.unitCost ? 1 : 0);
+      const decision = activePos === 3 ? (sigs.rival ? `Accelerate &amp; Scale (Narrowing Window)` : `Scale Deliberately`) : activePos === 2 ? `Adapt &amp; Extend Pilot` : `Pause / Stop — Reframe Hypothesis`;
+
+      ws.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+          <div class="figure-card"><span class="figure-label">Positive Trigger Signals</span><span class="figure-value">${activePos} / 3</span><span class="figure-delta">Adoption · Repeat · Unit Cost</span></div>
+          <div class="figure-card"><span class="figure-label">Competitive Pressure</span><span class="figure-value">${sigs.rival ? `High` : `Low`}</span><span class="figure-delta">Rival capability watch</span></div>
+          <div class="figure-card"><span class="figure-label">Pre-Committed Action</span><span class="figure-value" style="font-size:1.25rem;">${decision}</span><span class="figure-delta positive">Eliminates sunk-cost bias</span></div>
+        </div>
+        <div class="split-layout">
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">Resource-Driven Innovation Canvas</h3>
+            <div class="control-row"><label class="field-label" for="esf-con">1. Structural Constraint</label><input id="esf-con" type="text" class="input-control" value="${escapeHtml(e.constraint)}" oninput="updateEsfText('constraint', this.value)"></div>
+            <div class="control-row"><label class="field-label" for="esf-res">2. Asymmetric Resource</label><input id="esf-res" type="text" class="input-control" value="${escapeHtml(e.resource)}" oninput="updateEsfText('resource', this.value)"></div>
+            <div class="control-row"><label class="field-label" for="esf-tst">3. Smallest Credible Experiment</label><input id="esf-tst" type="text" class="input-control" value="${escapeHtml(e.test)}" oninput="updateEsfText('test', this.value)"></div>
+          </div>
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">Innovation Trigger Board (Live Signals)</h3>
+            ${[
+              [`adoption`, `Adoption velocity above threshold for 2 cycles`],
+              [`repeat`, `Repeat habitual usage confirmed`],
+              [`unitCost`, `Unit economics improving faster than plan`],
+              [`rival`, `Major competitor launched similar capability`]
+            ].map(([k, lbl]) => `
+              <label style="display:flex; align-items:center; gap:var(--space-sm); min-height:42px; cursor:pointer; border-bottom:var(--hairline); padding:0.25rem 0;">
+                <input type="checkbox" ${sigs[k] ? `checked` : ``} onchange="toggleEsfSignal('${k}', this.checked)" style="width:18px; height:18px; accent-color:var(--primary);">
+                <span>${lbl}</span>
+              </label>
+            `).join(``)}
+          </div>
+        </div>
+      `;
+    }
+    function updateEsfText(key, val) {
+      appState.esf[key] = val;
+      markFrameworkCalibrated(`ESF`);
+      saveState();
+    }
+    function toggleEsfSignal(key, checked) {
+      appState.esf.signals[key] = checked;
+      markFrameworkCalibrated(`ESF`);
+      saveState();
+      renderEsfTool(document.getElementById(`fw-workspace`));
+    }
+
+    // 7. WSEM Tool
+    function renderWsemTool(ws) {
+      const w = appState.wsem;
+      const corrScore = Math.round((w.sig1 + w.sig2 + w.sig3) / 3);
+      const tier = corrScore >= 72 ? `Threshold Breach — Formal Board Escalation` : corrScore >= 52 ? `Trigger Point — Deploy "One More Over" Probe` : `Watch Status — Continue Sentinel Scan`;
+
+      ws.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+          <div class="figure-card"><span class="figure-label">Correlated Signal Strength</span><span class="figure-value">${corrScore} / 100</span><span class="figure-delta">3 cross-domain shadow indicators</span></div>
+          <div class="figure-card"><span class="figure-label">WSEM Escalation Tier</span><span class="figure-value" style="font-size:1.15rem;">${escapeHtml(tier)}</span><span class="figure-delta ${corrScore >= 72 ? `error` : `positive`}">Kumble Principle calibration</span></div>
+        </div>
+        <div class="split-layout">
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">Multi-Signal Correlation Inputs</h3>
+            ${[
+              [`sig1`, `Shadow Indicator 1: Enterprise query shift toward AI agents`],
+              [`sig2`, `Shadow Indicator 2: Renewal price sensitivity / churn chatter`],
+              [`sig3`, `Shadow Indicator 3: Regulatory draft enforcement velocity`]
+            ].map(([k, lbl]) => `
+              <div class="control-row">
+                <div class="control-header"><label class="field-label" for="wsem-${k}">${lbl}</label><span class="stamp-tag">${w[k]}%</span></div>
+                <input type="range" id="wsem-${k}" class="range-slider" min="0" max="100" value="${w[k]}" oninput="updateWsem('${k}', Number(this.value))">
+              </div>
+            `).join(``)}
+          </div>
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">Competing Hypotheses &amp; Sentinel Loop</h3>
+            <div class="control-row"><label class="field-label" for="wsem-ha">Hypothesis A (Benign / Cyclical)</label><input id="wsem-ha" type="text" class="input-control" value="${escapeHtml(w.hypA)}" oninput="updateWsemText('hypA', this.value)"></div>
+            <div class="control-row"><label class="field-label" for="wsem-hb">Hypothesis B (Structural Threat)</label><input id="wsem-hb" type="text" class="input-control" value="${escapeHtml(w.hypB)}" oninput="updateWsemText('hypB', this.value)"></div>
+            <div class="inline-banner">6-Stage Loop: <strong>SCAN → DETECT → CORRELATE → INTERPRET → TRIGGER → LEARN</strong>. Never treat a single raw signal as proof without human interpretation.</div>
+          </div>
+        </div>
+      `;
+    }
+    function updateWsem(k, v) {
+      appState.wsem[k] = v;
+      markFrameworkCalibrated(`WSEM`);
+      saveState();
+      renderWsemTool(document.getElementById(`fw-workspace`));
+    }
+    function updateWsemText(k, v) {
+      appState.wsem[k] = v;
+      markFrameworkCalibrated(`WSEM`);
+      saveState();
+    }
+
+    // 8. KCL Tool
+    function renderKclTool(ws) {
+      const k = appState.kcl;
+      const resilience48h = Math.round(((k.ceoOutage + k.aiOutage + k.provenance) / 15) * 55 + k.tacitCaptured * 0.45);
+      const status = resilience48h >= 75 ? `Institutional Continuity Verified` : resilience48h >= 55 ? `Partial Human Cache Risk` : `Severe Single-Point Vulnerability`;
+
+      ws.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+          <div class="figure-card"><span class="figure-label">48-Hour Continuity Index</span><span class="figure-value">${resilience48h}%</span><span class="figure-delta ${resilience48h >= 75 ? `positive` : `error`}">${escapeHtml(status)}</span></div>
+          <div class="figure-card"><span class="figure-label">Tacit Knowledge Distilled</span><span class="figure-value">${k.tacitCaptured}%</span><span class="figure-delta">Captured in governed ledger</span></div>
+        </div>
+        <div class="leaf-panel">
+          <h3 class="caslon-subhead">48-Hour Disappearance Stress Test</h3>
+          <div class="card-grid-2">
+            <div class="control-row">
+              <div class="control-header"><label class="field-label" for="kcl-ceo">Can firm run 48h without CEO/key leader? (1–5)</label><span class="stamp-tag">${k.ceoOutage} / 5</span></div>
+              <input type="range" id="kcl-ceo" class="range-slider" min="1" max="5" value="${k.ceoOutage}" oninput="updateKcl('ceoOutage', Number(this.value))">
+            </div>
+            <div class="control-row">
+              <div class="control-header"><label class="field-label" for="kcl-ai">Can critical process run 48h if AI layer fails? (1–5)</label><span class="stamp-tag">${k.aiOutage} / 5</span></div>
+              <input type="range" id="kcl-ai" class="range-slider" min="1" max="5" value="${k.aiOutage}" oninput="updateKcl('aiOutage', Number(this.value))">
+            </div>
+            <div class="control-row">
+              <div class="control-header"><label class="field-label" for="kcl-prov">AI Precedent Provenance &amp; Auditability (1–5)</label><span class="stamp-tag">${k.provenance} / 5</span></div>
+              <input type="range" id="kcl-prov" class="range-slider" min="1" max="5" value="${k.provenance}" oninput="updateKcl('provenance', Number(this.value))">
+            </div>
+            <div class="control-row">
+              <div class="control-header"><label class="field-label" for="kcl-tacit">Tacit "Why" Knowledge Documented (%)</label><span class="stamp-tag">${k.tacitCaptured}%</span></div>
+              <input type="range" id="kcl-tacit" class="range-slider" min="0" max="100" value="${k.tacitCaptured}" oninput="updateKcl('tacitCaptured', Number(this.value))">
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function updateKcl(k, v) {
+      appState.kcl[k] = v;
+      markFrameworkCalibrated(`KCL`);
+      saveState();
+      renderKclTool(document.getElementById(`fw-workspace`));
+    }
+
+    // 9. RFA Tool
+    function renderRfaTool(ws) {
+      const r = appState.rfa;
+      const earnedScore = Math.round(r.reliability * 0.35 + (100 - r.shiftRisk) * 0.25 + r.reversibility * 0.25 + r.escalation * 0.15);
+      let tier = `T0 · Observe Only`;
+      if (earnedScore >= 82 && r.reliability >= 90 && r.reversibility >= 60) tier = `T4 · Full Bounded Autonomy`;
+      else if (earnedScore >= 70 && r.escalation >= 70) tier = `T3 · Supervised Autonomous (Exception Alerts)`;
+      else if (earnedScore >= 55) tier = `T2 · Bounded Act (Human Pre-Commit Threshold)`;
+      else if (earnedScore >= 40) tier = `T1 · Suggest Only (Human Executes)`;
+
+      ws.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+          <div class="figure-card"><span class="figure-label">Earned Autonomy Score</span><span class="figure-value">${earnedScore} / 100</span><span class="figure-delta">Reliability + Reversibility weighted</span></div>
+          <div class="figure-card"><span class="figure-label">Maximum Authorized Tier</span><span class="figure-value" style="font-size:1.2rem;">${escapeHtml(tier)}</span><span class="figure-delta positive">Demote if distribution shifts</span></div>
+        </div>
+        <div class="leaf-panel">
+          <h3 class="caslon-subhead">Graduated Autonomy Tier Calibrator (T0–T4)</h3>
+          <div class="card-grid-2">
+            ${[
+              [`reliability`, `Demonstrated Out-of-Sample Reliability (%)`, r.reliability],
+              [`shiftRisk`, `Distribution-Shift Volatility Exposure (%)`, r.shiftRisk],
+              [`reversibility`, `Ease of Undoing Actions (%)`, r.reversibility],
+              [`escalation`, `Selective Prediction / Abstention Coverage (%)`, r.escalation]
+            ].map(([k, lbl, val]) => `
+              <div class="control-row">
+                <div class="control-header"><label class="field-label" for="rfa-${k}">${lbl}</label><span class="stamp-tag">${val}%</span></div>
+                <input type="range" id="rfa-${k}" class="range-slider" min="0" max="100" value="${val}" oninput="updateRfa('${k}', Number(this.value))">
+              </div>
+            `).join(``)}
+          </div>
+        </div>
+      `;
+    }
+    function updateRfa(k, v) {
+      appState.rfa[k] = v;
+      markFrameworkCalibrated(`RFA`);
+      saveState();
+      renderRfaTool(document.getElementById(`fw-workspace`));
+    }
+
+    // 10. PPCL Tool
+    function renderPpclTool(ws) {
+      const p = appState.ppcl;
+      const verdict = p.encodingLevel === `Operationalized` ? `Enforceable Runtime Constraint` : p.encodingLevel === `Tested` ? `Partially Validated — Needs Runtime Lock` : `Governance Illusion: Paper Tariff Only`;
+
+      ws.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+          <div class="figure-card"><span class="figure-label">Maturity Stage</span><span class="figure-value" style="font-size:1.35rem;">${escapeHtml(p.encodingLevel)}</span><span class="figure-delta">Stated → Tested → Operationalized</span></div>
+          <div class="figure-card"><span class="figure-label">Enforceability Verdict</span><span class="figure-value" style="font-size:1.2rem;">${escapeHtml(verdict)}</span><span class="figure-delta ${p.encodingLevel === `Operationalized` ? `positive` : `error`}">Constrained optimization check</span></div>
+        </div>
+        <div class="leaf-panel">
+          <h3 class="caslon-subhead">Ethical Resilience &amp; AI Encoding Loop</h3>
+          <div class="control-row"><label class="field-label" for="ppcl-prin">Board Principle at Stake</label><input id="ppcl-prin" type="text" class="input-control" value="${escapeHtml(p.principle)}" oninput="updatePpcl('principle', this.value)"></div>
+          <div class="control-row"><label class="field-label" for="ppcl-pres">Commercial Pressure That Threatens It</label><input id="ppcl-pres" type="text" class="input-control" value="${escapeHtml(p.pressure)}" oninput="updatePpcl('pressure', this.value)"></div>
+          <div class="control-row">
+            <label class="field-label" for="ppcl-lvl">Where Does This Principle Live Today?</label>
+            <select id="ppcl-lvl" class="select-control" onchange="updatePpcl('encodingLevel', this.value)">
+              <option value="Stated" ${p.encodingLevel === `Stated` ? `selected` : ``}>Stated only (written in PDF policy)</option>
+              <option value="Tested" ${p.encodingLevel === `Tested` ? `selected` : ``}>Tested (evaluated in periodic audits)</option>
+              <option value="Operationalized" ${p.encodingLevel === `Operationalized` ? `selected` : ``}>Operationalized (hard runtime guardrail inside AI loop)</option>
+            </select>
+          </div>
+          <div class="control-row"><label class="field-label" for="ppcl-guard">Machine-Enforced Guardrail Specification</label><input id="ppcl-guard" type="text" class="input-control" value="${escapeHtml(p.guardrail)}" oninput="updatePpcl('guardrail', this.value)"></div>
+        </div>
+      `;
+    }
+    function updatePpcl(k, v) {
+      appState.ppcl[k] = v;
+      markFrameworkCalibrated(`PPCL`);
+      saveState();
+      if (k === `encodingLevel`) renderPpclTool(document.getElementById(`fw-workspace`));
+    }
+
+    // 11. CCE Tool
+    function renderCceTool(ws) {
+      const c = appState.cce;
+      const optStatus = c.optionsRemaining >= 3 ? `Resilient Optionality` : c.optionsRemaining === 2 ? `Narrow Margin` : `Single-Bet Fragility`;
+      ws.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+          <div class="figure-card"><span class="figure-label">Last-Wicket Options Remaining</span><span class="figure-value">${c.optionsRemaining}</span><span class="figure-delta ${c.optionsRemaining >= 3 ? `positive` : `error`}">${escapeHtml(optStatus)}</span></div>
+          <div class="figure-card"><span class="figure-label">Two-Horizon Recovery</span><span class="figure-value" style="font-size:1.15rem;">${escapeHtml(c.recoveryHorizon)}</span><span class="figure-delta">Avoids Recovery Paradox</span></div>
+        </div>
+        <div class="leaf-panel">
+          <h3 class="caslon-subhead">Crisis Containment Envelope (Protect · Contain · Restore · Decide)</h3>
+          <div class="card-grid-2">
+            <div class="control-row"><label class="field-label" for="cce-cap">1. Critical Capability to Protect</label><input id="cce-cap" type="text" class="input-control" value="${escapeHtml(c.coreCap)}" oninput="updateCce('coreCap', this.value)"></div>
+            <div class="control-row"><label class="field-label" for="cce-lim">2. Tolerable Failure Limit</label><input id="cce-lim" type="text" class="input-control" value="${escapeHtml(c.limit)}" oninput="updateCce('limit', this.value)"></div>
+            <div class="control-row"><label class="field-label" for="cce-bnd">3. Containment Isolation Boundary</label><input id="cce-bnd" type="text" class="input-control" value="${escapeHtml(c.boundary)}" oninput="updateCce('boundary', this.value)"></div>
+            <div class="control-row"><label class="field-label" for="cce-rec">4. Recovery Priority (Operational + Strategic)</label><input id="cce-rec" type="text" class="input-control" value="${escapeHtml(c.recoveryHorizon)}" oninput="updateCce('recoveryHorizon', this.value)"></div>
+          </div>
+          <div class="control-row" style="margin-top:var(--space-sm);">
+            <div class="control-header"><label class="field-label" for="cce-opt">Strategic Options Surviving if Primary Advantage Disappears</label><span class="stamp-tag">${c.optionsRemaining} Options</span></div>
+            <input type="range" id="cce-opt" class="range-slider" min="0" max="7" value="${c.optionsRemaining}" oninput="updateCce('optionsRemaining', Number(this.value))">
+          </div>
+        </div>
+      `;
+    }
+    function updateCce(k, v) {
+      appState.cce[k] = v;
+      markFrameworkCalibrated(`CCE`);
+      saveState();
+      if (k === `optionsRemaining` || k === `recoveryHorizon`) renderCceTool(document.getElementById(`fw-workspace`));
+    }
+
+    // 12. AFB Tool
+    function renderAfbTool(ws) {
+      const a = appState.afb;
+      const attentionPriority = Math.round(((a.impact * 2 + a.time * 1.5 + a.dependency * 1.5 + (6 - a.reversibility) * 1.5 + a.confidence) / 37.5) * 100);
+      ws.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+          <div class="figure-card"><span class="figure-label">Board Signal Attention Score</span><span class="figure-value">${attentionPriority} / 100</span><span class="figure-delta ${attentionPriority >= 70 ? `error` : `positive`}">${attentionPriority >= 70 ? `Priority Board Simulation Required` : `Monitor via Coaching Cell`}</span></div>
+          <div class="figure-card"><span class="figure-label">Active Simulation Voices</span><span class="figure-value">6 Voices</span><span class="figure-delta">Boardroom Coaching Cell</span></div>
+        </div>
+        <div class="split-layout">
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">Board Signal Screen &amp; Proposal Input</h3>
+            <div class="control-row"><label class="field-label" for="afb-prop">Strategic Proposal to Rehearse</label><textarea id="afb-prop" class="textarea-control" oninput="updateAfbText(this.value)">${escapeHtml(a.proposal)}</textarea></div>
+            ${[
+              [`impact`, `Potential Enterprise Impact (1–5)`, a.impact],
+              [`time`, `Urgency / Time to Impact (1–5)`, a.time],
+              [`reversibility`, `Reversibility (5 = Easy to Undo)`, a.reversibility],
+              [`dependency`, `Systemic Cascade Dependency (1–5)`, a.dependency]
+            ].map(([k, lbl, val]) => `
+              <div class="control-row">
+                <div class="control-header"><label class="field-label" for="afb-${k}">${lbl}</label><span class="stamp-tag">${val} / 5</span></div>
+                <input type="range" id="afb-${k}" class="range-slider" min="1" max="5" value="${val}" oninput="updateAfb('${k}', Number(this.value))">
+              </div>
+            `).join(``)}
+          </div>
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">Six-Voice Coaching Cell Output</h3>
+            <div class="table-wrap">
+              <table class="charter-table">
+                <thead><tr><th>Voice</th><th>Key Probe on Your Proposal</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>The Coach</strong></td><td>Do current team roles &amp; telemetry support “${escapeHtml(a.proposal.slice(0, 48))}…”?</td></tr>
+                  <tr><td><strong>The Opponent</strong></td><td>Rival agents may mirror automated moves within days, compressing margins.</td></tr>
+                  <tr><td><strong>Game Theorist</strong></td><td>Watch for prisoner's-dilemma pricing spirals if rivals run unbridled loops.</td></tr>
+                  <tr><td><strong>Risk Officer</strong></td><td>Irreversibility rating (${6 - a.reversibility}/5) demands a hard spending cap &amp; kill-switch.</td></tr>
+                  <tr><td><strong>Historian</strong></td><td>Compare against prior platform rollouts where customer trust lagged cost savings.</td></tr>
+                  <tr><td><strong>Challenger</strong></td><td>Falsification test: Halt if human escalation rate exceeds 8% in Week 2.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function updateAfb(k, v) {
+      appState.afb[k] = v;
+      markFrameworkCalibrated(`AFB`);
+      saveState();
+      renderAfbTool(document.getElementById(`fw-workspace`));
+    }
+    function updateAfbText(v) {
+      appState.afb.proposal = v;
+      markFrameworkCalibrated(`AFB`);
+      saveState();
+    }
+
+    // =========================================================================
+    // VIEW 3: BFOS IMPLEMENTATION SUITE
+    // =========================================================================
+    function renderBfosSuite() {
+      const container = document.getElementById(`view-bfos`);
+      if (!container) return;
+
+      if (bfosChartInstance) {
+        bfosChartInstance.destroy();
+        bfosChartInstance = null;
+      }
+
+      const opCount = Object.values(appState.bfosEngines).filter(s => s === `Operational`).length;
+      const pilotCount = Object.values(appState.bfosEngines).filter(s => s === `In Pilot`).length;
+      const labsDone = appState.completedLabs.length;
+      const activeStep = FORESIGHT_CYCLE.find(s => s.step === appState.activeCycleStep) || FORESIGHT_CYCLE[0];
+
+      container.innerHTML = `
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Board Foresight Operating System (BFOS) · Operational Suite</div>
+            <h2 class="caslon-heading">Six Engines, Eight Cycle Stages &amp; Ten Foresight Labs</h2>
+            <p class="lede-copy">Moving strategic foresight from an annual off-site into a continuous boardroom operating system.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="figure-card"><span class="figure-label">BFOS Engines Operational</span><span class="figure-value">${opCount} / 6</span><span class="figure-delta positive">${pilotCount} in active pilot</span></div>
+          <div class="figure-card"><span class="figure-label">Board Foresight Labs Done</span><span class="figure-value">${labsDone} / 10</span><span class="figure-delta">8–10 week capability track</span></div>
+          <div class="figure-card"><span class="figure-label">Recurring Deliverable Packs</span><span class="figure-value">5 Packs</span><span class="figure-delta">Board-ready artefacts</span></div>
+          <div class="figure-card"><span class="figure-label">Standard Board Cadence</span><span class="figure-value">45 min</span><span class="figure-delta">7-segment agenda</span></div>
+        </div>
+
+        <!-- 8-Stage Foresight Cycle -->
+        <div class="leaf-panel">
+          <div class="section-kicker">Part 1.1 · Continuous Foresight Loop</div>
+          <h3 class="caslon-subhead">The 8-Stage Foresight Cycle (Click Stage to Inspect)</h3>
+          <div class="cycle-strip" style="margin-bottom:var(--space-md);">
+            ${FORESIGHT_CYCLE.map(st => `
+              <button type="button" class="cycle-step-btn ${st.step === activeStep.step ? `active` : ``}" onclick="setCycleStep(${st.step})">
+                <div class="nav-item-code">0${st.step}</div>
+                <div style="font-weight:600; font-size:0.86rem;">${escapeHtml(st.name)}</div>
+              </button>
+            `).join(``)}
+          </div>
+          <div class="inline-banner">
+            <strong>Stage ${activeStep.step}: ${escapeHtml(activeStep.name)}</strong> — Board Question: <em>“${escapeHtml(activeStep.q)}”</em> · Primary Tool: <strong>${escapeHtml(activeStep.tool)}</strong> · Output: <strong>${escapeHtml(activeStep.out)}</strong>
+          </div>
+        </div>
+
+        <!-- 6 BFOS Engines + Readiness Chart -->
+        <div class="split-layout">
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">6 BFOS Engines Deployment Status</h3>
+            <div class="table-wrap">
+              <table class="charter-table">
+                <thead><tr><th>Engine &amp; Scope</th><th>Built In</th><th>Deployment Status</th></tr></thead>
+                <tbody>
+                  ${BFOS_ENGINES.map(eng => {
+                    const st = appState.bfosEngines[eng.id] || `Not Started`;
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(eng.name)}</strong><br><span style="font-size:0.8rem; color:var(--on-surface-variant);">${escapeHtml(eng.role)}</span></td>
+                        <td style="font-family:var(--font-label); font-size:0.76rem;">${escapeHtml(eng.builtIn)}</td>
+                        <td>
+                          <select class="select-control" onchange="updateBfosEngine('${eng.id}', this.value)" aria-label="Status for ${escapeHtml(eng.name)}">
+                            ${[`Not Started`, `In Pilot`, `Operational`].map(opt => `<option value="${opt}" ${st === opt ? `selected` : ``}>${opt}</option>`).join(``)}
+                          </select>
+                        </td>
+                      </tr>
+                    `;
+                  }).join(``)}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">BFOS Maturity Profile</h3>
+            <div class="chart-box"><canvas id="chart-bfos"></canvas></div>
+          </div>
+        </div>
+
+        <!-- 10 Labs + 45-Min Agenda -->
+        <div class="split-layout">
+          <div class="leaf-panel">
+            <h3 class="caslon-subhead">The 10 Sequenced Board Foresight Labs</h3>
+            <div class="table-wrap">
+              <table class="charter-table">
+                <thead><tr><th>Done</th><th>Lab</th><th>Time</th><th>Deliverable</th></tr></thead>
+                <tbody>
+                  ${FORESIGHT_LABS.map(lab => {
+                    const done = appState.completedLabs.includes(lab.num);
+                    return `
+                      <tr>
+                        <td><input type="checkbox" ${done ? `checked` : ``} onchange="toggleLab(${lab.num}, this.checked)" aria-label="Complete Lab ${lab.num}" style="width:18px; height:18px; accent-color:var(--primary);"></td>
+                        <td><strong>Lab ${lab.num}: ${escapeHtml(lab.name)}</strong><br><span style="font-size:0.78rem; color:var(--on-surface-variant);">${escapeHtml(lab.stage)} · ${escapeHtml(lab.purpose)}</span></td>
+                        <td class="num-col">${escapeHtml(lab.time)}</td>
+                        <td>${escapeHtml(lab.deliverable)}</td>
+                      </tr>
+                    `;
+                  }).join(``)}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
+            <div class="leaf-panel">
+              <h3 class="caslon-subhead">45-Minute Board Foresight Agenda</h3>
+              <div class="table-wrap">
+                <table class="charter-table">
+                  <thead><tr><th>Segment</th><th>Board Focus</th></tr></thead>
+                  <tbody>
+                    ${AGENDA_45.map(a => `<tr><td style="font-family:var(--font-label); white-space:nowrap;">${escapeHtml(a.time)}</td><td>${escapeHtml(a.segment)}</td></tr>`).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="leaf-panel">
+              <h3 class="caslon-subhead">5 Recurring Deliverable Packs</h3>
+              <ul style="padding-left:1.15rem; margin:0; display:flex; flex-direction:column; gap:var(--space-sm); font-size:0.875rem;">
+                ${DELIVERABLE_PACKS.map(pk => `<li><strong>${escapeHtml(pk.name)}:</strong> ${escapeHtml(pk.contents)}</li>`).join(``)}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Governed Prompt Library Cards -->
+        <div class="leaf-panel">
+          <div class="section-kicker">Part 5 · Reusable AI Governance Prompts</div>
+          <h3 class="caslon-subhead">Board Foresight Prompt Library (Cards 9, 12, 13, 14)</h3>
+          <div class="card-grid-2">
+            ${PROMPT_CARDS.map(card => `
+              <div style="border:var(--hairline); padding:var(--space-md); border-radius:var(--rounded); display:flex; flex-direction:column; gap:var(--space-sm);">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-sm);">
+                  <div>
+                    <strong>${escapeHtml(card.title)}</strong>
+                    <div style="font-size:0.8rem; color:var(--on-surface-variant);">${escapeHtml(card.scope)}</div>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="copyPromptCard('${card.id}', this)">Copy</button>
+                </div>
+                <pre class="prompt-pre">${escapeHtml(card.text)}</pre>
+              </div>
+            `).join(``)}
+          </div>
+        </div>
+      `;
+
+      const ctx = document.getElementById(`chart-bfos`);
+      if (ctx && window.Chart) {
+        const scores = BFOS_ENGINES.map(e => {
+          const s = appState.bfosEngines[e.id];
+          return s === `Operational` ? 100 : s === `In Pilot` ? 55 : 15;
+        });
+        bfosChartInstance = new Chart(ctx, {
+          type: `bar`,
+          data: {
+            labels: BFOS_ENGINES.map(e => e.name.replace(` Engine`, ``)),
+            datasets: [{
+              label: `Readiness (%)`,
+              data: scores,
+              backgroundColor: scores.map(v => v >= 90 ? getCssToken(`--data-3`) : v >= 50 ? getCssToken(`--data-2`) : getCssToken(`--data-context`))
+            }]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { min: 0, max: 100, ticks: { color: getCssToken(`--on-surface-variant`) }, grid: { color: getCssToken(`--outline-variant`) } },
+              y: { ticks: { color: getCssToken(`--on-surface`) }, grid: { display: false } }
+            },
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+    }
+
+    function setCycleStep(step) {
+      appState.activeCycleStep = step;
+      renderBfosSuite();
+      saveState();
+    }
+
+    function updateBfosEngine(id, val) {
+      appState.bfosEngines[id] = val;
+      renderBfosSuite();
+      saveState();
+    }
+
+    function toggleLab(num, checked) {
+      if (checked && !appState.completedLabs.includes(num)) appState.completedLabs.push(num);
+      if (!checked) appState.completedLabs = appState.completedLabs.filter(n => n !== num);
+      renderBfosSuite();
+      saveState();
+    }
+
+    function copyPromptCard(cardId, btn) {
+      const card = PROMPT_CARDS.find(c => c.id === cardId);
+      if (!card) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(card.text).then(() => {
+          if (btn) btn.textContent = `Copied ✓`;
+          setTimeout(() => { if (btn) btn.textContent = `Copy`; }, 1800);
+        }).catch(() => {
+          if (btn) btn.textContent = `Selected`;
+        });
+      }
+    }
+
+    // =========================================================================
+    // VIEW 4: AEG DEPENDENCY MAP & WALK-AWAY TEST
+    // =========================================================================
+    function renderOverview() {
+      const container = document.getElementById(`view-overview`);
+      if (!container) return;
+
+      const waSum = Object.values(appState.walkAwayScores).reduce((a, b) => a + b, 0);
+      const waPct = Math.round((waSum / 25) * 100);
+      const waMsg = waPct >= 80 ? `Coach-Board Ready: Institution Operates Independently` : waPct >= 55 ? `In Transition: Certain Decisions Still Require Board Presence` : `Coaching Incomplete: High Board-Room Bottleneck`;
+
+      container.innerHTML = `
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Pedagogical Dependency Architecture &amp; Epilogue Audit</div>
+            <h2 class="caslon-heading">The Six-Stage Governance Pipeline &amp; Walk-Away Test</h2>
+            <p class="lede-copy">Modeled in dependency order after <em>Agentic AI: From First Principles to Production</em> (Haggai Roitman) — moving sequentially from Purpose &amp; Trust through Authority, Strategy, Early Warning, Resilience, and 2052 Simulation.</p>
+          </div>
+        </div>
+
+        <div class="leaf-panel">
+          <h3 class="caslon-subhead">Complete 12-Chapter × 12-Framework Reference Matrix</h3>
+          <div class="table-wrap">
+            <table class="charter-table">
+              <thead>
+                <tr><th>Ch</th><th>Stage &amp; Theme</th><th>Signature Artefact</th><th>GenAI Concept</th><th>Algorithmic Idea</th><th>Board's Core Question</th></tr>
+              </thead>
+              <tbody>
+                ${FRAMEWORKS_META.map(fw => `
+                  <tr>
+                    <td style="font-family:var(--font-label); font-weight:600;">${escapeHtml(fw.ch)}</td>
+                    <td><strong>${escapeHtml(fw.stage)}</strong></td>
+                    <td><button type="button" class="btn btn-secondary btn-sm" onclick="jumpToFramework('${fw.id}')">${escapeHtml(fw.short)} · ${escapeHtml(fw.name)}</button></td>
+                    <td>${escapeHtml(fw.genai)}</td>
+                    <td>${escapeHtml(fw.algo)}</td>
+                    <td>${escapeHtml(fw.question)}</td>
+                  </tr>
+                `).join(``)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="leaf-panel">
+            <div class="section-kicker">Epilogue Interactive Audit</div>
+            <h3 class="caslon-subhead">The Walk-Away Test (If the Board Left Tomorrow)</h3>
+            <p class="lede-copy" style="margin-bottom:var(--space-md);">Rate each readiness condition from 1 (Depends entirely on board presence) to 5 (Fully encoded and delegated).</p>
+            ${WALK_AWAY_QUESTIONS.map(wq => `
+              <div class="control-row">
+                <div class="control-header">
+                  <label class="field-label" for="wa-${wq.id}">${escapeHtml(wq.title)}</label>
+                  <span class="stamp-tag">${appState.walkAwayScores[wq.id]} / 5</span>
+                </div>
+                <p style="margin:0 0 0.35rem; font-size:0.86rem;">${escapeHtml(wq.q)}</p>
+                <input type="range" id="wa-${wq.id}" class="range-slider" min="1" max="5" value="${appState.walkAwayScores[wq.id]}" oninput="updateWalkAway('${wq.id}', Number(this.value))">
+              </div>
+            `).join(``)}
+          </div>
+          <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
+            <div class="figure-card">
+              <span class="figure-label">Walk-Away Readiness Score</span>
+              <span class="figure-value">${waPct}%</span>
+              <span class="figure-delta ${waPct >= 80 ? `positive` : waPct < 55 ? `error` : ``}">${escapeHtml(waMsg)}</span>
+            </div>
+            <div class="leaf-panel">
+              <h3 class="caslon-subhead">Course-Inspired Modularity</h3>
+              <p style="margin:0 0 var(--space-sm); font-size:0.875rem;">
+                Just as Haggai Roitman's 35-lecture curriculum (<em>Agentic AI: From First Principles to Production</em>, arXiv:2606.24937) links a running healthcare multi-agent example (GAS) from transformer foundations to production AgentOps, <em>The Next Ball</em> links cricket's pressure laboratory to the Boardroom of 2052 across 12 interactive governance instruments.
+              </p>
+              <p style="margin:0; font-size:0.85rem; color:var(--on-surface-variant);">
+                Planned web publication path: <strong>shaktiamarendra.github.io/the-next-ball</strong> · Author profile: <strong>linkedin.com/in/shaktiamarendra</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateWalkAway(id, val) {
+      appState.walkAwayScores[id] = val;
+      renderOverview();
+      saveState();
+    }
+
+    // =========================================================================
+    // QUICK EXPORT CAPABILITY (notebookAppApi.triggerFileDownload + Fallback)
+    // =========================================================================
+    function downloadTextFile(filename, content) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+      const banner = document.getElementById(`export-status-banner`);
+      if (banner) banner.textContent = `Exported ${filename} successfully.`;
+    }
+
+    function exportSingleChapter(chId) {
+      const ch = CHAPTERS.find(c => c.id === chId);
+      if (!ch) return;
+      const lines = [
+        `THE NEXT BALL — EXECUTIVE CHAPTER BRIEF`,
+        `${ch.code}: ${ch.title} (${ch.subtitle})`,
+        `Stage: ${ch.stageLabel} | Signature Framework: ${ch.framework} (${ch.frameworkName})`,
+        ``,
+        `KEY QUOTE:`,
+        `"${ch.quote}" — ${ch.quoteSource}`,
+        ``,
+        `SUMMARY:`,
+        ch.summary,
+        ``,
+        `FIVE LENSES:`,
+        `- Cricket: ${ch.lenses.cricket}`,
+        `- Business: ${ch.lenses.business}`,
+        `- Generative AI: ${ch.lenses.genai}`,
+        `- Algorithms: ${ch.lenses.algorithm}`,
+        `- Strategic Foresight: ${ch.lenses.foresight}`,
+        ``,
+        `CORE BOARD QUESTIONS:`,
+        ...ch.boardQuestions.map((q, i) => `${i + 1}. ${q}`),
+        ``,
+        `BOARDROOM EXERCISE:`,
+        ch.tryIt
+      ];
+      downloadTextFile(`the-next-ball-${ch.id}-brief.txt`, lines.join(`\n`));
+    }
+
+    function exportFrameworkMemo(fwId) {
+      const fw = FRAMEWORKS_META.find(f => f.id === fwId);
+      if (!fw) return;
+      const lines = [
+        `THE NEXT BALL — SIGNATURE FRAMEWORK CALIBRATION MEMO`,
+        `Framework: ${fw.name} (${fw.short}) | ${fw.ch} (${fw.stage})`,
+        `Board Question: ${fw.question}`,
+        `GenAI Concept: ${fw.genai} | Algorithmic Idea: ${fw.algo}`,
+        ``,
+        `CALIBRATED INPUTS & STATE SNAPSHOT:`,
+        JSON.stringify(appState[fw.id.toLowerCase()] || appState.pacItems, null, 2)
+      ];
+      downloadTextFile(`framework-${fw.short.toLowerCase()}-memo.txt`, lines.join(`\n`));
+    }
+
+    function exportBoardBrief() {
+      const opEngines = Object.entries(appState.bfosEngines).map(([k, v]) => `- ${k}: ${v}`).join(`\n`);
+      const lines = [
+        `THE NEXT BALL — FULL EXECUTIVE GOVERNANCE & BFOS BOARD BRIEF`,
+        `Source: The Next Ball: Cricket, AI and the Art of Governing the Autonomous Enterprise (Shakti Amarendra)`,
+        `Portal Progress: ${appState.readChapters.length}/${CHAPTERS.length} Sections Read | ${appState.calibratedFrameworks.length}/12 Frameworks Calibrated`,
+        ``,
+        `BFOS ENGINE READINESS:`,
+        opEngines,
+        ``,
+        `COMPLETED BOARD FORESIGHT LABS: ${appState.completedLabs.join(`, `) || `None`}`,
+        `WALK-AWAY TEST SCORES (1-5): ${JSON.stringify(appState.walkAwayScores)}`,
+        ``,
+        `PAC CHOICES:`,
+        ...appState.pacItems.map(p => `- ${p.layer} (${p.element}): ${p.choice} [Trigger: ${p.trigger}]`),
+        ``,
+        `PACELCT TRUST PILLARS:`,
+        JSON.stringify(appState.pacelct)
+      ];
+      downloadTextFile(`the-next-ball-board-brief.txt`, lines.join(`\n`));
+    }
+
+    // Boot
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
