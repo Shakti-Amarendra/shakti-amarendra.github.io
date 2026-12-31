@@ -896,6 +896,10 @@
             <i data-lucide="moon" aria-hidden="true" width="16" height="16"></i>
             <span id="theme-label">Midnight Mode</span>
           </button>
+          <button type="button" class="btn-header" id="btn-reset-sample" onclick="resetToSampleData()" title="Replace saved portal data with the original illustrative sample values">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+            <span>Reset to Sample Data</span>
+          </button>
           <button type="button" class="btn-header btn-header-accent" onclick="exportBoardBrief()">
             <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
             <span>Export Board Brief</span>
@@ -969,7 +973,6 @@
         <div id="sidebar-nav-tree"></div>
 
         <div class="inline-banner" id="export-status-banner">
-          Hosted specification: shaktiamarendra.github.io/the-next-ball · Progress saves automatically via Notebook API.
         </div>
       </aside>
     </div>
@@ -995,7 +998,6 @@
       <strong>The Next Ball: Cricket, AI and the Art of Governing the Autonomous Enterprise</strong> · Copyright © 2027 Shakti Amarendra. Educational &amp; board governance portal.
     </div>
     <div>
-      Course-map architecture inspired by <em>Agentic AI: From First Principles to Production</em> (Haggai Roitman, arXiv:2606.24937, CC BY-SA 4.0).
     </div>
   </footer>
 
@@ -1860,6 +1862,10 @@
       afb: { proposal: `Deploy autonomous dynamic-pricing & supplier-negotiation agents across Tier-1 contracts`, impact: 5, time: 4, confidence: 3, reversibility: 2, dependency: 4 }
     };
 
+    // Immutable-in-practice baseline used by the Reset to Sample Data control.
+    // Clone on reset so subsequent user edits cannot mutate the baseline.
+    const SAMPLE_APP_STATE = JSON.parse(JSON.stringify(appState));
+
     let activeChartInstance = null;
     let bfosChartInstance = null;
 
@@ -1889,6 +1895,25 @@
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
         try { await window.notebookAppApi.setAppState(appState); } catch (e) {}
       }
+    }
+
+    async function resetToSampleData() {
+      const confirmed = window.confirm(
+        `Reset this portal to its original illustrative sample data? Your saved chapter progress, framework edits, BFOS settings and Walk-Away responses in this browser will be replaced.`
+      );
+      if (!confirmed) return;
+
+      // Replace the complete state, including nested framework workspaces.
+      appState = JSON.parse(JSON.stringify(SAMPLE_APP_STATE));
+      applyTheme(appState.theme || `light`);
+      renderSidebarTree();
+      switchView(appState.activeView || `reader`, true);
+      await saveState();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      window.alert(`The portal has been reset to its original illustrative sample data.`);
     }
 
     async function initApp() {
