@@ -888,7 +888,7 @@
           <div class="title-kicker">Autonomous Enterprise Governance (AEG) · Boardroom Portal · Edition 2027</div>
           <h1>The Next Ball: <em>Cricket, AI &amp; Governing the Autonomous Enterprise</em></h1>
           <p class="title-lede">
-            By Shakti Amarendra — An interactive executive reader, 12-framework governance laboratory, and Board Foresight Operating System (BFOS) implementation suite spanning from the 2011 Wankhede final to the Boardroom of 2052.
+            By Shakti Amarendra — A standalone executive learning portal with a chapter reader, 12 illustrative governance framework workspaces, and a Board Foresight Operating System (BFOS) implementation suite — spanning from the 2011 Wankhede final to the Boardroom of 2052.
           </p>
         </div>
         <div class="header-actions">
@@ -924,7 +924,7 @@
         </nav>
         <div class="header-meta-stats">
           <span>Read: <strong id="stat-read-count">0 / 17</strong></span>
-          <span>Frameworks Calibrated: <strong id="stat-fw-count">0 / 12</strong></span>
+          <span>Frameworks Edited: <strong id="stat-fw-count">0 / 12</strong></span>
           <span>BFOS Engines Active: <strong id="stat-bfos-count">2 / 6</strong></span>
         </div>
       </div>
@@ -1714,8 +1714,109 @@
       { id: `wa5`, title: `5. Next-Ball Accountability`, q: `Who is the named human accountable for the choice made on the next ball?` }
     ];
 
+    // Plain-language orientation for first-time visitors. These explanations are
+    // intentionally self-contained and do not require the reader to know the book.
+    const FRAMEWORK_GUIDE = {
+      PAC: {
+        purpose: `Helps leaders distinguish what an organisation must preserve from what it should evolve, replace or explore as conditions change.`,
+        why: `Transformation can destroy valuable identity and capabilities when everything is treated as changeable; excessive preservation can also make an organisation unable to adapt.`,
+        when: `Use during strategy refreshes, operating-model redesign, technology modernisation and AI adoption.`,
+        steps: `List the organisation's purpose, identity, capabilities, business model and technology; decide whether each should be preserved, evolved, replaced or explored; attach an observable review trigger to each decision.`,
+        example: `A bank may preserve customer trust, evolve its service capabilities, replace a fragile legacy workflow and explore an AI-assisted channel through a bounded pilot.`,
+        output: `A portfolio of preserve/evolve/replace/explore decisions, each with an owner and review trigger.`
+      },
+      PACELCT: {
+        purpose: `Structures a board's examination of whether trust in an AI-enabled system is justified by evidence across multiple dimensions.`,
+        why: `Trust should not rest on a vendor promise, a single accuracy score or an attractive demonstration. It needs evidence, limits and continuing review.`,
+        when: `Use before approving an AI system, expanding its autonomy, or reviewing a material change in its operating context.`,
+        steps: `Assess the dimensions represented in the PACELCT model; record the evidence and confidence behind each rating; identify weak dimensions; set conditions for approval, monitoring and reassessment.`,
+        example: `Before allowing an agent to approve customer transactions, a board committee examines performance evidence, accountability, control effectiveness, transparency and the conditions under which trust must be revisited.`,
+        output: `An evidence-based trust profile, unresolved gaps and explicit approval or escalation conditions.`
+      },
+      DIP: {
+        purpose: `Defines who or what may act, under what authority, and how a human can interrupt, pause or redirect an automated workflow.`,
+        why: `Delegation without clear stop authority creates accountability gaps, especially when systems act quickly or across multiple services.`,
+        when: `Use when designing or approving agentic workflows, high-impact automation and human-in-the-loop operating models.`,
+        steps: `Classify decision criticality; define permitted actions and limits; set interruption triggers and safe pause states; name the accountable human owner; test the hand-off.`,
+        example: `A procurement agent may prepare and recommend a supplier order, but a spend threshold or low-confidence signal routes the transaction to a named human approver.`,
+        output: `A delegation and interruption protocol with thresholds, pause states and accountable owners.`
+      },
+      TVN: {
+        purpose: `Examines whether the organisation's expertise, people and specialist capabilities can reach the problems where they create the most value.`,
+        why: `Talent may exist across an enterprise yet remain inaccessible because of silos, unclear ownership or weak knowledge-sharing routes.`,
+        when: `Use during operating-model design, capability planning, incident reviews and cross-functional transformation.`,
+        steps: `Map critical expertise and problem areas; identify bottlenecks and single points of failure; examine how knowledge is routed; define collaboration and escalation mechanisms.`,
+        example: `A product team facing a model-risk issue can quickly connect with data science, legal, cybersecurity and frontline operations rather than working through disconnected reporting lines.`,
+        output: `A capability network map, identified bottlenecks and actions to improve access to expertise.`
+      },
+      SCG: {
+        purpose: `Helps leaders decide when to continue exploring, run a test, commit resources or stop an initiative.`,
+        why: `Large irreversible commitments made before sufficient evidence can lock an organisation into a weak strategy; endless pilots can also waste time and opportunity.`,
+        when: `Use at investment gates, major technology programmes, AI deployment decisions and strategic portfolio reviews.`,
+        steps: `Define the decision and time horizon; compare the cost of delay with the cost of commitment; assess evidence and reversibility; set explicit go, test, pause and stop conditions.`,
+        example: `Instead of committing the full transformation budget, an enterprise funds a limited pilot with pre-agreed success measures and a date for a scale-or-stop decision.`,
+        output: `A staged commitment decision, evidence threshold, review date and exit condition.`
+      },
+      ESF: {
+        purpose: `Turns experimentation into a disciplined path from a small test to evidence-based scaling.`,
+        why: `Innovation efforts often fail either by scaling too early or by running experiments that do not answer a meaningful business question.`,
+        when: `Use for new products, AI use cases, process redesign and uncertain strategic opportunities.`,
+        steps: `State the key uncertainty; choose the smallest credible test; define measurable signals; evaluate repeatability, economics and risk; scale, adapt or stop.`,
+        example: `A service organisation tests an AI copilot with a limited group, measures resolution quality and unit cost, and expands only when results are repeatable and safeguards work.`,
+        output: `An experiment brief, evidence record and scale/adapt/stop recommendation.`
+      },
+      WSEM: {
+        purpose: `Provides a disciplined way to notice weak signals and determine when they deserve escalation.`,
+        why: `Early signs of disruption are often ambiguous. Without an agreed method, organisations may dismiss important signals or overreact to noise.`,
+        when: `Use in strategic risk reviews, market sensing, technology watch and emerging-risk oversight.`,
+        steps: `Capture signals from different sources; compare competing explanations; look for convergence and change over time; define thresholds and escalation ownership.`,
+        example: `A sustained change in customer behaviour, competitor activity and supplier investment may together indicate a structural shift rather than a temporary fluctuation.`,
+        output: `A signal register, competing hypotheses, trigger thresholds and escalation path.`
+      },
+      KCL: {
+        purpose: `Identifies critical organisational knowledge and establishes how it remains available through leadership changes, outages and automation.`,
+        why: `Important expertise can be lost when it exists only in individuals, undocumented routines or systems that may become unavailable.`,
+        when: `Use during succession planning, AI knowledge-base design, critical-role reviews and resilience planning.`,
+        steps: `Identify critical decisions and tacit knowledge; record provenance and owners; test whether knowledge can be retrieved and used; identify gaps and continuity measures.`,
+        example: `A critical operations team documents why certain exceptions are handled differently, who can validate that knowledge and how an AI assistant should cite its source.`,
+        output: `A knowledge continuity register with owners, provenance, access and recovery actions.`
+      },
+      RFA: {
+        purpose: `Matches the degree of autonomy granted to a system with demonstrated reliability, reversibility and the ability to escalate.`,
+        why: `Autonomy should be earned and bounded. A system that performs well in normal conditions may still be unsafe under drift, stress or unusual inputs.`,
+        when: `Use when expanding AI permissions, automating high-impact decisions or reviewing autonomy after incidents.`,
+        steps: `Assess reliability and context; examine reversibility and potential harm; define escalation thresholds; increase autonomy in stages; monitor and roll back when evidence weakens.`,
+        example: `An agent initially drafts recommendations, later executes low-risk reversible actions, and remains subject to human approval for high-impact or difficult-to-reverse decisions.`,
+        output: `An autonomy level, supporting evidence, guardrails, escalation route and rollback plan.`
+      },
+      PPCL: {
+        purpose: `Connects organisational principles to policies and controls that operate within real workflows.`,
+        why: `A principle has limited value if it is not translated into system behaviour, operational checks and accountable exception handling.`,
+        when: `Use when operationalising AI principles, regulatory commitments, customer promises and risk policies.`,
+        steps: `State the principle; translate it into observable requirements; encode controls in the workflow; test exceptions and overrides; monitor whether practice matches intent.`,
+        example: `A promise that customers can reach a human is translated into a measurable response-time limit and an automatic fallback route when the AI service cannot meet it.`,
+        output: `A principle-to-control mapping, test evidence, exception process and monitoring measure.`
+      },
+      CCE: {
+        purpose: `Defines the boundaries within which a failure can be contained while essential organisational capabilities continue.`,
+        why: `Resilient organisations assume that components can fail and prepare to prevent one failure from cascading across critical services.`,
+        when: `Use in resilience planning, crisis exercises, AI incident response and critical service architecture reviews.`,
+        steps: `Identify the critical capability; define tolerable degradation; isolate failure domains; preserve a manual or alternate path; test recovery and decision ownership.`,
+        example: `If an autonomous service becomes unreliable, the organisation isolates that agent cluster while retaining a manual route for essential customer or settlement activity.`,
+        output: `A containment boundary, safe fallback, recovery horizon and tested escalation protocol.`
+      },
+      AFB: {
+        purpose: `Creates a structured board-level setting for examining how multiple actors, incentives and autonomous systems may interact over time.`,
+        why: `A decision that appears sound in isolation can produce unexpected outcomes when competitors, partners, customers and AI agents adapt to one another.`,
+        when: `Use for long-horizon strategy, ecosystem decisions, major AI adoption and scenarios involving interdependent actors.`,
+        steps: `Define the proposal and actors; map incentives and dependencies; explore plausible responses; test consequences and reversibility; identify what the board should monitor or decide.`,
+        example: `Before deploying autonomous pricing agents, a board explores how suppliers, competitors and customers might respond, including feedback loops and unintended market effects.`,
+        output: `A set of scenarios, strategic options, decision triggers and accountability questions.`
+      }
+    };
+
     // =========================================================================
-    // PORTAL APPLICATION STATE (PERSISTED VIA notebookAppApi)
+    // PORTAL APPLICATION STATE (PERSISTED LOCALLY + OPTIONAL HOST API)
     // =========================================================================
     let appState = {
       theme: `light`,
@@ -1726,16 +1827,18 @@
       readChapters: [],
       calibratedFrameworks: [],
       bfosEngines: {
-        scenario: `Operational`,
-        threat: `In Pilot`,
+        scenario: `Not Started`,
+        threat: `Not Started`,
         counterfactual: `Not Started`,
-        early_warning: `In Pilot`,
+        early_warning: `Not Started`,
         playbook: `Not Started`,
         simulation_os: `Not Started`
       },
-      completedLabs: [1, 2],
+      completedLabs: [],
       activeCycleStep: 1,
-      walkAwayScores: { wa1: 3, wa2: 3, wa3: 2, wa4: 2, wa5: 4 },
+      walkAwayScores: { wa1: 3, wa2: 3, wa3: 3, wa4: 3, wa5: 3 },
+      walkAwayAssessed: false,
+      sampleDataMode: true,
       // Interactive Framework States
       pacItems: [
         { layer: `Purpose`, element: `Patient/customer trust & core societal value`, choice: `Preserve`, trigger: `Annual charter review` },
@@ -1761,40 +1864,48 @@
     let bfosChartInstance = null;
 
     // =========================================================================
-    // PERSISTENCE HELPERS (notebookAppApi ONLY)
+    // PERSISTENCE HELPERS (browser localStorage + optional host API)
     // =========================================================================
+    const LOCAL_STATE_KEY = `the-next-ball-portal-state-v2`;
+
+    function readLocalState() {
+      try {
+        const raw = window.localStorage.getItem(LOCAL_STATE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === `object` ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     async function saveState() {
       updateHeaderStats();
+      try {
+        window.localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // The portal remains usable when storage is disabled or full.
+      }
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        try {
-          await window.notebookAppApi.setAppState(appState);
-        } catch (e) {
-          // Graceful no-op outside host
-        }
+        try { await window.notebookAppApi.setAppState(appState); } catch (e) {}
       }
     }
 
     async function initApp() {
+      const localSaved = readLocalState();
+      if (localSaved) appState = Object.assign({}, appState, localSaved);
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
         try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            appState = Object.assign({}, appState, saved);
-          }
-        } catch (e) {
-          // Use defaults
-        }
+          const hostSaved = await window.notebookAppApi.getAppState();
+          if (hostSaved && typeof hostSaved === `object`) appState = Object.assign({}, appState, hostSaved);
+        } catch (e) {}
       }
       applyTheme(appState.theme || `light`);
       renderSidebarTree();
       switchView(appState.activeView || `reader`, true);
       updateHeaderStats();
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
-        window.lucide.createIcons();
-      }
-      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-        window.notebookAppApi.notifyAppReady();
-      }
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) window.notebookAppApi.notifyAppReady();
     }
 
     // =========================================================================
@@ -2034,9 +2145,22 @@
       }
 
       container.innerHTML = `
+        <div class="leaf-panel" style="margin-bottom:var(--space-lg); border-left:4px solid var(--accent);">
+          <div class="section-kicker">Start Here · First-time visitors</div>
+          <h2 class="caslon-heading" style="font-size:clamp(1.55rem,3vw,2.15rem);">Welcome to The Next Ball</h2>
+          <p class="lede-copy">An executive learning and governance resource exploring how boards and enterprise leaders can prepare for a world where humans, AI systems and autonomous agents increasingly make decisions together.</p>
+          <p style="margin:0 0 var(--space-md);"><strong>You do not need to have read the book to use this portal.</strong> Begin with the executive reader, explore the 12 governance frameworks, examine the BFOS operating approach or complete the reflective Walk-Away Test. The book provides the fuller narrative; this portal is designed to stand on its own.</p>
+          <div class="card-grid-2">
+            <div class="figure-card"><span class="figure-label">01 · Understand the ideas</span><p style="margin:0 0 var(--space-sm);font-size:.88rem;">Use the chapter summaries and five lenses to understand the central questions.</p><span class="figure-delta">You are in the Executive Reader</span></div>
+            <div class="figure-card"><span class="figure-label">02 · Experiment with frameworks</span><p style="margin:0 0 var(--space-sm);font-size:.88rem;">Explore 12 governance instruments and their interactive workspaces.</p><button type="button" class="btn btn-secondary btn-sm" onclick="switchView('frameworks')">Explore Frameworks</button></div>
+            <div class="figure-card"><span class="figure-label">03 · Explore board implementation</span><p style="margin:0 0 var(--space-sm);font-size:.88rem;">Understand the six BFOS engines and eight-stage foresight cycle.</p><button type="button" class="btn btn-secondary btn-sm" onclick="switchView('bfos')">Explore BFOS</button></div>
+            <div class="figure-card"><span class="figure-label">04 · Reflect on readiness</span><p style="margin:0 0 var(--space-sm);font-size:.88rem;">Explore the AEG architecture and complete the Walk-Away Test.</p><button type="button" class="btn btn-secondary btn-sm" onclick="switchView('overview')">Explore AEG &amp; Test</button></div>
+          </div>
+          <p style="margin:var(--space-md) 0 0;font-size:.82rem;color:var(--on-surface-variant);">The interactive examples are illustrative, not actual company assessments. Your changes are saved in this browser when local storage is available.</p>
+        </div>
         <div class="section-head">
           <div>
-            <div class="section-kicker">${escapeHtml(ch.code)} · ${escapeHtml(ch.stageLabel)} · ${escapeHtml(ch.readTime)} read</div>
+            <div class="section-kicker">Executive Reader · ${escapeHtml(ch.code)} · ${escapeHtml(ch.stageLabel)} · ${escapeHtml(ch.readTime)} read</div>
             <h2 class="caslon-heading">${escapeHtml(ch.title)}</h2>
             <p class="lede-copy">${escapeHtml(ch.subtitle)}</p>
           </div>
@@ -2132,17 +2256,31 @@
       container.innerHTML = `
         <div class="section-head">
           <div>
-            <div class="section-kicker">Interactive Signature Frameworks Lab · 12 Executive Instruments</div>
+            <div class="section-kicker">Interactive Signature Frameworks Lab · 12 Executive Instruments · Illustrative tools</div>
             <h2 class="caslon-heading">${escapeHtml(fw.ch)}: ${escapeHtml(fw.name)} (${escapeHtml(fw.short)})</h2>
             <p class="lede-copy">${escapeHtml(fw.stage)} · Board Question: “${escapeHtml(fw.question)}” · GenAI: ${escapeHtml(fw.genai)} · Algorithm: ${escapeHtml(fw.algo)}</p>
           </div>
           <div style="display:flex; gap:var(--space-sm); align-items:center;">
-            <span class="stamp-tag">${isCal ? `Calibrated ✓` : `Interactive Mode`}</span>
+            <span class="stamp-tag">${isCal ? `Edited in this browser` : `Interactive Mode`}</span>
             <button type="button" class="btn btn-secondary btn-sm" onclick="exportFrameworkMemo('${fw.id}')">Export Framework Memo</button>
           </div>
         </div>
 
         ${selectorHtml}
+
+        <div class="leaf-panel" style="margin-bottom:var(--space-lg);">
+          <div class="section-kicker">Framework Orientation · No prior book knowledge required</div>
+          <h3 class="caslon-subhead">What this framework is designed to help you decide</h3>
+          <div class="inline-banner" style="margin-bottom:var(--space-md);"><strong>Illustrative workspace:</strong> Some controls below begin with fictional sample values to demonstrate how the instrument works. They are not real organisation data, recommendations or validated results. Replace them with your own evidence before drawing conclusions. Changes you make are saved locally in this browser when storage is available.</div>
+          <div class="card-grid-2">
+            <div><span class="figure-label">Purpose</span><p style="margin:.25rem 0 0;">${escapeHtml(FRAMEWORK_GUIDE[fw.id].purpose)}</p></div>
+            <div><span class="figure-label">Why it matters</span><p style="margin:.25rem 0 0;">${escapeHtml(FRAMEWORK_GUIDE[fw.id].why)}</p></div>
+            <div><span class="figure-label">When to use it</span><p style="margin:.25rem 0 0;">${escapeHtml(FRAMEWORK_GUIDE[fw.id].when)}</p></div>
+            <div><span class="figure-label">How to use it</span><p style="margin:.25rem 0 0;">${escapeHtml(FRAMEWORK_GUIDE[fw.id].steps)}</p></div>
+          </div>
+          <div class="inline-banner" style="margin-top:var(--space-md);"><strong>Illustrative example:</strong> ${escapeHtml(FRAMEWORK_GUIDE[fw.id].example)}<br><strong>Expected output:</strong> ${escapeHtml(FRAMEWORK_GUIDE[fw.id].output)}</div>
+          <p style="margin:var(--space-sm) 0 0;font-size:.78rem;color:var(--on-surface-variant);">The example is educational and illustrative. Adapt the questions, evidence and thresholds to your organisation; this tool is not a certification or independent audit.</p>
+        </div>
 
         <div id="fw-workspace"></div>
       `;
@@ -2821,6 +2959,16 @@
       const activeStep = FORESIGHT_CYCLE.find(s => s.step === appState.activeCycleStep) || FORESIGHT_CYCLE[0];
 
       container.innerHTML = `
+        <div class="leaf-panel" style="margin-bottom:var(--space-lg);border-left:4px solid var(--accent);">
+          <div class="section-kicker">BFOS Orientation · Independent introduction</div>
+          <h3 class="caslon-subhead">What is the Board Foresight Operating System?</h3>
+          <p>The Board Foresight Operating System (BFOS) is a proposed board-level operating approach for making strategic foresight a continuous organisational capability rather than an occasional annual planning exercise. It helps boards and leadership teams sense emerging signals, interpret change, imagine plausible futures, stress-test assumptions, prepare responses, make choices and learn as conditions evolve.</p>
+          <p><strong>How it relates to AEG:</strong> Autonomous Enterprise Governance (AEG) is the broader governance philosophy and institutional architecture for enterprises where humans, AI systems and autonomous agents participate in decisions and execution. BFOS is an operating mechanism that helps boards translate that philosophy into a repeatable foresight and decision rhythm.</p>
+          <p style="margin-bottom:0;"><strong>In simple terms:</strong> AEG describes how an increasingly autonomous enterprise should be governed; BFOS helps the board anticipate, assess and respond to what may come next.</p>
+        </div>
+        <div class="inline-banner" style="margin-bottom:var(--space-lg);">
+          <strong>Assessment data notice:</strong> Engine statuses, lab completion and dashboard values shown here are maintained by you in this browser. New visitors start with neutral, not-started values. They are not evidence of an independently assessed or certified organisational capability.
+        </div>
         <div class="section-head">
           <div>
             <div class="section-kicker">Board Foresight Operating System (BFOS) · Operational Suite</div>
@@ -3024,6 +3172,13 @@
       const waMsg = waPct >= 80 ? `Coach-Board Ready: Institution Operates Independently` : waPct >= 55 ? `In Transition: Certain Decisions Still Require Board Presence` : `Coaching Incomplete: High Board-Room Bottleneck`;
 
       container.innerHTML = `
+        <div class="leaf-panel" style="margin-bottom:var(--space-lg);border-left:4px solid var(--accent);">
+          <div class="section-kicker">AEG Orientation · Independent introduction</div>
+          <h3 class="caslon-subhead">What is Autonomous Enterprise Governance?</h3>
+          <p>Autonomous Enterprise Governance (AEG) is an overarching governance approach for organisations in which people, AI systems and autonomous agents increasingly share responsibility for analysis, decisions and execution. It focuses on preserving human accountability while making authority, boundaries, evidence, intervention and organisational resilience explicit.</p>
+          <p><strong>AEG and BFOS are related but not interchangeable.</strong> AEG is the governance philosophy and architecture. BFOS is a board-level operating approach for continuously sensing change, challenging assumptions, preparing responses and learning.</p>
+          <p style="margin-bottom:0;">The map below shows how the book's 12 chapters and 12 signature frameworks connect. You can explore the architecture without having read the book; each framework can also be opened directly from the matrix.</p>
+        </div>
         <div class="section-head">
           <div>
             <div class="section-kicker">Pedagogical Dependency Architecture &amp; Epilogue Audit</div>
@@ -3059,7 +3214,8 @@
           <div class="leaf-panel">
             <div class="section-kicker">Epilogue Interactive Audit</div>
             <h3 class="caslon-subhead">The Walk-Away Test (If the Board Left Tomorrow)</h3>
-            <p class="lede-copy" style="margin-bottom:var(--space-md);">Rate each readiness condition from 1 (Depends entirely on board presence) to 5 (Fully encoded and delegated).</p>
+            <p class="lede-copy" style="margin-bottom:var(--space-md);">Rate each readiness condition from 1 (Depends entirely on board presence) to 5 (Fully encoded and delegated). Move each slider to record your own assessment.</p>
+            <div class="inline-banner" style="margin-bottom:var(--space-md);"><strong>Important:</strong> This is a reflective self-assessment based solely on the responses you enter. It is not an independently validated audit, certification, regulatory compliance assessment or assurance opinion. Use the result to prompt discussion and identify questions for management, not as proof of governance maturity.</div>
             ${WALK_AWAY_QUESTIONS.map(wq => `
               <div class="control-row">
                 <div class="control-header">
@@ -3074,8 +3230,9 @@
           <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
             <div class="figure-card">
               <span class="figure-label">Walk-Away Readiness Score</span>
-              <span class="figure-value">${waPct}%</span>
-              <span class="figure-delta ${waPct >= 80 ? `positive` : waPct < 55 ? `error` : ``}">${escapeHtml(waMsg)}</span>
+              <span class="figure-value">${appState.walkAwayAssessed ? `${waPct}%` : `Not yet assessed`}</span>
+              <span class="figure-delta">${appState.walkAwayAssessed ? escapeHtml(waMsg) : `Move all five sliders to record a self-assessment.`}</span>
+              <p style="font-size:.8rem;margin:.5rem 0 0;color:var(--on-surface-variant);">1 = board-dependent · 3 = partially defined / shared · 5 = clearly encoded, delegated and monitored. These anchors are reflective prompts, not externally validated scoring criteria.</p>
             </div>
             <div class="leaf-panel">
               <h3 class="caslon-subhead">Course-Inspired Modularity</h3>
@@ -3083,7 +3240,7 @@
                 Just as Haggai Roitman's 35-lecture curriculum (<em>Agentic AI: From First Principles to Production</em>, arXiv:2606.24937) links a running healthcare multi-agent example (GAS) from transformer foundations to production AgentOps, <em>The Next Ball</em> links cricket's pressure laboratory to the Boardroom of 2052 across 12 interactive governance instruments.
               </p>
               <p style="margin:0; font-size:0.85rem; color:var(--on-surface-variant);">
-                Planned web publication path: <strong>shaktiamarendra.github.io/the-next-ball</strong> · Author profile: <strong>linkedin.com/in/shaktiamarendra</strong>
+                Live portal: <strong>shakti-amarendra.github.io/The_Next_Ball.html</strong> · Author profile: <strong>linkedin.com/in/shaktiamarendra</strong>
               </p>
             </div>
           </div>
@@ -3093,6 +3250,7 @@
 
     function updateWalkAway(id, val) {
       appState.walkAwayScores[id] = val;
+      appState.walkAwayAssessed = true;
       renderOverview();
       saveState();
     }
